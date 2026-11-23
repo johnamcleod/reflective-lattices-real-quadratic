@@ -30,7 +30,7 @@ def main():
         items.append((c["idx"], G, [rts[k] for k in c["cycle"]]))
     classes, certs = classify(items)
     Gs = {lab: G for lab, G, _ in items}
-    for lab, (rep, phi) in certs.items():      # re-verify every certificate
+    for lab, (rep, phi, _) in certs.items():   # re-verify (Z[sqrt2]: scale always 1)
         assert mat_mul(mat_mul(transpose(phi), Gs[rep]), phi) == Gs[lab]
         assert det(phi).is_unit()
     by_table = {}

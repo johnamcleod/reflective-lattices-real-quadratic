@@ -389,9 +389,10 @@ def lean_file(D, ci, C, ns, chunk=300, header_only=False):
     el, vec, lmat = E.el, E.vec, E.lmat
     vlist = lambda vs: "[" + ", ".join(vec(v) for v in vs) + "]"
     n = len(C["P"])
-    pid = ("isPrincipalIdealRing_of_boxBound boxBound_three_one" if (a, b) == (3, 1)
+    pid = ("isPrincipalIdealRing_of_boxBound boxBound_three_zero" if (a, b) == (3, 0)
+           else "isPrincipalIdealRing_of_boxBound boxBound_three_one" if (a, b) == (3, 1)
            else "isPrincipalIdealRing (by norm_num)")
-    ringmod = {(1, 1): "ZPhi", (3, 1): "ZSqrt13", (2, 0): "ZSqrt2"}[(a, b)]
+    ringmod = {(1, 1): "ZPhi", (3, 1): "ZSqrt13", (2, 0): "ZSqrt2", (3, 0): "ZSqrt3"}[(a, b)]
     L = [
         "import ReflectZphi.Cert.FastLeaf",
         f"import ReflectZphi.Ring.{ringmod}",

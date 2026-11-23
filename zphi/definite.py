@@ -16,7 +16,7 @@ from math import floor, ceil, sqrt, isqrt
 from typing import Iterator, List, Sequence, Tuple
 
 from .linalg import Mat, Vec, bil, det, mat_vec
-from .ring import El, Ring, egcd, gcd_list, tp_divisors, tp_normalise
+from .ring import El, Ring, egcd, gcd_list, tp_classes, tp_divisors, tp_normalise
 
 
 def _ldl(T):
@@ -262,7 +262,7 @@ def root_norm_reps(GM: Mat) -> List[El]:
     """Possible root norms of the lattice (O^3, GM) modulo unit squares: totally
     positive divisors of 2 det GM (a primitive root r has 2 GM r / r^2 integral and
     hence r^2 | 2 det)."""
-    return tp_divisors(2 * det(GM))
+    return tp_classes(2 * det(GM))
 
 
 def is_root(GM: Mat, v: Vec) -> bool:

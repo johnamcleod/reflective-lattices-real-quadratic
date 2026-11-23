@@ -24,7 +24,8 @@ from zphi.ring import get_ring, from_json  # noqa: E402
 from zphi.linalg import bil, det, mat_vec  # noqa: E402
 from zphi.definite import _ldl, lll_gram, trace_form, cross, root_norm_reps  # noqa: E402
 
-FILES = {5: "data/zphi_rank3.json", 2: "data/zsqrt2_rank3.json", 13: "data/zsqrt13_rank3.json"}
+FILES = {5: "data/zphi_rank3.json", 2: "data/zsqrt2_rank3.json", 13: "data/zsqrt13_rank3.json",
+         3: "data/zsqrt3_rank3.json"}
 
 
 def adj(G):

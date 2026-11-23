@@ -56,8 +56,9 @@ def main():
             items.insert(0, (f"mark|{cl[0]}", G, [rts[k] for k in c["cycle"]]))
     classes, certs = classify(items)
     Gs = {lab: G for lab, G, _ in items}
-    for lab, (rep, phi) in certs.items():
-        assert mat_mul(mat_mul(transpose(phi), Gs[rep]), phi) == Gs[lab]
+    for lab, (rep, phi, sc) in certs.items():
+        Gr = [[sc * x for x in row] for row in Gs[rep]]
+        assert mat_mul(mat_mul(transpose(phi), Gr), phi) == Gs[lab]
         assert det(phi).is_unit()
     ours = [c for c in classes if any(not x.startswith("mark|") for x in c)]
     mark_only = [c for c in classes if all(x.startswith("mark|") for x in c)]
@@ -65,7 +66,8 @@ def main():
     out = {"n_reflective": n_ours, "recheck_fail": recheck_fail,
            "n_classes_ours": len(ours), "n_mark_classes_not_found": len(mark_only),
            "n_new_classes": len(new), "new_classes": new, "classes": classes,
-           "certs": {k: {"rep": v[0], "phi": [[x.to_json() for x in row] for row in v[1]]}
+           "certs": {k: dict({"rep": v[0], "phi": [[x.to_json() for x in row] for row in v[1]]},
+                             **({} if v[2] == R.one else {"scale": v[2].to_json()}))
                      for k, v in certs.items()}}
     json.dump(out, open(os.path.join(ROOT, "data", f"cand_classes_{D}.json"), "w"), indent=1)
     print(json.dumps({k: out[k] for k in ("n_reflective", "recheck_fail", "n_classes_ours",

@@ -102,9 +102,14 @@ def find_isometry(G1: Mat, roots1: Sequence[Vec], G2: Mat, roots2: Sequence[Vec]
 
 def classify(items):
     """items: list of (label, G, roots in cyclic order) for reflective lattices.
-    Returns (classes, certs): classes = list of lists of labels (one per isometry
-    class, representative first); certs = {label: (rep_label, phi)} with
-    phi^T G_rep phi = G_label for every non-representative.
+    Returns (classes, certs): classes = list of lists of labels (one per class,
+    representative first); certs = {label: (rep_label, phi, c)} with
+    phi^T (c G_rep) phi = G_label for every non-representative.
+
+    Classes are taken up to similarity. Under (N2) the only scalings preserving the
+    normal form are by unit squares, which are isometries, so c = 1 always. Without
+    (N2), scaling by the totally positive non-square unit eps is a similarity that is
+    not always an isometry, so each item is compared with c G_rep for c in {1, eps}.
 
     Lattices with different invariant_key are non-isometric (the key is an isometry
     invariant of the chamber up to dihedral symmetry). Within a bucket, each item is
@@ -118,14 +123,21 @@ def classify(items):
     for key in sorted(buckets, key=repr):
         reps = []
         for lab, G, rts in buckets[key]:
+            R = G[0][0].R
+            scales = [R.one] if R.n2 else [R.one, R.eps]
+            found = False
             for c in reps:
                 _, Gr, rr = c[0]
-                phi = find_isometry(G, rts, Gr, rr)
-                if phi is not None:
-                    c.append((lab, G, rts))
-                    certs[lab] = (c[0][0], phi)
+                for sc in scales:
+                    phi = find_isometry(G, rts, [[sc * x for x in row] for row in Gr], rr)
+                    if phi is not None:
+                        c.append((lab, G, rts))
+                        certs[lab] = (c[0][0], phi, sc)
+                        found = True
+                        break
+                if found:
                     break
-            else:
+            if not found:
                 reps.append([(lab, G, rts)])
         classes.extend([[x[0] for x in c] for c in reps])
     return classes, certs

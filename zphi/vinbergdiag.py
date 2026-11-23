@@ -31,7 +31,7 @@ from typing import Dict, List, Optional
 
 from .definite import is_root
 from .linalg import bil, det
-from .ring import gcd_list, tp_divisors
+from .ring import gcd_list, tp_classes, tp_divisors
 from .vinbergn import coxiter, coxiter_graph
 
 EPS = 1e-9
@@ -117,7 +117,7 @@ class DiagLattice:
             raise ValueError("d must be positive at id and negative at sigma")
         self.G = [[(-d if i == j == 0 else (R.one if i == j else R.zero)) for j in range(n + 1)]
                   for i in range(n + 1)]
-        self.norms = tp_divisors(2 * det(self.G))
+        self.norms = tp_classes(2 * det(self.G))
 
     def _ok(self, m):
         return lambda x: (2 * x / m).is_integral()

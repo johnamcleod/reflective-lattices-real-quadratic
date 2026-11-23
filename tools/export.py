@@ -70,8 +70,12 @@ def main():
             "sides": len(r["polygon"]["angles"]), "polygon": r["polygon"],
             "triangle_type": r["polygon"]["triangle_type"],
             "triangle_subgroups": [list(t) for t in sorted(tri_by_class.get(rep, ()))],
-            "members": [{"label": x, "phi": cl["certs"].get(x, {}).get("phi"),
-                         "phi_from": cl["certs"].get(x, {}).get("rep")} for x in ours[1:]],
+            "members": [dict({"label": x, "phi": cl["certs"].get(x, {}).get("phi"),
+                              "phi_from": cl["certs"].get(x, {}).get("rep")},
+                             # without (N2): phi^T (scale G_rep) phi = G_member
+                             **({"scale": cl["certs"][x]["scale"]}
+                                if "scale" in cl["certs"].get(x, {}) else {}))
+                        for x in ours[1:]],
             "mark_classes": [x for x in c if x.startswith("mark|")]})
     classes.sort(key=lambda c: (c["sides"], c["polygon"]["angles"]))
     from collections import Counter

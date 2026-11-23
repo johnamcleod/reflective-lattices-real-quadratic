@@ -302,9 +302,10 @@ def lean_files_sub(D, ci, C, ns, chunk=300, budget=15000):
     el, vec, lmat = E.el, E.vec, E.lmat
     G, norms = C["G"], C["norms"]
     n = len(C["P"])
-    pid = ("isPrincipalIdealRing_of_boxBound boxBound_three_one" if (a_, b_) == (3, 1)
+    pid = ("isPrincipalIdealRing_of_boxBound boxBound_three_zero" if (a_, b_) == (3, 0)
+           else "isPrincipalIdealRing_of_boxBound boxBound_three_one" if (a_, b_) == (3, 1)
            else "isPrincipalIdealRing (by norm_num)")
-    ringmod = {(1, 1): "ZPhi", (3, 1): "ZSqrt13", (2, 0): "ZSqrt2"}[(a_, b_)]
+    ringmod = {(1, 1): "ZPhi", (3, 1): "ZSqrt13", (2, 0): "ZSqrt2", (3, 0): "ZSqrt3"}[(a_, b_)]
     vlist = lambda vs: "[" + ", ".join(vec(v) for v in vs) + "]"
     lst = lambda p: "[" + ", ".join(map(str, p)) + "]"
     opener = ["open ReflectZphi ReflectZphi.Lattice ReflectZphi.PolyEnum ReflectZphi.RootNorms",

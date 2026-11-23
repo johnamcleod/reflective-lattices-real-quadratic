@@ -1,0 +1,3 @@
+short_edge D=3: 17/17 chunks, 541s
+{"15": {"configs": 229, "enlargements": 2281, "ssf": 132, "ssf_locally_simple": 50}, "16": {"configs": 1396, "enlargements": 8586, "ssf": 255, "ssf_locally_simple": 205}}
+rc=0

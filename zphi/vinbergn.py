@@ -36,7 +36,7 @@ from typing import Dict, List, Optional, Sequence
 
 from .definite import short_vectors, is_root as _is_root
 from .linalg import Mat, Vec, bil, det, inv, mat_vec, mat_mul, transpose, hnf_basis, is_integral_mat
-from .ring import tp_divisors
+from .ring import tp_classes, tp_divisors
 from .boxes import gammas
 from .vinberg import (PREC, _sqrt_bounds, _emb_val, _is_pd, _lll_exact, _round_down_pd,
                       json_key)
@@ -110,7 +110,7 @@ class LatticeN:
         self.Q0 = bil(G, v0, v0)
         if self.Q0.sign() >= 0:
             raise ValueError("v0 must be timelike at id")
-        self.norms = tp_divisors(2 * det(G))
+        self.norms = tp_classes(2 * det(G))
         self._sub: Dict = {}
         self._lll: Dict = {}
 

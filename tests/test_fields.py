@@ -21,10 +21,31 @@ def test_known_profiles_and_gammas():
     assert sorted(get_ring(1).gammas) == [2, 3, 4, 6]
 
 
-def test_rejects_sqrt3_no_norm_minus_one_unit():
-    # Q(sqrt3): disc 12, norm-Euclidean, but eps = 2 + sqrt3 has norm +1: (N2) fails
-    with pytest.raises(HypothesisError, match="N2"):
+def test_sqrt3_without_n2():
+    # Q(sqrt3): disc 12, norm-Euclidean, eps = 2 + sqrt3 has norm +1: (N2) fails, so the
+    # profile must name a flip element of sign (+,-)
+    with pytest.raises(HypothesisError, match="flip"):
         _ring(103, c0=3, c1=0, eps=(2, 1))
+    with pytest.raises(HypothesisError, match="flip"):
+        _ring(104, c0=3, c1=0, eps=(2, 1), flip=(2, 1))      # eps is totally positive
+    with pytest.raises(HypothesisError, match="no flip"):
+        _ring(105, c0=2, c1=0, eps=(1, 1), flip=(0, 1))      # (N2) holds for sqrt2
+    from zphi.ring import tp_normalise, tp_classes, tp_divisors, unit_sqrt, sq_normalise
+    R = get_ring(3)
+    assert not R.n2 and R.eta == R.eps and R.sq == R.eps * R.eps
+    assert {m: str(g) for m, g in R.gammas.items()} == {2: "0", 3: "1", 4: "2", 6: "3",
+                                                         12: "2+1√3"}
+    # 2 = (1+sqrt3)^2/eps and 3 = sqrt3^2 ramify; their primes are not narrowly principal
+    for p in (R(1, 1), R(0, 1)):
+        t = tp_normalise(p)
+        assert t.sign() > 0 and t.ssign() < 0 and (t / p).is_unit()
+    assert R(2) * R.eps == R(1, 1) ** 2
+    # root norm classes: two per narrowly principal divisor, none for the others
+    assert [str(x) for x in tp_classes(R(6))] == ["1", "2+1√3", "2", "4+2√3", "3+1√3",
+                                                  "9+5√3", "3", "6+3√3", "6", "12+6√3"]
+    assert len(tp_divisors(R(6))) == 9
+    assert all(sq_normalise(x * R.sq) == x for x in tp_classes(R(6)))
+    assert unit_sqrt(R.eps) is None and unit_sqrt(R.eps ** 4) == R.eps ** 2
 
 
 def test_sqrt13_profile():

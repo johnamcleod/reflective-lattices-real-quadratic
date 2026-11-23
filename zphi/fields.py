@@ -12,7 +12,12 @@ Standing hypotheses (paper, Section 2), checked by `validate`:
        (Chatland-Davenport 1950; Barnes-Swinnerton-Dyer 1952).
   (H2) [K:Q] = 2 (restriction of scalars to Z^6, a single conjugate sigma), or
        K = Q (degree 1; used only by the oracle tests).
-  (N2) the fundamental unit has norm -1 (equivalently (U2) under (H2)).
+  (N2) the fundamental unit has norm -1 (equivalently (U2) under (H2)). Optional since
+       2026-11-23: if it fails (Q(sqrt3)), R.n2 is False, the canonical generator of an
+       ideal is positive at id but need not be totally positive, norms are counted
+       modulo unit squares with two classes per narrowly principal ideal, and the
+       profile names `flip`, a generator of sign (+,-) used to bring every Gram matrix
+       to the normal form "positive definite at sigma" (paper, Section 2).
   Also checked: Z[w] is the maximal order (fundamental discriminant), and the
   stored unit is a fundamental unit.
 
@@ -44,6 +49,7 @@ class FieldProfile:
     c0: int = 0               # w^2 = c0 + c1 w
     c1: int = 0
     eps: Tuple[int, int] = (1, 0)   # fundamental unit a + b w (degree 2)
+    flip: Optional[Tuple[int, int]] = None   # (N2) fails: an element of sign (+,-)
     pari_poly: str = "y"      # minimal polynomial of w (cross-checks only)
     reference: Dict[str, object] = field(default_factory=dict, compare=False, hash=False)
 
@@ -74,12 +80,20 @@ ZSQRT13_PROFILE = FieldProfile(
     key=13, name="Z[(1+sqrt13)/2]", symbol="ω", degree=2, c0=3, c1=1, eps=(1, 1),
     pari_poly="y^2-y-3", reference={})
 
+# Q(sqrt3): w = sqrt3, fundamental unit 2 + sqrt3 of norm +1, so (N2) fails: the narrow
+# class number is 2. (H1): Euclidean by rounding (|N(f)| <= 3/4). 2 = (1+sqrt3)^2/eps and
+# 3 = sqrt3^2 ramify; neither prime has a totally positive generator. flip = sqrt3.
+ZSQRT3_PROFILE = FieldProfile(
+    key=3, name="Z[sqrt3]", symbol="√3", degree=2, c0=3, c1=0, eps=(2, 1), flip=(0, 1),
+    pari_poly="y^2-3", reference={})
+
 PROFILES: Dict[int, FieldProfile] = {p.key: p for p in (ZZ_PROFILE, ZSQRT2_PROFILE,
-                                                         ZPHI_PROFILE, ZSQRT13_PROFILE)}
+                                                         ZPHI_PROFILE, ZSQRT13_PROFILE,
+                                                         ZSQRT3_PROFILE)}
 
 # file names of the final outputs, per profile key
 OUTPUT_NAMES: Dict[int, str] = {2: "zsqrt2_rank3.json", 5: "zphi_rank3.json",
-                                13: "zsqrt13_rank3.json"}
+                                13: "zsqrt13_rank3.json", 3: "zsqrt3_rank3.json"}
 
 
 def register(profile: FieldProfile) -> None:
@@ -142,8 +156,15 @@ def validate(P: FieldProfile, R) -> None:
             if (u - 1).sign() > 0 and (eps - u).sign() > 0:
                 raise HypothesisError(f"{P.name}: {u} is a smaller unit than eps")
     a, b = P.eps
-    if a * a + P.c1 * a * b - P.c0 * b * b != -1:
-        raise HypothesisError(f"{P.name}: (N2) fails: the fundamental unit has norm +1")
+    n2 = a * a + P.c1 * a * b - P.c0 * b * b == -1
+    if n2 and P.flip is not None:
+        raise HypothesisError(f"{P.name}: (N2) holds, so no flip element is used")
+    if not n2:
+        if P.flip is None:
+            raise HypothesisError(f"{P.name}: (N2) fails and the profile names no flip element")
+        f = R(*P.flip)
+        if not (f.sign() > 0 and f.ssign() < 0):
+            raise HypothesisError(f"{P.name}: flip must have sign (+,-)")
 
 
 def compute_gammas(R) -> Dict[int, object]:

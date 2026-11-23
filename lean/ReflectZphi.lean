@@ -3,6 +3,7 @@ import ReflectZphi.Ring.Embed
 import ReflectZphi.Ring.ZPhi
 import ReflectZphi.Ring.ZSqrt2
 import ReflectZphi.Ring.ZSqrt13
+import ReflectZphi.Ring.ZSqrt3
 import ReflectZphi.Geometry.Hyperbolic
 import ReflectZphi.Lattice.Basic
 import ReflectZphi.Imported
@@ -33,7 +34,7 @@ import ReflectZphi.Audit
 The hand-written part of the Lean development for the paper *Rank 3 reflective hyperbolic
 lattices over real quadratic fields*:
 
-* `Ring`: the rings ℤ[φ], ℤ[√2] and ℤ[(1+√13)/2] (`QuadraticAlgebra ℤ a b`), their embeddings
+* `Ring`: the rings ℤ[φ], ℤ[√2], ℤ[(1+√13)/2] and ℤ[√3] (`QuadraticAlgebra ℤ a b`), their embeddings
   into ℝ, Euclidean division, units and small primes;
 * `Lattice`, `Geometry`: admissible lattices, roots and reflections, the hyperboloid model,
   chambers and Coxeter polygons;

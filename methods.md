@@ -19,6 +19,12 @@ The task: classify the strongly squarefree (SSF) reflective rank-3 hyperbolic la
   - Equivalently, 2Gr ∈ r²·O³.
 - **SSF.** In rank 3, SSF is the same as det L squarefree (Mark §2.7).
 - **Up to scale.** A lattice is *primitive* if the content ideal of its Gram entries is (1). Every lattice is rescaled to be primitive by a totally positive generator of the content ideal (which exists by (U2)/(N2)).
+- **Without (N2) (ℤ[√3], added 2026-11-23).** The fundamental unit ε = 2+√3 has norm +1, so U⁺ = ⟨ε⟩ ⊋ U² and the narrow class number is 2. Conventions in the code (`zphi/ring.py`):
+  - `tp_normalise(z)` = the *canonical generator* of (z): positive at id, reduced modulo U⁺ (η = ε). It is totally positive iff (z) is narrowly principal; otherwise it has sign (+,−). Under (N2) nothing changes (η = ε², reps totally positive).
+  - Good factorisations, the divisors k, k′ and `assoc_key`/`ideal_eq` use canonical generators (one per ideal). The square-unit condition w = AB′C′/(A′BC) ∈ U² is then exact (paper Lemma `lem:squareunit`, OPEN_QUESTIONS Q11); `unit_sqrt` returns None for w = ε^odd.
+  - Root norms use `tp_classes` (totally positive, modulo U²): two classes, d and εd, per narrowly principal ideal divisor of 2 det L, none for the others.
+  - **Normal form.** Primitive hyperbolic lattices negative definite at σ are stored as f·L with f = √3 (`R.flip`, content (f)), positive definite at σ (`lattices.primitive_gram`; SSF is decided on the primitive L). Configuration Grams with A of sign (+,−) are likewise multiplied by f (`configs.gram_rtr`).
+  - **Classes** are taken up to similarity: `isometry.classify` also tries ε·G_rep; certificates record `scale`.
 
 ## 2. Technology
 

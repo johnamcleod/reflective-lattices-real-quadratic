@@ -36,7 +36,7 @@ from .linalg import (Mat, Vec, bil, det, inv, mat_vec, mat_mul, transpose, hnf_b
 def json_key(x):
     import json
     return json.dumps(x)
-from .ring import El, Ring, gcd_list, tp_divisors
+from .ring import El, Ring, gcd_list, tp_classes, tp_divisors
 from .boxes import gammas
 
 PREC = 200  # bits for the rational approximation of sqrt(disc)
@@ -254,7 +254,7 @@ class Lattice:
         if self.Q0.sign() >= 0:
             raise ValueError("v0 must be timelike at id")
         self.det = det(G)
-        self.norms = tp_divisors(2 * self.det)
+        self.norms = tp_classes(2 * self.det)
         self._cache: Dict[Tuple, List] = {}
         self._sub: Dict = {}
         self._lll = lll_cache if lll_cache is not None else {}

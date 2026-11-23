@@ -32,6 +32,7 @@ class Config:
     kind: str            # "short_edge" | "short_pair" | "close_pair"
     key: Key             # (A,B,Ap,Bp,C,Cp[,k[,kp]])
     G: Mat               # Gram of the basis (r, t, r') of K^3, scale r^2 = 2A
+                         # (times R.flip if A has sign (+,-), see gram_rtr)
     roots: List[Vec]     # configuration roots in the basis (r, t, r'):
                          # short edge [r,t,r'], short pair [r,t,r',s],
                          # close pair [r,t,r',s,s']
@@ -53,7 +54,20 @@ class Config:
 
 def gram_rtr(A: El, B: El, Ap: El, Bp: El, C: El, Cp: El):
     """Gram matrix of (r, t, r') with r^2 = 2A, t^2 = 2B, or None if the
-    compatibility condition fails. Returns (G, eps)."""
+    compatibility condition fails. Returns (G, eps).
+
+    Without (N2), A, B may have sign (+,-) (the narrow class of (A)); then the matrix
+    is negative definite at sigma and is returned times R.flip (sign (+,-)), which is
+    positive definite there. Every later stage is invariant under scaling."""
+    r = _gram_rtr(A, B, Ap, Bp, C, Cp)
+    if r is None or A.R.n2 or A.ssign() > 0:
+        return r
+    G, eps = r
+    f = A.R.flip
+    return [[f * x for x in row] for row in G], eps
+
+
+def _gram_rtr(A: El, B: El, Ap: El, Bp: El, C: El, Cp: El):
     R = A.R
     if Ap.is_zero():
         rp2 = 2 * A * Cp / C

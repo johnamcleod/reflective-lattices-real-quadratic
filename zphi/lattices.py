@@ -237,10 +237,20 @@ def hull_data(G: Mat, roots: Sequence[Vec]):
     return Rb, Hb, N0
 
 
-def primitive_gram(GM: Mat) -> Tuple[Mat, El]:
+def primitive_gram(GM: Mat, primitive: bool = False) -> Tuple[Mat, El]:
+    """(GM/g, g): the rescaling of an admissible Gram matrix by g = the canonical
+    generator of its content (tp_normalise). That is the primitive rescaling, and is
+    positive definite at sigma, except without (N2) when (g) is not narrowly principal:
+    then GM/g is negative definite at sigma, and (unless `primitive`) the normal form
+    flip*GM/g (content (flip)) is returned instead, with g/flip. Root sets, reflections
+    and O(L) are unchanged by scaling; SSF is decided on the primitive rescaling."""
     R = GM[0][0].R
     g = tp_normalise(gcd_list([e for row in GM for e in row], R))
-    return [[e / g for e in row] for row in GM], g
+    P = [[e / g for e in row] for row in GM]
+    if R.n2 or primitive or P[0][0].ssign() > 0:
+        return P, g
+    f = R.flip
+    return [[f * e for e in row] for row in P], g / f
 
 
 def is_primitive_in(Mb: Mat, x: Vec) -> bool:
@@ -251,9 +261,10 @@ def is_primitive_in(Mb: Mat, x: Vec) -> bool:
 
 
 def finish(G: Mat, Mb: Mat, roots: Sequence[Vec]) -> Optional[Mat]:
-    GM, _ = primitive_gram(gram_of(G, Mb))
-    if not is_integral_mat(GM) or not is_squarefree(det(GM)):
+    GP, _ = primitive_gram(gram_of(G, Mb), primitive=True)
+    if not is_integral_mat(GP) or not is_squarefree(det(GP)):
         return None
+    GM, _ = primitive_gram(gram_of(G, Mb))
     Minv = inv(Mb)
     for x in roots:
         c = mat_vec(Minv, x)
@@ -321,7 +332,8 @@ def candidates(G: Mat, roots: Sequence[Vec], with_basis: bool = False,
             if not ok:
                 continue
             GM, _ = primitive_gram(gram_of(G, Mb))
-            out.append((GM, Mb, is_squarefree(det(GM))))
+            GP, _ = primitive_gram(gram_of(G, Mb), primitive=True)
+            out.append((GM, Mb, is_squarefree(det(GP))))
     return out
 
 

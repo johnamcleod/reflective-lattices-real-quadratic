@@ -19,6 +19,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 from zphi.fields import PROFILES, OUTPUT_NAMES  # noqa: E402
+from zphi.ring import get_ring, from_json  # noqa: E402
 
 OUT = os.path.join(ROOT, "lean", "ReflectZphi", "Data")
 
@@ -59,7 +60,13 @@ def emit_iso(D, chunk):
             if lab.startswith("mark|") or c["rep"].startswith("mark|"):
                 continue
             Gm, Gr = grams[norm_label(lab)], grams[norm_label(c["rep"])]
-            lines += [f"-- {lab}  ≅  {c['rep']}",
+            note = ""
+            if "scale" in c:   # similarity: phi^T (scale * G_rep) phi = G (no (N2))
+                R = get_ring(D)
+                sc = from_json(R, c["scale"])
+                Gr = [[(sc * from_json(R, x)).to_json() for x in row] for row in Gr]
+                note = f"  (rep scaled by {sc})"
+            lines += [f"-- {lab}  ≅  {c['rep']}{note}",
                       f"theorem iso{D}_{i:05d} : checkIso (a := {P.c0}) (b := {P.c1})",
                       f"    ({mat(Gm)} : Mat3 O{D})",
                       f"    ({mat(Gr)} : Mat3 O{D})",
