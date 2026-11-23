@@ -102,3 +102,11 @@ Next steps:
 Do not assume either way.
 
 **Status (2026-11-23):** still open. The manuscript states the ℚ(√13) result as provisional (at least 39 classes, 2 candidates undecided).
+
+## Q11. Good factorisations under (U1), ℤ[√3] (2026-11-23)
+Mark (Lemma 8 and §3.2, eq. (13)) counts two classes of good factorisations of z when the fundamental unit has norm +1: (u, v) ~ (uα, v/α) only for α a unit square. Re-derivation (to be written into Part I):
+- (u, v) → (uα, v/α) is exactly the effect of replacing b by b/α, so for a single pair the classes modulo **all** totally positive units are the right ones: one per ideal factorisation (u)(v) = (4κ²), with u, v of sign (+,+) or (+,−) according to the narrow class of (u).
+- For a configuration (r, t, r') with pair representatives taken modulo all totally positive units, w = AB′C′/(A′BC) is invariant under rescaling the three roots, and changes by α₁²/(α₂α₃)² when representatives change. So a configuration exists iff w is a **unit square** (w = ε is impossible), and then it is unique up to rescaling the roots.
+- Hence Mark's two classes per pair give the same configurations again (2³ choices per triple, all similar by a diagonal unit base change): a redundancy that costs only time.
+Status: derived, not yet checked. Check against Alice Mark's reply (asked by the user, 2026-11-23) and by a brute-force comparison on ℤ[√3] short edges once the ring refactor exists.
+

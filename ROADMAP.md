@@ -28,6 +28,11 @@ The method is field-generic under (H1), (H2) and (N2) (paper, Part I).
 - **Python:** `zphi/ring.py` `ediv` must search the nearby quotients, keeping one with |N(r)| < |N(b)|. The existing guard already raises if rounding fails.
 - **Lean:** (H1) needs a new proof for these rings, since `BoxBound` fails. Published proofs (d = 73 especially) are delicate. Fallback: prove only that O is a PID, if the formal development needs nothing stronger.
 
+**Decision (2026-11-23): d = 3 (ℤ[√3]) is next.** ℚ(√3) satisfies (H1) (Euclidean by rounding) and (H2) but not (N2): ε = 2+√3 has norm +1, so the narrow class number is 2. No classification over ℤ[√3] is known (literature review, 2026-11-23); the 10 arithmetic triangles over ℚ(√3) (Takeuchi; re-derived by hand: (2,3,12), (2,4,12), (2,6,12), (2,12,12), (3,3,6), (6,6,6), (4,4,6), (3,4,12), (3,12,12), (6,12,12)) are the acceptance test. User decisions:
+- Include **both σ-sign families**: primitive lattices positive definite at σ (then (det L) lies in the non-trivial narrow class) and those negative definite at σ (similar only to non-primitive positive ones, e.g. √3·L). Planned as a second pipeline run with the σ-sign flipped.
+- The user has asked Alice Mark about the (U1) case of her thesis (OPEN_QUESTIONS Q11).
+Order: (1) Part I without (N2) (paper; the three done fields must come out unchanged); (2) ring refactor (ideal key mod all units vs sign class mod unit squares; `tp_normalise`, `fields.validate`), regression on d = 2, 5, 13; (3) √3 short edge / short pair counts; (4) full run, both σ-signs, isometry classes up to L ~ εL; (5) Takeuchi check, AlVin on diagonal ⟨−α, 1, 1⟩.
+
 **Later (outside the method as stated).**
 - The 8 norm-Euclidean fields without a unit of norm −1, d ∈ {3, 6, 7, 11, 19, 21, 33, 57}: (N2) must first be removed from Part I.
 - Relaxing (H1) to class number 1 would bring in more fields. Finiteness is then not guaranteed (it is open whether there are infinitely many real quadratic fields of class number 1).
