@@ -16,6 +16,9 @@ from __future__ import annotations
 import json
 import pathlib
 
+GEN = {5: r"\varphi", 13: r"\omega", 3: r"\sqrt3"}  # generator w of O = Z[w]
+RING = {5: r"\ZZ[\varphi]", 13: r"\ZZ[\omega]", 3: r"\ZZ[\sqrt3]"}
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT.parent / "reflect-zphi-paper/sections/x13-roots.tex"
 
@@ -23,7 +26,7 @@ OUT = ROOT.parent / "reflect-zphi-paper/sections/x13-roots.tex"
 def el(x, D):
     a, b = x[0], x[1]
     den = x[2] if len(x) > 2 else 1
-    g = r"\varphi" if D == 5 else r"\omega"
+    g = GEN[D]
     if b == 0:
         s = str(a)
     else:
@@ -86,7 +89,7 @@ def ranges(S, ntop):
 
 def load():
     forms = {}
-    for p in (ROOT / "data/d1_roots_5.jsonl", ROOT / "data/d1_roots_ours.jsonl"):
+    for p in (ROOT / "data/d1_roots_5.jsonl", ROOT / "data/d1_roots_3.jsonl", ROOT / "data/d1_roots_ours.jsonl"):
         if not p.exists():
             continue
         for line in open(p):
@@ -102,7 +105,7 @@ def load():
                                                        normalised=r.get("normalised", True))
     # chambers from the diagonal fast path (zphi/vinbergdiag.py, tools/d1_fast.py), already in
     # AlVin's convention; used only for steps no other source covers
-    for D in (5, 13):
+    for D in (5, 13, 3):
         p = ROOT / f"data/d1_fast_{D}.jsonl"
         if not p.exists():
             continue
@@ -140,7 +143,7 @@ def table(D, d, ch):
         r, (m, S) = item
         return (min(S), len(r), [abs(x[0]) + abs(x[1]) for x in r])
     srcs = sorted({ch[k]["src"] for k in ks})
-    g = r"\varphi" if D == 5 else r"\omega"
+    g = GEN[D]
     top = max([ntop] + [2 + k for k in missing])
     rng = "$n=2$" if top == 2 else f"$2\\le n\\le{top}$"
     out = [r"\begin{center}\footnotesize",
@@ -182,8 +185,8 @@ def main():
            "to multiplication by a unit; we list the representatives of the program that computed",
            "the chamber (``AlVin'' or ``ours'' in the table header), and the norm column refers to",
            "that representative.", ""]
-    for D in (5, 13):
-        ring = r"\ZZ[\varphi]" if D == 5 else r"\ZZ[\omega]"
+    for D in (5, 13, 3):
+        ring = RING[D]
         out.append(rf"\subsubsection*{{Over ${ring}$}}")
         keys = sorted([k for k in forms if k[0] == D], key=lambda k: (-max(forms[k]), -k[1][1], k[1][0]))
         for key in keys:

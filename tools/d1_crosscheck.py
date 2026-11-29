@@ -13,8 +13,8 @@ Roots over Z[phi] are determined by their mirrors only up to a unit (r and phi r
 reflection), so AlVin and our code may choose different representatives; `--summary`
 compares the two chambers up to units (r ~ s iff s = u r with u a unit).
 
-Usage: caffeinate -i nice -n 19 tools/memcap.sh 4000 .venv/bin/python tools/d1_crosscheck.py [time_limit]
-       .venv/bin/python tools/d1_crosscheck.py --summary
+Usage: caffeinate -i nice -n 19 tools/memcap.sh 4000 .venv/bin/python tools/d1_crosscheck.py [time_limit] [--D=5]
+       .venv/bin/python tools/d1_crosscheck.py --summary [--D=5]
 """
 from __future__ import annotations
 
@@ -30,7 +30,7 @@ from zphi.ring import get_ring  # noqa: E402
 from zphi.vinbergn import vinberg_n  # noqa: E402
 from d1_roots_ours import normalise  # noqa: E402
 
-D = 5
+D = next((int(a[4:]) for a in sys.argv if a.startswith("--D=")), 5)  # --D=3 etc.
 OUT = ROOT / f"data/d1_crosscheck_{D}.jsonl"
 
 
@@ -70,7 +70,8 @@ def summary():
 def main():
     if "--summary" in sys.argv:
         return summary()
-    tl = float(sys.argv[1]) if len(sys.argv) > 1 else 3600
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    tl = float(args[0]) if args else 3600
     R = get_ring(D)
     done = set()
     if OUT.exists():

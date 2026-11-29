@@ -75,6 +75,14 @@ of hyperbolic lattices of rank 3 + k (ℍ^{2+k}).
   - Family negative definite at σ (stored as √3·L): L ⊕ ⟨1⟩ would be indefinite at σ, so not admissible; use √3·L ⊕ ⟨1⟩^k instead.
   - Classes are up to similarity L ~ εL; check that k_max is a similarity invariant (ε·(L ⊕ ⟨1⟩^k) = εL ⊕ ⟨ε⟩^k, and ⟨ε⟩ ≇ ⟨1⟩ since ε is not a square).
   - Order as for the other fields: diagonal classes first by AlVin (from `data/diagonal_3.json`), then the non-diagonal ones once a rank ≥ 4 Vinberg exists. Output `data/d1_diag_3.jsonl`, `data/d1_graphs_3.jsonl`.
+  - **Status (2026-11-29): diagonal forms done.** All 22 reflective ⟨−d,1,1⟩ (19 classes) were run with AlVin, the fast path and the general implementation.
+    - k_A = 2 for 1 form (d = −3+2√3; AlVin's own help example ⟨−(3+2√3),1⁴⟩ is its L₂), 1 for 3, and 0 for 12.
+    - 6 forms are open for AlVin at k = 0, but the fast path finds them reflective there.
+    - Every reflective chamber was found by two programs. The one gap is the general implementation on d = −3+2√3 at k = 2, stopped after 2.4 h.
+    - The 22 first open steps are undetermined.
+    - Paper: §13, a ℤ[√3] block in tab:kmax, 5 diagrams for k ≥ 1.
+    - **Open question for the user:** the ⟨1⟩^k vs ⟨ε⟩^k series. For the 3 pairs {d, εd} in one class (#3, #40, #41) the k_A agree, but L ⊕ ⟨1⟩^k depends on the representative.
+    - Not done: the σ-negative family and the non-diagonal classes. These need rank-≥4 Vinberg on non-diagonal Gram matrices; the general implementation exists but has not been run on them.
 - **Tools:**
   - AlVin covers diagonal L, which includes the 38 classes ⟨−d,1,1⟩ over ℤ[φ] and their analogues over the other fields.
   - Non-diagonal L ⊕ ⟨1⟩^k needs a Vinberg implementation for a general Gram matrix in rank ≥ 4 (Bugaenko's version for totally real fields), plus non-reflectivity certificates in higher rank. Neither exists yet: our Vinberg code is rank 3 only.
@@ -95,6 +103,7 @@ For every reflective form found (rank 3, and the higher-dimensional ones from D1
 - **Method:** compare up to isometry. Use invariants first (determinant ideal, chamber shape), then explicit isometries, as in gate A.3.4.
 - **Output:** a per-form column "known (reference) / new". A form counts as new only if it is absent from every source checked; record which sources were checked.
 - **Paper:** add the column to the tables, and a summary of what is new.
+- **Order (user, 2026-11-29):** (1) slow verification of the ℤ[√3] candidates, (2) D1 for ℤ[√3], (3) D2. D2 waits for D1 over ℤ[√3], so that known higher-dimensional polytopes over ℤ[√3] are identified as well.
 - **Order and scope (user, 2026-11-24):** start after the ℤ[√3] work is finished. Once the known/new column exists, remove the already-known diagrams from the manuscript (keep the new ones, cite the known ones).
 
 ### D3. Lean improvements (requested 2026-11-24)

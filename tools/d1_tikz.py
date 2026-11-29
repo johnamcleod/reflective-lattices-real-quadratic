@@ -21,6 +21,9 @@ import re
 
 import numpy as np
 
+GEN = {5: r"\varphi", 13: r"\omega", 3: r"\sqrt3"}  # generator w of O = Z[w]
+RING = {5: r"\ZZ[\varphi]", 13: r"\ZZ[\omega]", 3: r"\ZZ[\sqrt3]"}
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 import sys  # noqa: E402
 sys.path.insert(0, str(ROOT))
@@ -239,7 +242,7 @@ def _untangle_refine(P, n, edges, rounds=800):
 
 
 def fmt_d(D, a, b):
-    g = r"\varphi" if D == 5 else r"\omega"
+    g = GEN[D]
     if b == 0:
         return str(a)
     t = (g if b == 1 else (f"-{g}" if b == -1 else f"{b}{g}"))
@@ -250,7 +253,7 @@ def fmt_d(D, a, b):
 
 def main():
     items = []
-    for D in (5, 13):
+    for D in (5, 13, 3):
         ours = {}
         p = ROOT / "logs/vn13.jsonl"
         if D == 13 and p.exists():
@@ -302,9 +305,9 @@ def main():
         "ultraparallel mirrors. Each caption gives $d$, $k$, the rank $3+k$ and the number of walls.",
         "",
     ]
-    for D in (5, 13):
+    for D in (5, 13, 3):
         group = [x for x in items if x["D"] == D]
-        ring = r"\ZZ[\varphi]" if D == 5 else r"\ZZ[\omega]"
+        ring = RING[D]
         out.append(rf"\subsubsection*{{Over ${ring}$}}\leavevmode\par\smallskip")
         out.append(r"\emph{Legend.} $k=1$ (rank $4$): dual polyhedron; a vertex per wall, a plain "
                    r"edge for a right dihedral angle, an edge labelled $m$ for $\pi/m$ ($m\ge3$). "

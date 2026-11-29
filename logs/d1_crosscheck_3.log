@@ -1,0 +1,21 @@
+{"d": [-3, 2], "k": 0, "status": "reflective", "n_alvin": 3, "n_ours": 3, "agree": true, "secs": 0.0}
+{"d": [-1, 1], "k": 0, "status": "reflective", "n_alvin": 4, "n_ours": 4, "agree": true, "secs": 0.0}
+{"d": [1, 1], "k": 0, "status": "reflective", "n_alvin": 4, "n_ours": 4, "agree": true, "secs": 0.0}
+{"d": [0, 1], "k": 0, "status": "reflective", "n_alvin": 4, "n_ours": 4, "agree": true, "secs": 0.0}
+{"d": [1, 2], "k": 0, "status": "reflective", "n_alvin": 4, "n_ours": 4, "agree": true, "secs": 0.0}
+{"d": [-3, 4], "k": 0, "status": "reflective", "n_alvin": 5, "n_ours": 5, "agree": true, "secs": 0.0}
+{"d": [3, 4], "k": 0, "status": "reflective", "n_alvin": 5, "n_ours": 5, "agree": true, "secs": 0.0}
+{"d": [-5, 4], "k": 0, "status": "reflective", "n_alvin": 6, "n_ours": 6, "agree": false, "secs": 0.0}
+{"d": [6, 5], "k": 0, "status": "reflective", "n_alvin": 7, "n_ours": 7, "agree": true, "secs": 0.0}
+{"d": [-4, 3], "k": 0, "status": "reflective", "n_alvin": 8, "n_ours": 8, "agree": false, "secs": 0.0}
+{"d": [-3, 5], "k": 0, "status": "reflective", "n_alvin": 8, "n_ours": 8, "agree": true, "secs": 0.0}
+{"d": [9, 7], "k": 0, "status": "reflective", "n_alvin": 8, "n_ours": 8, "agree": true, "secs": 0.0}
+{"d": [-6, 5], "k": 0, "status": "reflective", "n_alvin": 10, "n_ours": 10, "agree": false, "secs": 0.0}
+{"d": [-9, 8], "k": 0, "status": "reflective", "n_alvin": 14, "n_ours": 14, "agree": false, "secs": 0.0}
+{"d": [9, 8], "k": 0, "status": "reflective", "n_alvin": 14, "n_ours": 14, "agree": false, "secs": 0.0}
+{"d": [-21, 14], "k": 0, "status": "reflective", "n_alvin": 18, "n_ours": 18, "agree": false, "secs": 0.0}
+{"d": [-3, 2], "k": 1, "status": "reflective", "n_alvin": 5, "n_ours": 5, "agree": true, "secs": 1.6}
+{"d": [-1, 1], "k": 1, "status": "reflective", "n_alvin": 8, "n_ours": 8, "agree": true, "secs": 10.2}
+{"d": [1, 1], "k": 1, "status": "reflective", "n_alvin": 8, "n_ours": 8, "agree": true, "secs": 34.3}
+{"d": [0, 1], "k": 1, "status": "reflective", "n_alvin": 8, "n_ours": 8, "agree": true, "secs": 9.3}
+stopped by TaskStop 2026-11-29 after 2h25m on d=[-3,2] k=2 (single enumeration batch)

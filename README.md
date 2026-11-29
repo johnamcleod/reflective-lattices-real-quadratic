@@ -120,12 +120,12 @@ Section numbers are those of the current manuscript.
 ### Part 3: extensions
 
 - **§15 Higher dimensions.**
-  - AlVin and CoxIter runs on L_k: [`tools/d1_diagonal.py`](tools/d1_diagonal.py), giving [`data/d1_diag_5.jsonl`](data/d1_diag_5.jsonl) and [`data/d1_diag_13.jsonl`](data/d1_diag_13.jsonl).
+  - AlVin and CoxIter runs on L_k: [`tools/d1_diagonal.py`](tools/d1_diagonal.py), giving [`data/d1_diag_5.jsonl`](data/d1_diag_5.jsonl), [`data/d1_diag_13.jsonl`](data/d1_diag_13.jsonl) and [`data/d1_diag_3.jsonl`](data/d1_diag_3.jsonl).
   - The *general implementation* of Vinberg's algorithm in any rank: [`zphi/vinbergn.py`](zphi/vinbergn.py). Cross-check driver: [`tools/d1_crosscheck.py`](tools/d1_crosscheck.py).
-  - The *diagonal fast path*: [`zphi/vinbergdiag.py`](zphi/vinbergdiag.py). Driver: [`tools/d1_fast.py`](tools/d1_fast.py), giving [`data/d1_fast_5.jsonl`](data/d1_fast_5.jsonl) and [`data/d1_fast_13.jsonl`](data/d1_fast_13.jsonl).
+  - The *diagonal fast path*: [`zphi/vinbergdiag.py`](zphi/vinbergdiag.py). Driver: [`tools/d1_fast.py`](tools/d1_fast.py), giving [`data/d1_fast_5.jsonl`](data/d1_fast_5.jsonl), [`data/d1_fast_13.jsonl`](data/d1_fast_13.jsonl) and [`data/d1_fast_3.jsonl`](data/d1_fast_3.jsonl).
   - Every AlVin root is a genuine root: [`tools/d1_rootcheck.py`](tools/d1_rootcheck.py).
   - Chamber roots: [`tools/d1_roots.py`](tools/d1_roots.py) and [`tools/d1_roots_ours.py`](tools/d1_roots_ours.py).
-  - Root tables (§15.5) and Coxeter diagrams (§15.4): [`tools/d1_tables.py`](tools/d1_tables.py) and [`tools/d1_tikz.py`](tools/d1_tikz.py). The graphs are in [`data/d1_graphs_5/`](data/d1_graphs_5/) and [`data/d1_graphs_13/`](data/d1_graphs_13/).
+  - Root tables (§15.5) and Coxeter diagrams (§15.4): [`tools/d1_tables.py`](tools/d1_tables.py) and [`tools/d1_tikz.py`](tools/d1_tikz.py). The graphs are in [`data/d1_graphs_5/`](data/d1_graphs_5/), [`data/d1_graphs_13/`](data/d1_graphs_13/) and [`data/d1_graphs_3/`](data/d1_graphs_3/).
   - The AlVin crash and its fix (Remark in §15): [`tools/patches/port_alvin.py`](tools/patches/port_alvin.py) and [`logs/redo_m15_9.out`](logs/redo_m15_9.out).
   - McLeod's form (Remark 15.3): [`tools/scratch/mcleod_check.py`](tools/scratch/mcleod_check.py).
 - **§16 Limitations.** See [`OPEN_QUESTIONS.md`](OPEN_QUESTIONS.md) and [`DISCREPANCIES.md`](DISCREPANCIES.md).

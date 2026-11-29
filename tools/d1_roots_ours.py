@@ -62,7 +62,7 @@ def normalise(R, roots):
 
 def cases():
     out = []
-    for D in (5, 13):
+    for D in (5, 13, 3):
         fin = [json.loads(l) for l in open(ROOT / f"data/d1_diag_{D}.jsonl")]
         fin = [r for r in fin if r.get("final")]
         refl = {tuple(r["d"]) for r in json.load(open(ROOT / f"data/diagonal_{D}.json"))["b"]
