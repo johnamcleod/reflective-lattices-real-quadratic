@@ -213,7 +213,7 @@ def main():
                          os.path.join(BUILD, f"ReflectZphi/Data/Cert{D}.olean"), mem, threads,
                          deps=[os.path.join(d, f) for f in sorted(os.listdir(d)) if f.endswith(".lean")])
         print(json.dumps(dict(aggregate=agg)), flush=True)
-        if agg["rc"] != 0 or agg["errors"]:
+        if agg["rc"] != 0 or agg["errors"] or D != 5:  # Results.lean is the Z[phi] entry point
             return
         cmd = wrap() + [os.path.join(ROOT, "tools/memcap.sh"), str(mem), lean, f"-M{mem + 3000}",
                f"-j{threads}", os.path.join(LEAN_DIR, "ReflectZphi/Results.lean")]

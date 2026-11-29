@@ -1,0 +1,213 @@
+'ReflectZphi.Data.Cert3.C000.reflective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflectZphi.Data.Cert3.C001.reflective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflectZphi.Data.Cert3.C002.reflective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflectZphi.Data.Cert3.C003.reflective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflectZphi.Data.Cert3.C004.reflective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflectZphi.Data.Cert3.C005.reflective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflectZphi.Data.Cert3.C006.reflective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflectZphi.Data.Cert3.C007.reflective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflectZphi.Data.Cert3.C008.reflective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflectZphi.Data.Cert3.C009.reflective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflectZphi.Data.Cert3.C010.reflective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflectZphi.Data.Cert3.C011.reflective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflectZphi.Data.Cert3.C012.reflective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflectZphi.Data.Cert3.C013.reflective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflectZphi.Data.Cert3.C014.reflective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflectZphi.Data.Cert3.C015.reflective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflectZphi.Data.Cert3.C016.reflective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflectZphi.Data.Cert3.C017.reflective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflectZphi.Data.Cert3.C018.reflective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflectZphi.Data.Cert3.C019.reflective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflectZphi.Data.Cert3.C020.reflective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflectZphi.Data.Cert3.C021.reflective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflectZphi.Data.Cert3.C022.reflective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflectZphi.Data.Cert3.C023.reflective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflectZphi.Data.Cert3.C024.reflective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflectZphi.Data.Cert3.C025.reflective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflectZphi.Data.Cert3.C026.reflective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflectZphi.Data.Cert3.C027.reflective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflectZphi.Data.Cert3.C028.reflective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflectZphi.Data.Cert3.C029.reflective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflectZphi.Data.Cert3.C030.reflective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflectZphi.Data.Cert3.C031.reflective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflectZphi.Data.Cert3.C032.reflective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflectZphi.Data.Cert3.C033.reflective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflectZphi.Data.Cert3.C034.reflective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflectZphi.Data.Cert3.C035.reflective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflectZphi.Data.Cert3.C036.reflective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflectZphi.Data.Cert3.C037.reflective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflectZphi.Data.Cert3.C038.reflective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflectZphi.Data.Cert3.C039.reflective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflectZphi.Data.Cert3.C040.reflective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflectZphi.Data.Cert3.C041.reflective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflectZphi.Data.Cert3.C042.reflective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflectZphi.Data.Cert3.C043.reflective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflectZphi.Data.Cert3.C044.reflective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflectZphi.Data.Cert3.C045.reflective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflectZphi.Data.Cert3.C046.reflective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflectZphi.Data.Cert3.C047.reflective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflectZphi.Data.Cert3.C048.reflective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflectZphi.Data.Cert3.C049.reflective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflectZphi.Data.Cert3.C050.reflective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflectZphi.Data.Cert3.C051.reflective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflectZphi.Data.Cert3.C052.reflective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflectZphi.Data.Cert3.C053.reflective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflectZphi.Data.Cert3.C054.reflective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflectZphi.Data.Cert3.C055.reflective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflectZphi.Data.Cert3.C056.reflective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflectZphi.Data.Cert3.C057.reflective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflectZphi.Data.Cert3.C058.reflective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflectZphi.Data.Cert3.C059.reflective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflectZphi.Data.Cert3.C060.reflective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflectZphi.Data.Cert3.C061.reflective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflectZphi.Data.Cert3.C062.reflective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflectZphi.Data.Cert3.C063.reflective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflectZphi.Data.Cert3.C064.reflective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflectZphi.Data.Cert3.C065.reflective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflectZphi.Data.Cert3.C066.reflective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflectZphi.Data.Cert3.C067.reflective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflectZphi.Data.Cert3.C068.reflective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflectZphi.Data.Cert3.C069.reflective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflectZphi.Data.Cert3.C070.reflective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflectZphi.Data.Cert3.C071.reflective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflectZphi.Data.Cert3.C072.reflective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflectZphi.Data.Cert3.C073.reflective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflectZphi.Data.Cert3.C074.reflective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflectZphi.Data.Cert3.C075.reflective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflectZphi.Data.Cert3.C076.reflective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflectZphi.Data.Cert3.C077.reflective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflectZphi.Data.Cert3.C078.reflective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflectZphi.Data.Cert3.C079.reflective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflectZphi.Data.Cert3.C080.reflective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflectZphi.Data.Cert3.C081.reflective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflectZphi.Data.Cert3.C082.reflective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflectZphi.Data.Cert3.C083.reflective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflectZphi.Data.Cert3.C084.reflective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflectZphi.Data.Cert3.C085.reflective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflectZphi.Data.Cert3.C086.reflective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflectZphi.Data.Cert3.C087.reflective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflectZphi.Data.Cert3.C088.reflective' depends on axioms: [propext, Classical.choice, Quot.sound]
+/Users/jam/dev/sandbox/reflect-zphi/tools/memcap.sh:10: nice(5) failed: operation not permitted
+footprint_mb:4: nice(5) failed: operation not permitted
+footprint_mb:5: nice(5) failed: operation not permitted
+footprint_mb:4: nice(5) failed: operation not permitted
+footprint_mb:5: nice(5) failed: operation not permitted
+footprint_mb:4: nice(5) failed: operation not permitted
+footprint_mb:5: nice(5) failed: operation not permitted
+footprint_mb:4: nice(5) failed: operation not permitted
+footprint_mb:5: nice(5) failed: operation not permitted
+footprint_mb:4: nice(5) failed: operation not permitted
+footprint_mb:5: nice(5) failed: operation not permitted
+footprint_mb:4: nice(5) failed: operation not permitted
+footprint_mb:5: nice(5) failed: operation not permitted
+footprint_mb:4: nice(5) failed: operation not permitted
+footprint_mb:5: nice(5) failed: operation not permitted
+footprint_mb:4: nice(5) failed: operation not permitted
+footprint_mb:5: nice(5) failed: operation not permitted
+footprint_mb:4: nice(5) failed: operation not permitted
+footprint_mb:5: nice(5) failed: operation not permitted
+footprint_mb:4: nice(5) failed: operation not permitted
+footprint_mb:5: nice(5) failed: operation not permitted
+footprint_mb:4: nice(5) failed: operation not permitted
+footprint_mb:5: nice(5) failed: operation not permitted
+footprint_mb:4: nice(5) failed: operation not permitted
+footprint_mb:5: nice(5) failed: operation not permitted
+footprint_mb:4: nice(5) failed: operation not permitted
+footprint_mb:5: nice(5) failed: operation not permitted
+footprint_mb:4: nice(5) failed: operation not permitted
+footprint_mb:5: nice(5) failed: operation not permitted
+footprint_mb:4: nice(5) failed: operation not permitted
+footprint_mb:5: nice(5) failed: operation not permitted
+footprint_mb:4: nice(5) failed: operation not permitted
+footprint_mb:5: nice(5) failed: operation not permitted
+footprint_mb:4: nice(5) failed: operation not permitted
+footprint_mb:5: nice(5) failed: operation not permitted
+footprint_mb:4: nice(5) failed: operation not permitted
+footprint_mb:5: nice(5) failed: operation not permitted
+footprint_mb:4: nice(5) failed: operation not permitted
+footprint_mb:5: nice(5) failed: operation not permitted
+footprint_mb:4: nice(5) failed: operation not permitted
+footprint_mb:5: nice(5) failed: operation not permitted
+footprint_mb:4: nice(5) failed: operation not permitted
+footprint_mb:5: nice(5) failed: operation not permitted
+footprint_mb:4: nice(5) failed: operation not permitted
+footprint_mb:5: nice(5) failed: operation not permitted
+footprint_mb:4: nice(5) failed: operation not permitted
+footprint_mb:5: nice(5) failed: operation not permitted
+footprint_mb:4: nice(5) failed: operation not permitted
+footprint_mb:5: nice(5) failed: operation not permitted
+footprint_mb:4: nice(5) failed: operation not permitted
+footprint_mb:5: nice(5) failed: operation not permitted
+footprint_mb:4: nice(5) failed: operation not permitted
+footprint_mb:5: nice(5) failed: operation not permitted
+footprint_mb:4: nice(5) failed: operation not permitted
+footprint_mb:5: nice(5) failed: operation not permitted
+footprint_mb:4: nice(5) failed: operation not permitted
+footprint_mb:5: nice(5) failed: operation not permitted
+footprint_mb:4: nice(5) failed: operation not permitted
+footprint_mb:5: nice(5) failed: operation not permitted
+footprint_mb:4: nice(5) failed: operation not permitted
+footprint_mb:5: nice(5) failed: operation not permitted
+footprint_mb:4: nice(5) failed: operation not permitted
+footprint_mb:5: nice(5) failed: operation not permitted
+footprint_mb:4: nice(5) failed: operation not permitted
+footprint_mb:5: nice(5) failed: operation not permitted
+footprint_mb:4: nice(5) failed: operation not permitted
+footprint_mb:5: nice(5) failed: operation not permitted
+footprint_mb:4: nice(5) failed: operation not permitted
+footprint_mb:5: nice(5) failed: operation not permitted
+footprint_mb:4: nice(5) failed: operation not permitted
+footprint_mb:5: nice(5) failed: operation not permitted
+footprint_mb:4: nice(5) failed: operation not permitted
+footprint_mb:5: nice(5) failed: operation not permitted
+footprint_mb:4: nice(5) failed: operation not permitted
+footprint_mb:5: nice(5) failed: operation not permitted
+footprint_mb:4: nice(5) failed: operation not permitted
+footprint_mb:5: nice(5) failed: operation not permitted
+footprint_mb:4: nice(5) failed: operation not permitted
+footprint_mb:5: nice(5) failed: operation not permitted
+footprint_mb:4: nice(5) failed: operation not permitted
+footprint_mb:5: nice(5) failed: operation not permitted
+footprint_mb:4: nice(5) failed: operation not permitted
+footprint_mb:5: nice(5) failed: operation not permitted
+footprint_mb:4: nice(5) failed: operation not permitted
+footprint_mb:5: nice(5) failed: operation not permitted
+footprint_mb:4: nice(5) failed: operation not permitted
+footprint_mb:5: nice(5) failed: operation not permitted
+footprint_mb:4: nice(5) failed: operation not permitted
+footprint_mb:5: nice(5) failed: operation not permitted
+footprint_mb:4: nice(5) failed: operation not permitted
+footprint_mb:5: nice(5) failed: operation not permitted
+footprint_mb:4: nice(5) failed: operation not permitted
+footprint_mb:5: nice(5) failed: operation not permitted
+footprint_mb:4: nice(5) failed: operation not permitted
+footprint_mb:5: nice(5) failed: operation not permitted
+footprint_mb:4: nice(5) failed: operation not permitted
+footprint_mb:5: nice(5) failed: operation not permitted
+footprint_mb:4: nice(5) failed: operation not permitted
+footprint_mb:5: nice(5) failed: operation not permitted
+footprint_mb:4: nice(5) failed: operation not permitted
+footprint_mb:5: nice(5) failed: operation not permitted
+footprint_mb:4: nice(5) failed: operation not permitted
+footprint_mb:5: nice(5) failed: operation not permitted
+footprint_mb:4: nice(5) failed: operation not permitted
+footprint_mb:5: nice(5) failed: operation not permitted
+memcap: peak footprint 948 MB
+      188.07 real        12.58 user        36.51 sys
+          1989836800  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              662247  page reclaims
+             1331027  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                 418  signals received
+               61052  voluntary context switches
+             1514631  involuntary context switches
+           379727051  instructions retired
+           344226192  cycles elapsed
+             1704368  peak memory footprint

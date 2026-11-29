@@ -6,12 +6,20 @@ Final status per candidate = the last pass that decided it (checkpoints/cand/<D>
 pass2, pass3, ... in order). Reflective: check_polygon on the stored cyclic roots.
 Non-reflective: check_nonreflective on the stored certificate. Writes
 data/cand_final_<D>.json with the final status and the re-check result of every
-locally simple candidate."""
+locally simple candidate.
+
+Progress: one line per candidate on stderr (n/total, kind, status, re-check result, seconds,
+ETA), slowest first in the final summary. Each result is appended to
+checkpoints/verify/<D>.jsonl as it arrives; a rerun skips candidates already there whose
+record (status, certificate) is unchanged, so an interrupted run resumes. --fresh ignores
+the resume file."""
 import glob
 import json
 import os
 import re
 import sys
+import time
+import hashlib
 from collections import Counter
 from multiprocessing import Pool
 
@@ -41,7 +49,14 @@ def final_records(D):
     return final
 
 
+def _digest(r):
+    """Identifies the certified content, so a changed certificate is re-checked."""
+    body = json.dumps([r["status"], r["gram"], r.get("roots"), r.get("cert")], sort_keys=True)
+    return hashlib.sha256(body.encode()).hexdigest()[:16]
+
+
 def check(r):
+    t0 = time.time()
     R = get_ring(D)
     G = [[from_json(R, x) for x in row] for row in r["gram"]]
     st = r["status"]
@@ -54,19 +69,48 @@ def check(r):
             ok = None
     except Exception as ex:          # recorded, never hidden
         ok = f"exception {ex!r}"
-    return {"kind": r["kind"], "key": r["key"], "li": r["li"], "status": st, "recheck": ok}
+    return {"kind": r["kind"], "key": r["key"], "li": r["li"], "status": st, "recheck": ok,
+            "digest": _digest(r), "sec": round(time.time() - t0, 2)}
 
 
 def main():
     workers = int(sys.argv[2]) if len(sys.argv) > 2 else os.cpu_count()
     final = final_records(D)
     recs = list(final.values())
-    with Pool(workers) as p:
-        out = list(p.imap_unordered(check, recs, chunksize=1))
+    ckd = os.path.join(ROOT, "checkpoints", "verify")
+    os.makedirs(ckd, exist_ok=True)
+    resume = os.path.join(ckd, f"{D}.jsonl")
+    done = {}
+    if os.path.exists(resume) and "--fresh" not in sys.argv:
+        for line in open(resume):
+            o = json.loads(line)
+            done[(o["kind"], json.dumps(o["key"]), o["li"], o["digest"])] = o
+    out, todo = [], []
+    for r in recs:
+        o = done.get((r["kind"], json.dumps(r["key"]), r["li"], _digest(r)))
+        (out.append(o) if o else todo.append(r))
+    # the slow non-reflectivity checks first, so the ETA is pessimistic rather than optimistic
+    todo.sort(key=lambda r: r["status"] != "nonreflective")
+    n0, N = len(out), len(recs)
+    print(f"verify D={D}: {N} candidates, {n0} already checked, {len(todo)} to do, "
+          f"{workers} workers", file=sys.stderr, flush=True)
+    t0 = time.time()
+    with Pool(workers) as p, open(resume, "a") as f:
+        for k, o in enumerate(p.imap_unordered(check, todo, chunksize=1), 1):
+            f.write(json.dumps(o) + "\n")
+            f.flush()
+            out.append(o)
+            el = time.time() - t0
+            eta = el / k * (len(todo) - k)
+            print(f"{n0 + k}/{N} {o['kind']} {json.dumps(o['key'])} {o['li']} "
+                  f"{o['status']}:{o['recheck']} {o['sec']}s  elapsed {el / 60:.1f}m "
+                  f"eta {eta / 60:.0f}m", file=sys.stderr, flush=True)
     summ = {"n": len(out), "status": dict(Counter(o["status"] for o in out)),
             "recheck": dict(Counter(f'{o["status"]}:{o["recheck"]}' for o in out))}
     json.dump({"summary": summ, "candidates": out},
               open(os.path.join(ROOT, "data", f"cand_final_{D}.json"), "w"))
+    slow = sorted(out, key=lambda o: -o.get("sec", 0))[:5]
+    summ["slowest_sec"] = [[o["kind"], o["status"], o.get("sec")] for o in slow]
     print(json.dumps(summ))
 
 

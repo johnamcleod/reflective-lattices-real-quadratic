@@ -22,9 +22,47 @@ from tools.b8_size import FILES  # noqa: E402
 from tools.b8_split import vertices, centre_real  # noqa: E402
 
 
+COMBO = False  # set by tools/cert_all.py --combo
+
+
+def centre_combo(R, G, corners, digits=80):
+    """High-precision variant of the float rounding below: Vr = sum w_i P_i / t_i (minimax
+    weights w from b8_split.centre_real) evaluated in Decimal at `digits` digits, then each
+    coordinate rounded to a + b*omega with conjugate near 0, scaled up until the cosh^2 bound
+    is within 1e-6 of the real one. Float Vr fails for small cells with large coordinates
+    (class 82 over Z[sqrt3]: cosh^2 494 for a cell of real cosh^2 1+6e-8). Returns (V, C2) or
+    None. Steering only: the bound is re-checked exactly by the caller."""
+    from decimal import Decimal as Dec, localcontext
+    f = lambda u, v: float(bil(G, u, v))
+    _, c2, w, _ = centre_real(G, corners, weights=True)
+    best = None
+    with localcontext() as ctx:
+        ctx.prec = digits
+        rt = Dec(R.disc).sqrt()
+        wb, wc = (Dec(R.c1) + rt) / 2, (Dec(R.c1) - rt) / 2
+        real = lambda x: (Dec(x.a) + Dec(x.b) * wb) / Dec(x.n)
+        t = [(-real(bil(G, p, p))).sqrt() for p in corners]
+        Vr = [sum(Dec(wi) * real(p[k]) / ti for wi, p, ti in zip(w, corners, t)) for k in range(3)]
+        scale = 4
+        while scale < 2 ** 200:
+            tgt = [scale * x for x in Vr]
+            V = [R(int((-x * wc / (wb - wc)).to_integral_value()),
+                   int((x / (wb - wc)).to_integral_value())) for x in tgt]
+            VV = bil(G, V, V)
+            if float(VV) < 0 and all(f(V, p) < 0 for p in corners):
+                C2 = max(f(V, p) ** 2 / (float(VV) * f(p, p)) for p in corners)
+                if best is None or C2 < best[1]:
+                    best = (V, C2)
+                if C2 <= c2 * (1 + 1e-6):
+                    break
+            scale *= 2
+    return best
+
+
 def centre_exact(R, G, corners, Vr, tol=1.10):
     """V in O^3 near the real centre Vr, scaled up until its cosh^2 bound is within tol of
-    the real one (Vr normalised)."""
+    the real one (Vr normalised). With COMBO, also the high-precision rounding (centre_combo),
+    the better of the two, and the bound to 1/4096 in place of 1/64."""
     rt = sqrt(R.disc)
     wb, wc = (R.c1 + rt) / 2, (R.c1 - rt) / 2
     f = lambda u, v: float(bil(G, u, v))
@@ -44,6 +82,12 @@ def centre_exact(R, G, corners, Vr, tol=1.10):
             if C2 <= target * tol:
                 break
         scale *= 2
+    if COMBO:
+        cb = centre_combo(R, G, corners)
+        if cb is not None and (best is None or cb[1] < best[1]):
+            best = cb
+        V, C2 = best
+        return V, Fr(C2).limit_denominator(4096) + Fr(1, 4096)
     V, C2 = best
     # exact rational bound pC/qC >= max cosh^2, checked exactly below
     C2q = Fr(C2).limit_denominator(64) + Fr(1, 64)

@@ -1,0 +1,175 @@
+{"cls": 0, "sides": 3, "chain": 3, "cells": 1, "nodes": 1919, "max_nodes": 1919, "subtrees": 26, "form": "mono", "secs": 0.2, "bytes": 8073, "modules": 1}
+{"cls": 1, "sides": 3, "chain": 3, "cells": 1, "nodes": 1617, "max_nodes": 1617, "subtrees": 26, "form": "mono", "secs": 0.1, "bytes": 8300, "modules": 1}
+{"cls": 2, "sides": 4, "chain": 5, "cells": 4, "nodes": 129514, "max_nodes": 50127, "subtrees": 3310, "form": "mono", "secs": 2.2, "bytes": 400276, "modules": 1}
+{"cls": 3, "sides": 4, "chain": 5, "cells": 4, "nodes": 20502, "max_nodes": 12557, "subtrees": 194, "form": "mono", "secs": 1.5, "bytes": 36175, "modules": 1}
+{"cls": 4, "sides": 4, "chain": 5, "cells": 4, "nodes": 18878, "max_nodes": 8727, "subtrees": 178, "form": "mono", "secs": 1.4, "bytes": 33392, "modules": 1}
+{"cls": 5, "sides": 4, "chain": 5, "cells": 4, "nodes": 36610, "max_nodes": 18107, "subtrees": 487, "form": "mono", "secs": 1.6, "bytes": 70731, "modules": 1}
+{"cls": 6, "sides": 4, "chain": 5, "cells": 3, "nodes": 6991, "max_nodes": 4129, "subtrees": 84, "form": "mono", "secs": 0.9, "bytes": 21103, "modules": 1}
+{"cls": 7, "sides": 4, "chain": 4, "cells": 1, "nodes": 1131, "max_nodes": 1131, "subtrees": 12, "form": "mono", "secs": 0.1, "bytes": 6884, "modules": 1}
+{"cls": 8, "sides": 4, "chain": 4, "cells": 3, "nodes": 43665, "max_nodes": 17035, "subtrees": 839, "form": "mono", "secs": 1.3, "bytes": 107914, "modules": 1}
+{"cls": 9, "sides": 4, "chain": 4, "cells": 3, "nodes": 26196, "max_nodes": 12113, "subtrees": 202, "form": "mono", "secs": 1.1, "bytes": 33088, "modules": 1}
+{"cls": 10, "sides": 4, "chain": 4, "cells": 1, "nodes": 2379, "max_nodes": 2379, "subtrees": 36, "form": "mono", "secs": 0.1, "bytes": 9553, "modules": 1}
+{"cls": 11, "sides": 4, "chain": 5, "cells": 4, "nodes": 15368, "max_nodes": 4941, "subtrees": 191, "form": "mono", "secs": 1.5, "bytes": 36196, "modules": 1}
+{"cls": 12, "sides": 4, "chain": 4, "cells": 3, "nodes": 13913, "max_nodes": 4719, "subtrees": 128, "form": "mono", "secs": 1.1, "bytes": 25368, "modules": 1}
+{"cls": 13, "sides": 5, "chain": 5, "cells": 1, "nodes": 2145, "max_nodes": 2145, "subtrees": 24, "form": "mono", "secs": 0.2, "bytes": 8494, "modules": 1}
+{"cls": 14, "error": "RuntimeError('cover: depth limit without an acceptable cell')"}
+{"cls": 15, "sides": 5, "chain": 5, "cells": 4, "nodes": 188619, "max_nodes": 88807, "subtrees": 4931, "form": "mono", "secs": 2.1, "bytes": 592783, "modules": 1}
+{"cls": 16, "sides": 5, "chain": 6, "cells": 5, "nodes": 31393, "max_nodes": 15217, "subtrees": 525, "form": "mono", "secs": 1.8, "bytes": 78433, "modules": 1}
+{"cls": 17, "sides": 5, "chain": 7, "cells": 6, "nodes": 62894, "max_nodes": 19985, "subtrees": 719, "form": "mono", "secs": 2.7, "bytes": 101046, "modules": 1}
+{"cls": 18, "sides": 5, "chain": 6, "cells": 5, "nodes": 64309, "max_nodes": 31479, "subtrees": 871, "form": "mono", "secs": 2.4, "bytes": 116703, "modules": 1}
+{"cls": 19, "sides": 6, "chain": 6, "cells": 5, "nodes": 303988, "max_nodes": 94677, "subtrees": 8298, "form": "mono", "secs": 4.1, "bytes": 996725, "modules": 1}
+{"cls": 20, "error": "RuntimeError('cover: depth limit without an acceptable cell')"}
+{"cls": 21, "sides": 6, "chain": 7, "cells": 6, "nodes": 103208, "max_nodes": 23131, "subtrees": 1936, "form": "mono", "secs": 3.7, "bytes": 243336, "modules": 1}
+{"cls": 22, "sides": 6, "chain": 9, "cells": 8, "nodes": 149231, "max_nodes": 24559, "subtrees": 3875, "form": "mono", "secs": 6.7, "bytes": 475931, "modules": 1}
+{"cls": 23, "error": "RuntimeError('cover: depth limit without an acceptable cell')"}
+{"cls": 24, "error": "RuntimeError('cover: depth limit without an acceptable cell')"}
+{"cls": 25, "sides": 6, "chain": 7, "cells": 6, "nodes": 224090, "max_nodes": 147343, "subtrees": 5254, "form": "mono", "secs": 3.2, "bytes": 640701, "modules": 1}
+{"cls": 26, "sides": 6, "chain": 8, "cells": 6, "nodes": 56812, "max_nodes": 16769, "subtrees": 959, "form": "mono", "secs": 3.0, "bytes": 130216, "modules": 1}
+{"cls": 27, "error": "RuntimeError('cover: depth limit without an acceptable cell')"}
+{"cls": 28, "sides": 6, "chain": 7, "cells": 6, "nodes": 169410, "max_nodes": 58497, "subtrees": 4497, "form": "mono", "secs": 4.3, "bytes": 548239, "modules": 1}
+{"cls": 29, "sides": 6, "chain": 8, "cells": 7, "nodes": 309540, "max_nodes": 90965, "subtrees": 8299, "form": "mono", "secs": 4.8, "bytes": 999031, "modules": 1}
+{"cls": 30, "sides": 6, "chain": 12, "cells": 11, "nodes": 585877, "max_nodes": 131589, "subtrees": 14194, "form": "mono", "secs": 6.9, "bytes": 1713133, "modules": 1}
+{"cls": 31, "sides": 7, "chain": 7, "cells": 6, "nodes": 358344, "max_nodes": 127519, "subtrees": 9444, "form": "mono", "secs": 3.4, "bytes": 1131162, "modules": 1}
+{"cls": 32, "sides": 7, "chain": 8, "cells": 7, "nodes": 259249, "max_nodes": 68175, "subtrees": 5999, "form": "mono", "secs": 4.1, "bytes": 727217, "modules": 1}
+{"cls": 33, "error": "RuntimeError('cover: depth limit without an acceptable cell')"}
+{"cls": 34, "error": "RuntimeError('cover: depth limit without an acceptable cell')"}
+{"cls": 35, "sides": 7, "chain": 8, "cells": 7, "nodes": 24845, "max_nodes": 6293, "subtrees": 262, "form": "mono", "secs": 2.2, "bytes": 51344, "modules": 1}
+{"cls": 36, "sides": 7, "chain": 8, "cells": 7, "nodes": 288996, "max_nodes": 58763, "subtrees": 7550, "form": "mono", "secs": 6.5, "bytes": 909626, "modules": 1}
+{"cls": 37, "sides": 8, "chain": 10, "cells": 9, "nodes": 523678, "max_nodes": 108779, "subtrees": 14258, "form": "mono", "secs": 5.0, "bytes": 1712915, "modules": 1}
+{"cls": 38, "error": "RuntimeError('cover: depth limit without an acceptable cell')"}
+{"cls": 39, "sides": 8, "chain": 10, "cells": 9, "nodes": 324353, "max_nodes": 73633, "subtrees": 7411, "form": "mono", "secs": 6.8, "bytes": 899215, "modules": 1}
+{"cls": 40, "sides": 8, "chain": 10, "cells": 9, "nodes": 121056, "max_nodes": 31959, "subtrees": 2204, "form": "mono", "secs": 4.6, "bytes": 285632, "modules": 1}
+{"cls": 41, "sides": 8, "chain": 10, "cells": 7, "nodes": 9521, "max_nodes": 2003, "subtrees": 121, "form": "mono", "secs": 2.1, "bytes": 37492, "modules": 1}
+{"cls": 42, "sides": 8, "chain": 11, "cells": 10, "nodes": 601358, "max_nodes": 144609, "subtrees": 16935, "form": "mono", "secs": 7.6, "bytes": 2032995, "modules": 1}
+{"cls": 43, "error": "RuntimeError('cover: depth limit without an acceptable cell')"}
+{"cls": 44, "error": "RuntimeError('cover: depth limit without an acceptable cell')"}
+{"cls": 45, "sides": 8, "chain": 10, "cells": 9, "nodes": 132602, "max_nodes": 39999, "subtrees": 2214, "form": "mono", "secs": 4.1, "bytes": 283700, "modules": 1}
+{"cls": 46, "sides": 8, "chain": 9, "cells": 8, "nodes": 60294, "max_nodes": 14901, "subtrees": 621, "form": "mono", "secs": 3.2, "bytes": 96099, "modules": 1}
+{"cls": 47, "sides": 8, "chain": 9, "cells": 8, "nodes": 294735, "max_nodes": 86135, "subtrees": 7022, "form": "mono", "secs": 3.7, "bytes": 852164, "modules": 1}
+{"cls": 48, "error": "RuntimeError('cover: depth limit without an acceptable cell')"}
+{"cls": 49, "error": "RuntimeError('cover: depth limit without an acceptable cell')"}
+{"cls": 50, "error": "RuntimeError('cover: depth limit without an acceptable cell')"}
+{"cls": 51, "error": "RuntimeError('cover: depth limit without an acceptable cell')"}
+{"cls": 52, "error": "RuntimeError('cover: depth limit without an acceptable cell')"}
+{"cls": 53, "sides": 10, "chain": 11, "cells": 9, "nodes": 240743, "max_nodes": 63259, "subtrees": 5729, "form": "mono", "secs": 4.8, "bytes": 700676, "modules": 1}
+{"cls": 54, "error": "RuntimeError('cover: depth limit without an acceptable cell')"}
+{"cls": 55, "error": "RuntimeError('cover: depth limit without an acceptable cell')"}
+{"cls": 56, "sides": 10, "chain": 11, "cells": 10, "nodes": 130576, "max_nodes": 40393, "subtrees": 2847, "form": "mono", "secs": 5.2, "bytes": 361836, "modules": 1}
+{"cls": 57, "error": "RuntimeError('cover: depth limit without an acceptable cell')"}
+{"cls": 58, "error": "RuntimeError('cover: depth limit without an acceptable cell')"}
+{"cls": 59, "sides": 10, "chain": 13, "cells": 12, "nodes": 854762, "max_nodes": 136307, "subtrees": 23888, "form": "mono", "secs": 7.8, "bytes": 2889151, "modules": 1}
+{"cls": 60, "error": "RuntimeError('cover: depth limit without an acceptable cell')"}
+{"cls": 61, "error": "RuntimeError('cover: depth limit without an acceptable cell')"}
+{"cls": 62, "error": "RuntimeError('cover: depth limit without an acceptable cell')"}
+{"cls": 63, "sides": 10, "chain": 12, "cells": 11, "nodes": 568015, "max_nodes": 118309, "subtrees": 14554, "form": "mono", "secs": 6.1, "bytes": 1761760, "modules": 1}
+{"cls": 64, "sides": 10, "chain": 18, "cells": 17, "nodes": 1572753, "max_nodes": 147897, "subtrees": 44067, "form": "mono", "secs": 14.9, "bytes": 5345679, "modules": 1}
+{"cls": 65, "error": "RuntimeError('cover: depth limit without an acceptable cell')"}
+{"cls": 66, "sides": 12, "chain": 15, "cells": 14, "nodes": 503662, "max_nodes": 104703, "subtrees": 13058, "form": "mono", "secs": 7.9, "bytes": 1595253, "modules": 1}
+{"cls": 67, "error": "RuntimeError('cover: depth limit without an acceptable cell')"}
+{"cls": 68, "error": "RuntimeError('cover: depth limit without an acceptable cell')"}
+{"cls": 69, "error": "RuntimeError('cover: depth limit without an acceptable cell')"}
+{"cls": 70, "error": "RuntimeError('cover: depth limit without an acceptable cell')"}
+{"cls": 71, "error": "RuntimeError('cover: depth limit without an acceptable cell')"}
+{"cls": 72, "error": "RuntimeError('cover: depth limit without an acceptable cell')"}
+{"cls": 73, "error": "RuntimeError('cover: depth limit without an acceptable cell')"}
+{"cls": 74, "error": "RuntimeError('cover: depth limit without an acceptable cell')"}
+{"cls": 75, "error": "ValueError('math domain error')"}
+{"cls": 76, "sides": 14, "chain": 15, "cells": 13, "nodes": 162453, "max_nodes": 29545, "subtrees": 3584, "form": "mono", "secs": 7.9, "bytes": 458339, "modules": 1}
+{"cls": 77, "error": "RuntimeError('cover: depth limit without an acceptable cell')"}
+{"cls": 78, "error": "RuntimeError('cover: depth limit without an acceptable cell')"}
+{"cls": 79, "error": "RuntimeError('cover: depth limit without an acceptable cell')"}
+{"cls": 80, "error": "ValueError('math domain error')"}
+{"cls": 81, "sides": 16, "chain": 20, "cells": 19, "nodes": 832019, "max_nodes": 125901, "subtrees": 21581, "form": "mono", "secs": 11.0, "bytes": 2662272, "modules": 1}
+{"cls": 82, "error": "ZeroDivisionError('float division by zero')"}
+{"cls": 83, "error": "ValueError('math domain error')"}
+{"cls": 84, "error": "ValueError('math domain error')"}
+{"cls": 85, "error": "RuntimeError('cover: depth limit without an acceptable cell')"}
+{"cls": 86, "error": "RuntimeError('cover: depth limit without an acceptable cell')"}
+{"cls": 87, "error": "RuntimeError('cover: depth limit without an acceptable cell')"}
+{"cls": 88, "error": "RuntimeError('cover: depth limit without an acceptable cell')"}
+{"cls": 14, "sides": 5, "chain": 5, "cells": 1, "nodes": 1323, "max_nodes": 1323, "subtrees": 0, "form": "sub", "secs": 3714.0, "bytes": 155792, "modules": 5}
+{"cls": 75, "error": "ValueError('math domain error')"}
+{"cls": 75, "error": "RuntimeError('cover: depth limit without an acceptable cell')"}
+{"cls": 3, "sides": 4, "chain": 4, "cells": 1, "nodes": 2574, "max_nodes": 2574, "subtrees": 0, "form": "sub", "secs": 35.1, "bytes": 21806, "modules": 5}
+{"cls": 35, "sides": 7, "chain": 7, "cells": 2, "nodes": 3258, "max_nodes": 1730, "subtrees": 0, "form": "sub", "secs": 50.5, "bytes": 36217, "modules": 5}
+{"cls": 9, "sides": 4, "chain": 4, "cells": 3, "nodes": 3660, "max_nodes": 1698, "subtrees": 0, "form": "sub", "secs": 78.1, "bytes": 40471, "modules": 5}
+{"cls": 16, "sides": 5, "chain": 5, "cells": 3, "nodes": 3038, "max_nodes": 1602, "subtrees": 0, "form": "sub", "secs": 86.7, "bytes": 47284, "modules": 5}
+{"cls": 5, "sides": 4, "chain": 5, "cells": 3, "nodes": 3092, "max_nodes": 1658, "subtrees": 0, "form": "sub", "secs": 37.8, "bytes": 36300, "modules": 5}
+{"cls": 8, "sides": 4, "chain": 4, "cells": 1, "nodes": 1502, "max_nodes": 1502, "subtrees": 0, "form": "sub", "secs": 81.2, "bytes": 30735, "modules": 5}
+{"cls": 26, "sides": 6, "chain": 7, "cells": 5, "nodes": 5284, "max_nodes": 2616, "subtrees": 0, "form": "sub", "secs": 95.5, "bytes": 67921, "modules": 6}
+{"cls": 46, "sides": 8, "chain": 8, "cells": 3, "nodes": 6911, "max_nodes": 3531, "subtrees": 0, "form": "sub", "secs": 121.8, "bytes": 60837, "modules": 6}
+{"cls": 17, "sides": 5, "chain": 6, "cells": 4, "nodes": 4992, "max_nodes": 2769, "subtrees": 0, "form": "sub", "secs": 107.6, "bytes": 73058, "modules": 6}
+{"cls": 18, "sides": 5, "chain": 5, "cells": 2, "nodes": 2900, "max_nodes": 1974, "subtrees": 0, "form": "sub", "secs": 117.7, "bytes": 51516, "modules": 5}
+{"cls": 21, "sides": 6, "chain": 6, "cells": 2, "nodes": 3736, "max_nodes": 3029, "subtrees": 0, "form": "sub", "secs": 431.5, "bytes": 103462, "modules": 6}
+{"cls": 40, "sides": 8, "chain": 8, "cells": 4, "nodes": 5682, "max_nodes": 2271, "subtrees": 0, "form": "sub", "secs": 393.7, "bytes": 101057, "modules": 6}
+{"cls": 2, "sides": 4, "chain": 4, "cells": 1, "nodes": 1086, "max_nodes": 1086, "subtrees": 0, "form": "sub", "secs": 142.9, "bytes": 35120, "modules": 5}
+{"cls": 56, "sides": 10, "chain": 11, "cells": 7, "nodes": 6097, "max_nodes": 1470, "subtrees": 0, "form": "sub", "secs": 284.0, "bytes": 99105, "modules": 6}
+{"cls": 45, "sides": 8, "chain": 8, "cells": 4, "nodes": 6736, "max_nodes": 2988, "subtrees": 0, "form": "sub", "secs": 116.9, "bytes": 89640, "modules": 7}
+{"cls": 22, "sides": 6, "chain": 6, "cells": 3, "nodes": 3566, "max_nodes": 1296, "subtrees": 0, "form": "sub", "secs": 699.9, "bytes": 190670, "modules": 7}
+{"cls": 76, "sides": 14, "chain": 14, "cells": 7, "nodes": 11396, "max_nodes": 3366, "subtrees": 0, "form": "sub", "secs": 86.4, "bytes": 92272, "modules": 7}
+{"cls": 28, "sides": 6, "chain": 6, "cells": 1, "nodes": 2529, "max_nodes": 2529, "subtrees": 0, "form": "sub", "secs": 219.9, "bytes": 61302, "modules": 5}
+{"cls": 15, "sides": 5, "chain": 5, "cells": 1, "nodes": 1385, "max_nodes": 1385, "subtrees": 0, "form": "sub", "secs": 160.7, "bytes": 38297, "modules": 5}
+{"cls": 25, "sides": 6, "chain": 6, "cells": 3, "nodes": 5358, "max_nodes": 2450, "subtrees": 0, "form": "sub", "secs": 59.7, "bytes": 42947, "modules": 5}
+{"cls": 53, "sides": 10, "chain": 11, "cells": 6, "nodes": 7136, "max_nodes": 2348, "subtrees": 0, "form": "sub", "secs": 107.1, "bytes": 75504, "modules": 6}
+{"cls": 32, "sides": 7, "chain": 7, "cells": 3, "nodes": 5566, "max_nodes": 2604, "subtrees": 0, "form": "sub", "secs": 115.2, "bytes": 100447, "modules": 6}
+{"cls": 47, "sides": 8, "chain": 9, "cells": 6, "nodes": 8352, "max_nodes": 2246, "subtrees": 0, "form": "sub", "secs": 80.9, "bytes": 75206, "modules": 6}
+{"cls": 36, "sides": 7, "chain": 7, "cells": 2, "nodes": 4810, "max_nodes": 2736, "subtrees": 0, "form": "sub", "secs": 948.5, "bytes": 160749, "modules": 7}
+{"cls": 19, "sides": 6, "chain": 6, "cells": 1, "nodes": 1722, "max_nodes": 1722, "subtrees": 0, "form": "sub", "secs": 1037.6, "bytes": 83335, "modules": 5}
+{"cls": 29, "sides": 6, "chain": 6, "cells": 2, "nodes": 4726, "max_nodes": 2747, "subtrees": 0, "form": "sub", "secs": 224.1, "bytes": 106873, "modules": 6}
+{"cls": 39, "sides": 8, "chain": 8, "cells": 3, "nodes": 5522, "max_nodes": 2916, "subtrees": 0, "form": "sub", "secs": 1082.2, "bytes": 209073, "modules": 7}
+{"cls": 31, "sides": 7, "chain": 7, "cells": 3, "nodes": 2423, "max_nodes": 1107, "subtrees": 0, "form": "sub", "secs": 88.3, "bytes": 61249, "modules": 6}
+{"cls": 66, "sides": 12, "chain": 15, "cells": 10, "nodes": 6242, "max_nodes": 809, "subtrees": 0, "form": "sub", "secs": 243.6, "bytes": 175044, "modules": 8}
+{"cls": 37, "sides": 8, "chain": 8, "cells": 5, "nodes": 6762, "max_nodes": 1598, "subtrees": 0, "form": "sub", "secs": 746.7, "bytes": 121203, "modules": 7}
+{"cls": 63, "sides": 10, "chain": 11, "cells": 7, "nodes": 6910, "max_nodes": 2253, "subtrees": 0, "form": "sub", "secs": 174.2, "bytes": 114614, "modules": 7}
+{"cls": 30, "sides": 6, "chain": 7, "cells": 4, "nodes": 5706, "max_nodes": 2413, "subtrees": 0, "form": "sub", "secs": 218.2, "bytes": 113954, "modules": 7}
+{"cls": 81, "sides": 16, "chain": 16, "cells": 7, "nodes": 11964, "max_nodes": 2180, "subtrees": 0, "form": "sub", "secs": 338.3, "bytes": 177024, "modules": 8}
+{"cls": 59, "sides": 10, "chain": 10, "cells": 5, "nodes": 8130, "max_nodes": 2638, "subtrees": 0, "form": "sub", "secs": 504.0, "bytes": 149229, "modules": 7}
+{"cls": 42, "sides": 8, "chain": 8, "cells": 5, "nodes": 8395, "max_nodes": 2553, "subtrees": 0, "form": "sub", "secs": 1209.2, "bytes": 295914, "modules": 9}
+{"cls": 23, "sides": 6, "chain": 6, "cells": 2, "nodes": 4808, "max_nodes": 2883, "subtrees": 0, "form": "sub", "secs": 258.4, "bytes": 98564, "modules": 6}
+{"cls": 64, "sides": 10, "chain": 11, "cells": 9, "nodes": 9218, "max_nodes": 1608, "subtrees": 0, "form": "sub", "secs": 1200.6, "bytes": 466433, "modules": 13}
+{"cls": 27, "sides": 6, "chain": 8, "cells": 7, "nodes": 7428, "max_nodes": 1712, "subtrees": 0, "form": "sub", "secs": 128.3, "bytes": 87902, "modules": 6}
+{"cls": 24, "sides": 6, "chain": 6, "cells": 2, "nodes": 3358, "max_nodes": 1950, "subtrees": 0, "form": "sub", "secs": 564.4, "bytes": 173228, "modules": 7}
+{"cls": 34, "sides": 7, "chain": 7, "cells": 3, "nodes": 4827, "max_nodes": 2519, "subtrees": 0, "form": "sub", "secs": 206.0, "bytes": 97534, "modules": 6}
+{"cls": 20, "sides": 6, "chain": 6, "cells": 1, "nodes": 2009, "max_nodes": 2009, "subtrees": 0, "form": "sub", "secs": 1470.0, "bytes": 127397, "modules": 6}
+{"cls": 33, "sides": 7, "chain": 8, "cells": 6, "nodes": 6962, "max_nodes": 3102, "subtrees": 0, "form": "sub", "secs": 1071.4, "bytes": 442273, "modules": 9}
+{"cls": 44, "sides": 8, "chain": 10, "cells": 7, "nodes": 8689, "max_nodes": 3318, "subtrees": 0, "form": "sub", "secs": 148.7, "bytes": 93546, "modules": 6}
+{"cls": 38, "sides": 8, "chain": 8, "cells": 4, "nodes": 5500, "max_nodes": 2805, "subtrees": 0, "form": "sub", "secs": 807.1, "bytes": 178272, "modules": 7}
+{"cls": 49, "sides": 8, "chain": 9, "cells": 6, "nodes": 12632, "max_nodes": 2882, "subtrees": 0, "form": "sub", "secs": 188.5, "bytes": 93767, "modules": 7}
+{"cls": 43, "sides": 8, "chain": 8, "cells": 4, "nodes": 8330, "max_nodes": 2773, "subtrees": 0, "form": "sub", "secs": 962.1, "bytes": 277955, "modules": 9}
+{"cls": 48, "sides": 8, "chain": 9, "cells": 5, "nodes": 7695, "max_nodes": 2807, "subtrees": 0, "form": "sub", "secs": 509.3, "bytes": 223970, "modules": 9}
+{"cls": 50, "sides": 9, "chain": 9, "cells": 5, "nodes": 5652, "max_nodes": 2177, "subtrees": 0, "form": "sub", "secs": 485.7, "bytes": 270163, "modules": 8}
+{"cls": 51, "sides": 9, "chain": 9, "cells": 4, "nodes": 7110, "max_nodes": 2868, "subtrees": 0, "form": "sub", "secs": 597.9, "bytes": 232527, "modules": 9}
+{"cls": 52, "sides": 10, "chain": 10, "cells": 4, "nodes": 6076, "max_nodes": 2274, "subtrees": 0, "form": "sub", "secs": 567.9, "bytes": 104698, "modules": 6}
+{"cls": 55, "sides": 10, "chain": 11, "cells": 6, "nodes": 8644, "max_nodes": 2489, "subtrees": 0, "form": "sub", "secs": 294.2, "bytes": 98589, "modules": 6}
+{"cls": 58, "sides": 10, "chain": 10, "cells": 6, "nodes": 8114, "max_nodes": 2166, "subtrees": 0, "form": "sub", "secs": 837.6, "bytes": 382689, "modules": 9}
+{"cls": 60, "sides": 10, "chain": 10, "cells": 6, "nodes": 8402, "max_nodes": 2131, "subtrees": 0, "form": "sub", "secs": 368.5, "bytes": 203955, "modules": 8}
+{"cls": 61, "sides": 10, "chain": 13, "cells": 9, "nodes": 6586, "max_nodes": 1810, "subtrees": 0, "form": "sub", "secs": 335.0, "bytes": 202316, "modules": 9}
+{"cls": 54, "sides": 10, "chain": 10, "cells": 5, "nodes": 7752, "max_nodes": 2896, "subtrees": 0, "form": "sub", "secs": 2432.5, "bytes": 425062, "modules": 10}
+{"cls": 62, "sides": 10, "chain": 10, "cells": 5, "nodes": 8753, "max_nodes": 2673, "subtrees": 0, "form": "sub", "secs": 611.0, "bytes": 283472, "modules": 9}
+{"cls": 67, "sides": 12, "chain": 13, "cells": 8, "nodes": 6606, "max_nodes": 1177, "subtrees": 0, "form": "sub", "secs": 427.6, "bytes": 229118, "modules": 9}
+{"cls": 57, "sides": 10, "chain": 10, "cells": 5, "nodes": 7079, "max_nodes": 1849, "subtrees": 0, "form": "sub", "secs": 2722.0, "bytes": 454287, "modules": 10}
+{"cls": 65, "sides": 11, "chain": 11, "cells": 5, "nodes": 8569, "max_nodes": 2329, "subtrees": 0, "form": "sub", "secs": 884.9, "bytes": 328640, "modules": 10}
+{"cls": 69, "sides": 12, "chain": 14, "cells": 9, "nodes": 7478, "max_nodes": 1410, "subtrees": 0, "form": "sub", "secs": 347.9, "bytes": 136425, "modules": 7}
+{"cls": 70, "sides": 12, "chain": 12, "cells": 7, "nodes": 13542, "max_nodes": 3408, "subtrees": 0, "form": "sub", "secs": 388.9, "bytes": 207146, "modules": 8}
+{"cls": 71, "sides": 12, "chain": 13, "cells": 10, "nodes": 8452, "max_nodes": 1437, "subtrees": 0, "form": "sub", "secs": 455.1, "bytes": 290362, "modules": 10}
+{"cls": 72, "sides": 14, "chain": 15, "cells": 11, "nodes": 15075, "max_nodes": 2660, "subtrees": 0, "form": "sub", "secs": 1368.8, "bytes": 588696, "modules": 12}
+{"cls": 73, "sides": 14, "chain": 15, "cells": 10, "nodes": 13805, "max_nodes": 3027, "subtrees": 0, "form": "sub", "secs": 1220.4, "bytes": 221082, "modules": 9}
+{"cls": 68, "sides": 12, "chain": 12, "cells": 5, "nodes": 7609, "max_nodes": 2389, "subtrees": 0, "form": "sub", "secs": 2471.6, "bytes": 335217, "modules": 8}
+{"cls": 77, "sides": 14, "chain": 14, "cells": 7, "nodes": 12030, "max_nodes": 3004, "subtrees": 0, "form": "sub", "secs": 1439.6, "bytes": 307882, "modules": 10}
+{"cls": 78, "sides": 14, "chain": 15, "cells": 11, "nodes": 12559, "max_nodes": 2077, "subtrees": 0, "form": "sub", "secs": 424.9, "bytes": 223977, "modules": 9}
+{"cls": 79, "sides": 14, "chain": 15, "cells": 9, "nodes": 10682, "max_nodes": 2234, "subtrees": 0, "form": "sub", "secs": 383.4, "bytes": 156692, "modules": 7}
+{"cls": 74, "sides": 14, "chain": 14, "cells": 7, "nodes": 11151, "max_nodes": 3075, "subtrees": 0, "form": "sub", "secs": 6954.8, "bytes": 1145596, "modules": 19}
+{"cls": 80, "sides": 16, "chain": 16, "cells": 10, "nodes": 10674, "max_nodes": 2676, "subtrees": 0, "form": "sub", "secs": 9922.1, "bytes": 1209807, "modules": 14}
+{"cls": 83, "sides": 16, "chain": 18, "cells": 14, "nodes": 55024, "max_nodes": 43017, "subtrees": 0, "form": "sub", "secs": 12874.1, "bytes": 1715274, "modules": 22}
+{"cls": 82, "error": "RuntimeError('cover_sub: depth limit without an acceptable cell')"}
+{"cls": 85, "sides": 16, "chain": 17, "cells": 10, "nodes": 11074, "max_nodes": 1964, "subtrees": 0, "form": "sub", "secs": 1456.1, "bytes": 237341, "modules": 7}
+{"cls": 86, "sides": 16, "chain": 17, "cells": 12, "nodes": 12774, "max_nodes": 1681, "subtrees": 0, "form": "sub", "secs": 2698.7, "bytes": 839509, "modules": 16}
+{"cls": 84, "error": "RuntimeError('cover_sub: depth limit without an acceptable cell')"}
+{"cls": 87, "sides": 18, "chain": 18, "cells": 13, "nodes": 16704, "max_nodes": 2914, "subtrees": 0, "form": "sub", "secs": 469.5, "bytes": 220499, "modules": 8}
+{"cls": 88, "sides": 20, "chain": 21, "cells": 11, "nodes": 15539, "max_nodes": 2817, "subtrees": 0, "form": "sub", "secs": 846.8, "bytes": 380228, "modules": 11}
+{"cls": 84, "error": "RuntimeError('cover_sub: depth limit without an acceptable cell')"}
+{"cls": 12, "sides": 4, "chain": 4, "cells": 1, "nodes": 2065, "max_nodes": 2065, "subtrees": 0, "form": "sub", "secs": 60.3, "bytes": 30580, "modules": 5}
+{"cls": 11, "sides": 4, "chain": 4, "cells": 1, "nodes": 1308, "max_nodes": 1308, "subtrees": 0, "form": "sub", "secs": 62.7, "bytes": 26020, "modules": 5}
+{"cls": 82, "sides": 16, "chain": 17, "cells": 9, "nodes": 12613, "max_nodes": 2749, "subtrees": 0, "form": "sub", "secs": 32353.1, "bytes": 1176024, "modules": 10}
+{"cls": 84, "sides": 16, "chain": 17, "cells": 11, "nodes": 11497, "max_nodes": 2361, "subtrees": 0, "form": "sub", "secs": 20774.4, "bytes": 2126037, "modules": 11}
+{"cls": 75, "sides": 14, "chain": 14, "cells": 10, "nodes": 18364, "max_nodes": 3748, "subtrees": 0, "form": "sub", "secs": 90065.7, "bytes": 6542946, "modules": 32}

@@ -18,7 +18,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 
-from zphi.ring import get_ring, from_json, assoc_key, is_squarefree  # noqa: E402
+from zphi.ring import get_ring, from_json, assoc_key, is_squarefree, sq_normalise  # noqa: E402
 from zphi.chamber import chamber_search  # noqa: E402
 from zphi.vinberg import check_polygon  # noqa: E402
 from zphi.isometry import find_isometry, invariant_key  # noqa: E402
@@ -27,6 +27,7 @@ from zphi.linalg import mat_mul, transpose, det, bil  # noqa: E402
 _ARGS = [a for a in sys.argv[1:] if not a.startswith("--")]
 D = int(next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--D=")), 5))
 R = get_ring(D)
+ONLY_A = "--only-a" in sys.argv
 NMAX = int(_ARGS[0]) if len(_ARGS) > 0 else 200
 WORKERS = int(_ARGS[1]) if len(_ARGS) > 1 else 8
 LIMIT = 1800
@@ -105,7 +106,11 @@ def diag_values(nmax):
             n = -z.norm_num()
             if n > nmax or not is_squarefree(z):
                 continue
-            k = assoc_key(z)
+            # <-d,1,1> = <-u^2 d,1,1> (rescale e0 by u): d matters modulo unit squares.
+            # Under (N2) a sign-(+,-) d is unique up to U^2 within its associates; without
+            # it, d and eps*d are different lattices (key: z*flip is totally positive).
+            k = assoc_key(z) if R.n2 else sq_normalise(z * R.flip).to_json()
+            k = json.dumps(k) if not isinstance(k, (str, tuple)) else k
             if k in seen:
                 continue
             seen.add(k)
@@ -134,23 +139,35 @@ def main():
         if 4 not in ang:
             continue
         b2.append(lab)
-        Gd, st, droots = chamber_of_diag(det(G))
-        rec = {"class": lab, "det": det(G).to_json(), "angles": ang, "diag_status": st}
-        if st == "reflective":
-            P = find_isometry(Gd, droots, G, rts)
-            if P is not None:
-                assert mat_mul(mat_mul(transpose(P), G), P) == Gd
-                rec["phi"] = [[x.to_json() for x in row] for row in P]
+        rec = {"class": lab, "det": det(G).to_json(), "angles": ang}
+        # classes are up to similarity L ~ eps L when (N2) fails: try both scales
+        for sc in ([R.one] if R.n2 else [R.one, R.eps]):
+            Gs = [[sc * x for x in rw] for rw in G]
+            Gd, st, droots = chamber_of_diag(det(Gs))
+            rec.setdefault("diag_status", st)
+            if st == "reflective":
+                P = find_isometry(Gd, droots, Gs, rts)
+                if P is not None:
+                    assert mat_mul(mat_mul(transpose(P), Gs), P) == Gd
+                    rec["diag_status"] = st
+                    rec["scale"] = sc.to_json()
+                    rec["phi"] = [[x.to_json() for x in row] for row in P]
+                    break
         rec["ok"] = "phi" in rec
         part_a.append(rec)
         print(json.dumps({k: v for k, v in rec.items() if k != "phi"}), flush=True)
-    # (b)
+    # (b); --only-a reuses the part (b) results already in data/diagonal_{D}.json
     from multiprocessing import Pool
-    ds = diag_values(NMAX)
-    print(f"(b): {len(ds)} values of d with |N(d)| <= {NMAX}", flush=True)
-    with Pool(WORKERS) as pool:
-        part_b = list(pool.imap_unordered(run_d, [z.to_json() for z in ds], chunksize=1))
-    keyed = {lab: invariant_key(*reps[lab]) for lab in b2}
+    if ONLY_A:
+        part_b = json.load(open(os.path.join(ROOT, "data", f"diagonal_{D}.json")))["b"]
+    else:
+        ds = diag_values(NMAX)
+        print(f"(b): {len(ds)} values of d with |N(d)| <= {NMAX}", flush=True)
+        with Pool(WORKERS) as pool:
+            part_b = list(pool.imap_unordered(run_d, [z.to_json() for z in ds], chunksize=1))
+    # match against every class (not only the pi/4 ones): a cheap superset, and safe if
+    # e0 carries more than four mirrors (no (N2): unit norms other than 1 may occur)
+    keyed = {lab: invariant_key(*reps[lab]) for lab in reps}
     for rec in part_b:
         if rec["status"] != "reflective":
             continue
@@ -159,8 +176,13 @@ def main():
         roots = [[from_json(R, x) for x in v] for v in rec["roots"]]
         rec["in_list"] = None
         k = invariant_key(G, roots)
-        for lab in b2:
-            if keyed[lab] == k and find_isometry(G, roots, *reps[lab]) is not None:
+        for lab in reps:
+            if keyed[lab] != k:
+                continue
+            Gr, rr = reps[lab]
+            # classes are up to similarity L ~ eps L when (N2) fails
+            if any(find_isometry(G, roots, [[sc * x for x in rw] for rw in Gr], rr) is not None
+                   for sc in ([R.one] if R.n2 else [R.one, R.eps])):
                 rec["in_list"] = lab
                 break
     from collections import Counter

@@ -1,0 +1,33 @@
+import ReflectZphi.Data.Cert3.C052.Base
+
+namespace ReflectZphi.Data.Cert3.C052
+
+open ReflectZphi ReflectZphi.Lattice ReflectZphi.PolyEnum ReflectZphi.RootNorms
+  ReflectZphi.Enum ReflectZphi.Cells ReflectZphi.Check ReflectZphi.Split
+  ReflectZphi.FastLeaf ReflectZphi.Sublat
+
+theorem subd3_0_0 : subd3_0 [-2] = true := by decide +kernel
+theorem subd3_0_1 : subd3_0 [-1] = true := by decide +kernel
+theorem subd3_0_2 : subd3_0 [0, -3] = true := by decide +kernel
+theorem subd3_0_3 : subd3_0 [0, -2] = true := by decide +kernel
+theorem subd3_0_4 : subd3_0 [0, -1] = true := by decide +kernel
+theorem subd3_0_5 : subd3_0 [0, 0] = true := by decide +kernel
+theorem subd3_0_6 : subd3_0 [0, 1] = true := by decide +kernel
+theorem subd3_0_7 : subd3_0 [0, 2] = true := by decide +kernel
+theorem subd3_0_8 : subd3_0 [1] = true := by decide +kernel
+theorem subd3_0_9 : subd3_0 [2] = true := by decide +kernel
+theorem sbd3_0_0 : ∀ q ∈ blkd3_0_0, subd3_0 q = true := by
+  unfold blkd3_0_0
+  exact List.forall_mem_cons.2 ⟨subd3_0_0, List.forall_mem_cons.2 ⟨subd3_0_1, List.forall_mem_cons.2 ⟨subd3_0_2, List.forall_mem_cons.2 ⟨subd3_0_3, List.forall_mem_cons.2 ⟨subd3_0_4, List.forall_mem_cons.2 ⟨subd3_0_5, List.forall_mem_cons.2 ⟨subd3_0_6, List.forall_mem_cons.2 ⟨subd3_0_7, List.forall_mem_cons.2 ⟨subd3_0_8, List.forall_mem_cons.2 ⟨subd3_0_9, List.forall_mem_nil _⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩
+theorem ld_okd3_1 : ldCheck G d3_1.U d3_1.ms ldd3_1 = true := by decide +kernel
+theorem pre_okd3_1 : subPre G cell3 d3_1 = true := by decide +kernel
+theorem subd3_1_0 : subd3_1 [-2] = true := by decide +kernel
+theorem subd3_1_1 : subd3_1 [-1] = true := by decide +kernel
+theorem subd3_1_2 : subd3_1 [0] = true := by decide +kernel
+theorem subd3_1_3 : subd3_1 [1] = true := by decide +kernel
+theorem subd3_1_4 : subd3_1 [2] = true := by decide +kernel
+theorem sbd3_1_0 : ∀ q ∈ blkd3_1_0, subd3_1 q = true := by
+  unfold blkd3_1_0
+  exact List.forall_mem_cons.2 ⟨subd3_1_0, List.forall_mem_cons.2 ⟨subd3_1_1, List.forall_mem_cons.2 ⟨subd3_1_2, List.forall_mem_cons.2 ⟨subd3_1_3, List.forall_mem_cons.2 ⟨subd3_1_4, List.forall_mem_nil _⟩⟩⟩⟩⟩
+
+end ReflectZphi.Data.Cert3.C052

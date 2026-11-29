@@ -36,27 +36,43 @@ def fr(G, u, v):
     return sum(float(G[i][j]) * u[i] * v[j] for i in range(3) for j in range(3))
 
 
-def centre_real(G, corners):
-    """Minimax centre (floats) of the corners; returns (Vr, max cosh^2)."""
+def centre_real(G, corners, weights=False):
+    """Minimax centre (floats) of the corners; returns (Vr, max cosh^2).
+
+    The iteration runs in corner coordinates, V = sum w_i P_i/|P_i|, with the corners' Gram
+    matrix computed exactly and normalised: its entries are -cosh d(P_i, P_j) <= -1, all of
+    one sign, so nothing cancels. (Evaluating G on float vectors cancelled catastrophically
+    for large entries, e.g. over Z[sqrt3], and gave sqrt of a negative number.) Only Vr
+    itself is assembled in coordinates; it steers centre_exact, which re-checks exactly.
+    With weights=True also returns (w, t): Vr is proportional to sum w_i P_i / t_i."""
+    exact = not isinstance(corners[0][0], float)
+    n = len(corners)
+    if exact:
+        M = [[float(bil(G, corners[i], corners[j])) for j in range(n)] for i in range(n)]
+    else:
+        M = [[fr(G, corners[i], corners[j]) for j in range(n)] for i in range(n)]
+    t = [sqrt(-M[i][i]) for i in range(n)]
+    Mh = [[M[i][j] / (t[i] * t[j]) for j in range(n)] for i in range(n)]
     Pr = [[float(c) for c in p] for p in corners]
-    Pn = []
-    for p in Pr:
-        t = sqrt(-fr(G, p, p))
-        Pn.append([x / t for x in p])
-    n = len(Pn)
-    w = [1.0] * n
+    Pn = [[x / t[i] for x in Pr[i]] for i in range(n)]
+
+    def qform(w):
+        return sum(w[i] * Mh[i][j] * w[j] for i in range(n) for j in range(n))
+
+    w = [1.0 / n] * n
     for it in range(300):
-        Vr = [sum(w[i] * Pn[i][k] for i in range(n)) for k in range(3)]
-        tv = sqrt(-fr(G, Vr, Vr))
-        ch = [-fr(G, Vr, Pn[i]) / tv for i in range(n)]
+        tv = sqrt(-qform(w))
+        ch = [-sum(w[i] * Mh[i][j] for i in range(n)) / tv for j in range(n)]
         j = max(range(n), key=lambda i: ch[i])
         w[j] *= 1.0 + 0.5 / (1 + it / 20)
         tot = sum(w)
         w = [x / tot for x in w]
-    Vr = [sum(w[i] * Pn[i][k] for i in range(n)) for k in range(3)]
-    tv = sqrt(-fr(G, Vr, Vr))
-    Vr = [x / tv for x in Vr]
-    return Vr, max((fr(G, Vr, p)) ** 2 for p in Pn)
+    tv = sqrt(-qform(w))
+    Vr = [sum(w[i] * Pn[i][k] for i in range(n)) / tv for k in range(3)]
+    c2 = max((sum(w[i] * Mh[i][j] for i in range(n)) / tv) ** 2 for j in range(n))
+    if weights:
+        return Vr, c2, w, t
+    return Vr, c2
 
 
 def centre_exact(R, G, corners, Vr):
@@ -108,9 +124,16 @@ def leaf_cost(R, G, corners, norms, cap=10 ** 8):
     return best
 
 
+def _q(G, X, Y):
+    """G(X, Y) as a float: exact first for exact vectors (no cancellation), see centre_real."""
+    if isinstance(X[0], float) or isinstance(Y[0], float):
+        return fr(G, [float(c) for c in X], [float(c) for c in Y])
+    return float(bil(G, X, Y))
+
+
 def split_point(G, X, Y):
-    tx = sqrt(-fr(G, [float(c) for c in X], [float(c) for c in X]))
-    ty = sqrt(-fr(G, [float(c) for c in Y], [float(c) for c in Y]))
+    tx = sqrt(-_q(G, X, X))
+    ty = sqrt(-_q(G, Y, Y))
     r = ty / tx            # midpoint direction X/tx + Y/ty ~ r X + Y
     best = None
     for k in range(1, 9):
@@ -129,9 +152,7 @@ def subdivide(G, tri, thr, depth=0, maxdepth=12):
     A, B, C = tri
     # longest edge
     def ch(X, Y):
-        Xr = [float(c) for c in X]
-        Yr = [float(c) for c in Y]
-        return -fr(G, Xr, Yr) / sqrt(fr(G, Xr, Xr) * fr(G, Yr, Yr))
+        return -_q(G, X, Y) / sqrt(_q(G, X, X) * _q(G, Y, Y))
     edges = [(ch(A, B), 0), (ch(B, C), 1), (ch(C, A), 2)]
     _, e = max(edges)
     if e == 1:

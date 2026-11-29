@@ -1,0 +1,98 @@
+import ReflectZphi.Cert.Sublat
+import ReflectZphi.Data.Cert3.C025.Base
+import ReflectZphi.Data.Cert3.C025.Pchk
+import ReflectZphi.Data.Cert3.C025.Pnorms
+import ReflectZphi.Data.Cert3.C025.P000
+
+namespace ReflectZphi.Data.Cert3.C025
+
+open ReflectZphi ReflectZphi.Lattice ReflectZphi.PolyEnum ReflectZphi.RootNorms
+  ReflectZphi.Enum ReflectZphi.Cells ReflectZphi.Check ReflectZphi.Split
+  ReflectZphi.FastLeaf ReflectZphi.Sublat
+
+theorem hd : (0 : ℝ) < ((0 : ℤ) : ℝ) ^ 2 + 4 * ((3 : ℤ) : ℝ) := by norm_num
+theorem adm : Admissible hd.le G := admCheck_sound hd basis_ok adm_ok
+
+theorem coverd0_0 : (coverL d0_0.aL d0_0.w 6 2 6 (fun _ => 0) (d0_0.S * d0_0.K) [] preLd0_0).isSome = true := by decide +kernel
+theorem subsd0_0 : ∀ q ∈ preLd0_0, subd0_0 q = true := by
+  unfold preLd0_0
+  exact sbd0_0_0
+theorem en_okd0_0 : subEnum G n Ps d0_0 = true :=
+  subEnum_fast ld_okd0_0 (enumS_of_coverL coverd0_0 subsd0_0)
+theorem coverd0_1 : (coverL d0_1.aL d0_1.w 6 2 6 (fun _ => 0) (d0_1.S * d0_1.K) [] preLd0_1).isSome = true := by decide +kernel
+theorem subsd0_1 : ∀ q ∈ preLd0_1, subd0_1 q = true := by
+  unfold preLd0_1
+  exact sbd0_1_0
+theorem en_okd0_1 : subEnum G n Ps d0_1 = true :=
+  subEnum_fast ld_okd0_1 (enumS_of_coverL coverd0_1 subsd0_1)
+theorem cov_ok0 : normsCovered normsL [d0_0, d0_1] = true := by decide +kernel
+theorem cell_ok0 : CellOK hd G n Ps normsL cell0 :=
+  cellOK_of hd adm (by decide +kernel) cov_ok0 (by
+    intro d hd
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hd
+    rcases hd with rfl | rfl
+    · exact ⟨pre_okd0_0, en_okd0_0⟩
+    · exact ⟨pre_okd0_1, en_okd0_1⟩
+  )
+theorem coverd1_0 : (coverL d1_0.aL d1_0.w 6 2 6 (fun _ => 0) (d1_0.S * d1_0.K) [] preLd1_0).isSome = true := by decide +kernel
+theorem subsd1_0 : ∀ q ∈ preLd1_0, subd1_0 q = true := by
+  unfold preLd1_0
+  exact sbd1_0_0
+theorem en_okd1_0 : subEnum G n Ps d1_0 = true :=
+  subEnum_fast ld_okd1_0 (enumS_of_coverL coverd1_0 subsd1_0)
+theorem coverd1_1 : (coverL d1_1.aL d1_1.w 6 2 6 (fun _ => 0) (d1_1.S * d1_1.K) [] preLd1_1).isSome = true := by decide +kernel
+theorem subsd1_1 : ∀ q ∈ preLd1_1, subd1_1 q = true := by
+  unfold preLd1_1
+  exact sbd1_1_0
+theorem en_okd1_1 : subEnum G n Ps d1_1 = true :=
+  subEnum_fast ld_okd1_1 (enumS_of_coverL coverd1_1 subsd1_1)
+theorem cov_ok1 : normsCovered normsL [d1_0, d1_1] = true := by decide +kernel
+theorem cell_ok1 : CellOK hd G n Ps normsL cell1 :=
+  cellOK_of hd adm (by decide +kernel) cov_ok1 (by
+    intro d hd
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hd
+    rcases hd with rfl | rfl
+    · exact ⟨pre_okd1_0, en_okd1_0⟩
+    · exact ⟨pre_okd1_1, en_okd1_1⟩
+  )
+theorem coverd2_0 : (coverL d2_0.aL d2_0.w 6 2 6 (fun _ => 0) (d2_0.S * d2_0.K) [] preLd2_0).isSome = true := by decide +kernel
+theorem subsd2_0 : ∀ q ∈ preLd2_0, subd2_0 q = true := by
+  unfold preLd2_0
+  exact sbd2_0_0
+theorem en_okd2_0 : subEnum G n Ps d2_0 = true :=
+  subEnum_fast ld_okd2_0 (enumS_of_coverL coverd2_0 subsd2_0)
+theorem coverd2_1 : (coverL d2_1.aL d2_1.w 6 2 6 (fun _ => 0) (d2_1.S * d2_1.K) [] preLd2_1).isSome = true := by decide +kernel
+theorem subsd2_1 : ∀ q ∈ preLd2_1, subd2_1 q = true := by
+  unfold preLd2_1
+  exact sbd2_1_0
+theorem en_okd2_1 : subEnum G n Ps d2_1 = true :=
+  subEnum_fast ld_okd2_1 (enumS_of_coverL coverd2_1 subsd2_1)
+theorem cov_ok2 : normsCovered normsL [d2_0, d2_1] = true := by decide +kernel
+theorem cell_ok2 : CellOK hd G n Ps normsL cell2 :=
+  cellOK_of hd adm (by decide +kernel) cov_ok2 (by
+    intro d hd
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hd
+    rcases hd with rfl | rfl
+    · exact ⟨pre_okd2_0, en_okd2_0⟩
+    · exact ⟨pre_okd2_1, en_okd2_1⟩
+  )
+
+theorem cen_ok : ∀ k, k < nc → cenCheck G f (cells k) = true := by
+  intro k hk
+  simp only [nc] at hk
+  interval_cases k <;> decide +kernel
+theorem cells_ok : ∀ k, k < nc → CellOK hd G n Ps normsL (cells k) := by
+  intro k hk
+  simp only [nc] at hk
+  interval_cases k
+  exacts [cell_ok0, cell_ok1, cell_ok2]
+
+/-- The lattice is reflective (assuming Vinberg's chamber theorem). -/
+theorem reflective (hV : VinbergChamber) : Reflective hd.le G := by
+  haveI : IsPrincipalIdealRing OK := isPrincipalIdealRing_of_boxBound boxBound_three_zero
+  exact reflective_of_checkM hV (by
+      have h := (inferInstance : Fact (¬ IsSquare (QuadraticAlgebra.discr (3 : ℤ) 0))).out
+      rwa [QuadraticAlgebra.discr_def] at h) hd poly_ok adm_ok win_ok norms_eq chain_ok
+    cen_ok cells_ok
+
+end ReflectZphi.Data.Cert3.C025

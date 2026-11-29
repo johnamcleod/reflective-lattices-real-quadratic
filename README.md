@@ -2,7 +2,7 @@
 
 Code and data for the manuscript *Rank 3 reflective hyperbolic lattices over real quadratic fields*.
 
-The project classifies the strongly squarefree (SSF) reflective hyperbolic lattices of rank 3 over the rings of integers of ℚ(√2), ℚ(√5) and ℚ(√13). It uses a field-independent version of Mark's method:
+The project classifies the strongly squarefree (SSF) reflective hyperbolic lattices of rank 3 over the rings of integers of ℚ(√2), ℚ(√5), ℚ(√13) and ℚ(√3). It uses a field-independent version of Mark's method:
 
 1. The thin part of a chamber (Allcock) gives a short list of root configurations.
 2. Each configuration gives finitely many candidate lattices.
@@ -13,6 +13,7 @@ The results are:
 - **ℤ[√2]:** reproduces Mark's list (144 isometry classes) and finds 2 more classes.
 - **ℤ[φ]:** 144 classes. The Lean 4 kernel has checked the reflectivity certificates of all 144 classes and the isometries within each class.
 - **ℚ(√13):** 39 classes; 2 candidates are undecided, so there are at most 41.
+- **ℤ[√3]** (no unit of norm −1): 89 classes up to similarity L ~ εL, every candidate decided (55 admissible primitive, 34 negative definite at σ, stored as √3·L).
 - **Higher dimensions:** for the diagonal classes ⟨−d,1,1⟩, lower bounds for the largest k such that L ⊕ ⟨1⟩ᵏ is reflective.
 
 All computation is in exact arithmetic. Lean is used kernel-only: no `native_decide` and no `sorry`. Imported results enter Lean as explicit hypotheses, not axioms.
@@ -109,18 +110,25 @@ Section numbers are those of the current manuscript.
     | `thirteen_eq` | [`#L52`](lean/ReflectZphi/Ring/ZSqrt13.lean#L52) |
     | `prime_two_13` | [`#L91`](lean/ReflectZphi/Ring/ZSqrt13.lean#L91) |
 
+- **§14 ℤ[√3]** (without (N2)).
+  - Field profile, (N2) test and the normal form √3·L: [`zphi/ring.py`](zphi/ring.py) (`R.flip`, `sq_normalise`) and [`zphi/fields.py`](zphi/fields.py).
+  - Results: [`data/zsqrt3_rank3.json`](data/zsqrt3_rank3.json); candidates and classes: [`data/cand_final_3.json`](data/cand_final_3.json) and [`data/cand_classes_3.json`](data/cand_classes_3.json) (747 identifications, 311 of them similarities by ε).
+  - Triangles: [`data/triangles_3.json`](data/triangles_3.json) ([`tools/triangle_lattices.py`](tools/triangle_lattices.py) `3`).
+  - Diagonal check: [`data/diagonal_3.json`](data/diagonal_3.json) ([`tools/diagonal_check.py`](tools/diagonal_check.py) `200 1 --D=3`).
+  - Lean: the ring in [`Ring/ZSqrt3.lean`](lean/ReflectZphi/Ring/ZSqrt3.lean) (`boxBound_three_zero`, `zsqrt3_isPID`, `norm_ne_neg_one`, `norm_of_isUnit`, `two_mul_eps3`, `three_eq_sqrt3_sq`, `prime_one_add_sqrt3`, `prime_sqrt3`, `norm_assoc_one_add_sqrt3`, `norm_assoc_sqrt3`); certificates in [`Data/Cert3/`](lean/ReflectZphi/Data/Cert3/) (generated with `tools/cert_all.py 3 … --sub [--combo]`, checked with `tools/check_split.py 3`; the split window list uses [`Cert/WinFlat.lean`](lean/ReflectZphi/Cert/WinFlat.lean)) and the similarities in [`Data/Iso3_*.lean`](lean/ReflectZphi/Data/).
+
 ### Part 3: extensions
 
-- **§14 Higher dimensions.**
+- **§15 Higher dimensions.**
   - AlVin and CoxIter runs on L_k: [`tools/d1_diagonal.py`](tools/d1_diagonal.py), giving [`data/d1_diag_5.jsonl`](data/d1_diag_5.jsonl) and [`data/d1_diag_13.jsonl`](data/d1_diag_13.jsonl).
   - The *general implementation* of Vinberg's algorithm in any rank: [`zphi/vinbergn.py`](zphi/vinbergn.py). Cross-check driver: [`tools/d1_crosscheck.py`](tools/d1_crosscheck.py).
   - The *diagonal fast path*: [`zphi/vinbergdiag.py`](zphi/vinbergdiag.py). Driver: [`tools/d1_fast.py`](tools/d1_fast.py), giving [`data/d1_fast_5.jsonl`](data/d1_fast_5.jsonl) and [`data/d1_fast_13.jsonl`](data/d1_fast_13.jsonl).
   - Every AlVin root is a genuine root: [`tools/d1_rootcheck.py`](tools/d1_rootcheck.py).
   - Chamber roots: [`tools/d1_roots.py`](tools/d1_roots.py) and [`tools/d1_roots_ours.py`](tools/d1_roots_ours.py).
-  - Root tables (§14.5) and Coxeter diagrams (§14.4): [`tools/d1_tables.py`](tools/d1_tables.py) and [`tools/d1_tikz.py`](tools/d1_tikz.py). The graphs are in [`data/d1_graphs_5/`](data/d1_graphs_5/) and [`data/d1_graphs_13/`](data/d1_graphs_13/).
-  - The AlVin crash and its fix (Remark in §14): [`tools/patches/port_alvin.py`](tools/patches/port_alvin.py) and [`logs/redo_m15_9.out`](logs/redo_m15_9.out).
-  - McLeod's form (Remark 14.3): [`tools/scratch/mcleod_check.py`](tools/scratch/mcleod_check.py).
-- **§15 Limitations.** See [`OPEN_QUESTIONS.md`](OPEN_QUESTIONS.md) and [`DISCREPANCIES.md`](DISCREPANCIES.md).
+  - Root tables (§15.5) and Coxeter diagrams (§15.4): [`tools/d1_tables.py`](tools/d1_tables.py) and [`tools/d1_tikz.py`](tools/d1_tikz.py). The graphs are in [`data/d1_graphs_5/`](data/d1_graphs_5/) and [`data/d1_graphs_13/`](data/d1_graphs_13/).
+  - The AlVin crash and its fix (Remark in §15): [`tools/patches/port_alvin.py`](tools/patches/port_alvin.py) and [`logs/redo_m15_9.out`](logs/redo_m15_9.out).
+  - McLeod's form (Remark 15.3): [`tools/scratch/mcleod_check.py`](tools/scratch/mcleod_check.py).
+- **§16 Limitations.** See [`OPEN_QUESTIONS.md`](OPEN_QUESTIONS.md) and [`DISCREPANCIES.md`](DISCREPANCIES.md).
 
 ### Appendix
 
@@ -156,8 +164,8 @@ Section numbers are those of the current manuscript.
     | `enumS_of_coverL` | [`Cert/Cover.lean#L136`](lean/ReflectZphi/Cert/Cover.lean#L136) |
     | `checkIso` | [`Cert/Iso.lean#L20`](lean/ReflectZphi/Cert/Iso.lean#L20) |
     | `checkIso_sound` | [`Cert/Iso.lean#L23`](lean/ReflectZphi/Cert/Iso.lean#L23) |
-- **A.3–A.5 The lists.** Generated by [`tools/appendix_lists.py`](tools/appendix_lists.py) from [`data/zphi_rank3.json`](data/zphi_rank3.json), [`data/zsqrt2_rank3.json`](data/zsqrt2_rank3.json) and [`data/zsqrt13_rank3.json`](data/zsqrt13_rank3.json).
-- **A.6 Code and data.**
+- **A.3–A.6 The lists.** Generated by [`tools/appendix_lists.py`](tools/appendix_lists.py) from [`data/zphi_rank3.json`](data/zphi_rank3.json), [`data/zsqrt2_rank3.json`](data/zsqrt2_rank3.json), [`data/zsqrt13_rank3.json`](data/zsqrt13_rank3.json) and [`data/zsqrt3_rank3.json`](data/zsqrt3_rank3.json).
+- **A.7 Code and data.**
   - This repository.
   - AlVin and CoxIter are built from the pinned upstream commits in [`tools/AlVin.commit`](tools/AlVin.commit) and [`tools/CoxIter.commit`](tools/CoxIter.commit), by [`tools/build_alvin.sh`](tools/build_alvin.sh), with the port and fix in [`tools/patches/port_alvin.py`](tools/patches/port_alvin.py).
 

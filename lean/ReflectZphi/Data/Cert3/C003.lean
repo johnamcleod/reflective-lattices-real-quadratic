@@ -1,0 +1,56 @@
+import ReflectZphi.Cert.Sublat
+import ReflectZphi.Data.Cert3.C003.Base
+import ReflectZphi.Data.Cert3.C003.Pchk
+import ReflectZphi.Data.Cert3.C003.Pnorms
+import ReflectZphi.Data.Cert3.C003.P000
+
+namespace ReflectZphi.Data.Cert3.C003
+
+open ReflectZphi ReflectZphi.Lattice ReflectZphi.PolyEnum ReflectZphi.RootNorms
+  ReflectZphi.Enum ReflectZphi.Cells ReflectZphi.Check ReflectZphi.Split
+  ReflectZphi.FastLeaf ReflectZphi.Sublat
+
+theorem hd : (0 : ℝ) < ((0 : ℤ) : ℝ) ^ 2 + 4 * ((3 : ℤ) : ℝ) := by norm_num
+theorem adm : Admissible hd.le G := admCheck_sound hd basis_ok adm_ok
+
+theorem coverd0_0 : (coverL d0_0.aL d0_0.w 6 2 6 (fun _ => 0) (d0_0.S * d0_0.K) [] preLd0_0).isSome = true := by decide +kernel
+theorem subsd0_0 : ∀ q ∈ preLd0_0, subd0_0 q = true := by
+  unfold preLd0_0
+  exact sbd0_0_0
+theorem en_okd0_0 : subEnum G n Ps d0_0 = true :=
+  subEnum_fast ld_okd0_0 (enumS_of_coverL coverd0_0 subsd0_0)
+theorem coverd0_1 : (coverL d0_1.aL d0_1.w 6 2 6 (fun _ => 0) (d0_1.S * d0_1.K) [] preLd0_1).isSome = true := by decide +kernel
+theorem subsd0_1 : ∀ q ∈ preLd0_1, subd0_1 q = true := by
+  unfold preLd0_1
+  exact sbd0_1_0
+theorem en_okd0_1 : subEnum G n Ps d0_1 = true :=
+  subEnum_fast ld_okd0_1 (enumS_of_coverL coverd0_1 subsd0_1)
+theorem cov_ok0 : normsCovered normsL [d0_0, d0_1] = true := by decide +kernel
+theorem cell_ok0 : CellOK hd G n Ps normsL cell0 :=
+  cellOK_of hd adm (by decide +kernel) cov_ok0 (by
+    intro d hd
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hd
+    rcases hd with rfl | rfl
+    · exact ⟨pre_okd0_0, en_okd0_0⟩
+    · exact ⟨pre_okd0_1, en_okd0_1⟩
+  )
+
+theorem cen_ok : ∀ k, k < nc → cenCheck G f (cells k) = true := by
+  intro k hk
+  simp only [nc] at hk
+  interval_cases k <;> decide +kernel
+theorem cells_ok : ∀ k, k < nc → CellOK hd G n Ps normsL (cells k) := by
+  intro k hk
+  simp only [nc] at hk
+  interval_cases k
+  exacts [cell_ok0]
+
+/-- The lattice is reflective (assuming Vinberg's chamber theorem). -/
+theorem reflective (hV : VinbergChamber) : Reflective hd.le G := by
+  haveI : IsPrincipalIdealRing OK := isPrincipalIdealRing_of_boxBound boxBound_three_zero
+  exact reflective_of_checkM hV (by
+      have h := (inferInstance : Fact (¬ IsSquare (QuadraticAlgebra.discr (3 : ℤ) 0))).out
+      rwa [QuadraticAlgebra.discr_def] at h) hd poly_ok adm_ok win_ok norms_eq chain_ok
+    cen_ok cells_ok
+
+end ReflectZphi.Data.Cert3.C003

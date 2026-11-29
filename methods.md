@@ -25,6 +25,9 @@ The task: classify the strongly squarefree (SSF) reflective rank-3 hyperbolic la
   - Root norms use `tp_classes` (totally positive, modulo U²): two classes, d and εd, per narrowly principal ideal divisor of 2 det L, none for the others.
   - **Normal form.** Primitive hyperbolic lattices negative definite at σ are stored as f·L with f = √3 (`R.flip`, content (f)), positive definite at σ (`lattices.primitive_gram`; SSF is decided on the primitive L). Configuration Grams with A of sign (+,−) are likewise multiplied by f (`configs.gram_rtr`).
   - **Classes** are taken up to similarity: `isometry.classify` also tries ε·G_rep; certificates record `scale`.
+  - **Lean certificates** (`tools/cert_all.py 3 … --sub`, checked by `tools/check_split.py 3`). The ring is ℤ[x]/(x²−3) (`Ring/ZSqrt3.lean`); the window is κ = ε⁴ with p/q = 195. Two generator changes were needed (2026-11-27):
+    - `--combo` (`emit_polyenum.COMBO`): the sub-cell centre is also computed in 80-digit `Decimal` and rounded to a + bω with σ-conjugate near 0. In doubles, coordinates near 10²⁰ were rounded so badly that small cells near a vertex got cosh² ≈ 494 instead of ≈ 1, and the search exploded (classes 82, 84, 75).
+    - `split_pnorms` (`tools/emit_sub.py`, `tools/split_pnorms.py`): above 700 window rows the `nw` theorems go into modules `Pnw00…` of 100 each, and the main module reassembles the list with `Cert/WinFlat.lean` (`flatMap_range_getD`, so the kernel evaluates `L.flatten` in linear time instead of a quadratic `getD` chain). Needed for class 74 (1129 rows).
 
 ## 2. Technology
 

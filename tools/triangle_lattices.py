@@ -1,12 +1,12 @@
-"""The SSF lattices realising each of the twelve arithmetic triangles over Z[phi].
+"""The SSF lattices realising each arithmetic triangle (12 over Z[phi], 10 over Z[sqrt3]).
 
-    python tools/triangle_lattices.py
+    python tools/triangle_lattices.py [D]      (default 5)
 
 For every short-edge triangle configuration (CC' a Coxeter value) and every SSF lattice
 M in which its three roots are roots: compute the chamber of W(M) containing the
 centroid of the triangle (chamber_search), certify it (check_polygon), and match it to
-one of our classes (data/cand_classes_5.json) by an explicit isometry. Writes
-data/triangles_5.json.
+one of our classes (data/cand_classes_D.json) by an explicit isometry (up to similarity
+by eps when (N2) fails). Writes data/triangles_D.json.
 """
 import glob
 import json
@@ -26,14 +26,15 @@ from zphi.chamber import chamber_search  # noqa: E402
 from zphi.vinberg import check_polygon, vertex_vector, coxeter_m  # noqa: E402
 from zphi.isometry import find_isometry, invariant_key  # noqa: E402
 
-R = get_ring(5)
+D = int(sys.argv[1]) if len(sys.argv) > 1 else 5
+R = get_ring(D)
 
 
 def class_reps():
-    data = json.load(open(os.path.join(ROOT, "data", "cand_classes_5.json")))
+    data = json.load(open(os.path.join(ROOT, "data", f"cand_classes_{D}.json")))
     want = {c[0] for c in data["classes"]}
     reps = {}
-    for f in glob.glob(os.path.join(ROOT, "checkpoints", "cand", "5", "**", "*.jsonl"),
+    for f in glob.glob(os.path.join(ROOT, "checkpoints", "cand", str(D), "**", "*.jsonl"),
                        recursive=True):
         for line in open(f):
             r = json.loads(line)
@@ -49,7 +50,7 @@ def main():
     reps = class_reps()
     keys = {lab: invariant_key(*reps[lab]) for lab in reps}
     out = []
-    for rec in records(5, "short_edge"):
+    for rec in records(D, "short_edge"):
         key = tuple(from_json(R, x) for x in rec["key"])
         A, B, Ap, Bp, C, Cp = key
         cc = C * Cp
@@ -90,12 +91,19 @@ def main():
                 k = invariant_key(GM, res["roots"])
                 row["class"] = None
                 for lab, kk in keys.items():
-                    if kk == k and find_isometry(GM, res["roots"], *reps[lab]) is not None:
-                        row["class"] = lab
+                    if kk != k:
+                        continue
+                    Gr, rr = reps[lab]
+                    for sc in ([R.one] if R.n2 else [R.one, R.eps]):
+                        if find_isometry(GM, res["roots"], [[sc * x for x in rw] for rw in Gr],
+                                         rr) is not None:
+                            row["class"] = lab
+                            break
+                    if row["class"]:
                         break
             out.append(row)
             print(json.dumps(row), flush=True)
-    json.dump(out, open(os.path.join(ROOT, "data", "triangles_5.json"), "w"), indent=1)
+    json.dump(out, open(os.path.join(ROOT, "data", f"triangles_{D}.json"), "w"), indent=1)
 
 
 if __name__ == "__main__":

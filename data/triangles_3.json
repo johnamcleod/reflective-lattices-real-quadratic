@@ -1,0 +1,1120 @@
+[
+ {
+  "triangle": [
+   3,
+   3,
+   6
+  ],
+  "key": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    1
+   ]
+  ],
+  "li": 0,
+  "locally_simple": false,
+  "status": "closed",
+  "certified": true,
+  "chamber_angles": [
+   12,
+   3,
+   2
+  ],
+  "class": "short_edge|[[1, 0], [1, 0], [0, 0], [0, 0], [1, 0], [2, 1]]|0"
+ },
+ {
+  "triangle": [
+   3,
+   4,
+   12
+  ],
+  "key": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    -1,
+    1
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    2,
+    1
+   ]
+  ],
+  "li": 0,
+  "locally_simple": false,
+  "status": "closed",
+  "certified": true,
+  "chamber_angles": [
+   12,
+   3,
+   2
+  ],
+  "class": "short_edge|[[1, 0], [1, 0], [0, 0], [0, 0], [1, 0], [2, 1]]|0"
+ },
+ {
+  "triangle": [
+   3,
+   3,
+   6
+  ],
+  "key": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    0
+   ]
+  ],
+  "li": 0,
+  "locally_simple": false,
+  "status": "closed",
+  "certified": true,
+  "chamber_angles": [
+   12,
+   2,
+   3
+  ],
+  "class": "short_edge|[[1, 0], [1, 0], [0, 0], [0, 0], [1, 0], [2, 1]]|0"
+ },
+ {
+  "triangle": [
+   3,
+   4,
+   12
+  ],
+  "key": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    2,
+    1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    -1,
+    1
+   ]
+  ],
+  "li": 0,
+  "locally_simple": false,
+  "status": "closed",
+  "certified": true,
+  "chamber_angles": [
+   12,
+   2,
+   3
+  ],
+  "class": "short_edge|[[1, 0], [1, 0], [0, 0], [0, 0], [1, 0], [2, 1]]|0"
+ },
+ {
+  "triangle": [
+   3,
+   12,
+   12
+  ],
+  "key": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    2,
+    1
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    2,
+    1
+   ]
+  ],
+  "li": 0,
+  "locally_simple": false,
+  "status": "closed",
+  "certified": true,
+  "chamber_angles": [
+   2,
+   12,
+   3
+  ],
+  "class": "short_edge|[[1, 0], [1, 0], [0, 0], [0, 0], [1, 0], [2, 1]]|0"
+ },
+ {
+  "triangle": [
+   2,
+   3,
+   12
+  ],
+  "key": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    2,
+    1
+   ]
+  ],
+  "li": 0,
+  "locally_simple": true,
+  "status": "closed",
+  "certified": true,
+  "chamber_angles": [
+   2,
+   3,
+   12
+  ],
+  "class": "short_edge|[[1, 0], [1, 0], [0, 0], [0, 0], [1, 0], [2, 1]]|0"
+ },
+ {
+  "triangle": [
+   4,
+   4,
+   6
+  ],
+  "key": [
+   [
+    1,
+    0
+   ],
+   [
+    2,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    2,
+    0
+   ]
+  ],
+  "li": 0,
+  "locally_simple": false,
+  "status": "closed",
+  "certified": true,
+  "chamber_angles": [
+   12,
+   2,
+   4
+  ],
+  "class": "short_edge|[[2, 0], [1, 0], [0, 0], [0, 0], [1, 0], [2, 1]]|0"
+ },
+ {
+  "triangle": [
+   3,
+   4,
+   12
+  ],
+  "key": [
+   [
+    1,
+    1
+   ],
+   [
+    -1,
+    1
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    2,
+    1
+   ]
+  ],
+  "li": 0,
+  "locally_simple": false,
+  "status": "closed",
+  "certified": true,
+  "chamber_angles": [
+   3,
+   12,
+   2
+  ],
+  "class": "short_edge|[[1, 0], [1, 0], [0, 0], [0, 0], [1, 0], [2, 1]]|0"
+ },
+ {
+  "triangle": [
+   3,
+   4,
+   12
+  ],
+  "key": [
+   [
+    1,
+    1
+   ],
+   [
+    -1,
+    1
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    2,
+    1
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    0
+   ]
+  ],
+  "li": 0,
+  "locally_simple": false,
+  "status": "closed",
+  "certified": true,
+  "chamber_angles": [
+   2,
+   3,
+   12
+  ],
+  "class": "short_edge|[[1, 0], [1, 0], [0, 0], [0, 0], [1, 0], [2, 1]]|0"
+ },
+ {
+  "triangle": [
+   4,
+   4,
+   6
+  ],
+  "key": [
+   [
+    2,
+    0
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    2,
+    0
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    1
+   ]
+  ],
+  "li": 0,
+  "locally_simple": false,
+  "status": "closed",
+  "certified": true,
+  "chamber_angles": [
+   12,
+   4,
+   2
+  ],
+  "class": "short_edge|[[2, 0], [1, 0], [0, 0], [0, 0], [1, 0], [2, 1]]|0"
+ },
+ {
+  "triangle": [
+   2,
+   4,
+   12
+  ],
+  "key": [
+   [
+    2,
+    0
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    2,
+    1
+   ]
+  ],
+  "li": 0,
+  "locally_simple": true,
+  "status": "closed",
+  "certified": true,
+  "chamber_angles": [
+   12,
+   4,
+   2
+  ],
+  "class": "short_edge|[[2, 0], [1, 0], [0, 0], [0, 0], [1, 0], [2, 1]]|0"
+ },
+ {
+  "triangle": [
+   3,
+   3,
+   6
+  ],
+  "key": [
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    0
+   ]
+  ],
+  "li": 0,
+  "locally_simple": false,
+  "status": "closed",
+  "certified": true,
+  "chamber_angles": [
+   2,
+   3,
+   12
+  ],
+  "class": "short_edge|[[1, 0], [1, 0], [0, 0], [0, 0], [1, 0], [2, 1]]|0"
+ },
+ {
+  "triangle": [
+   4,
+   4,
+   6
+  ],
+  "key": [
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    2,
+    0
+   ],
+   [
+    2,
+    0
+   ],
+   [
+    1,
+    0
+   ]
+  ],
+  "li": 0,
+  "locally_simple": false,
+  "status": "closed",
+  "certified": true,
+  "chamber_angles": [
+   2,
+   4,
+   12
+  ],
+  "class": "short_edge|[[2, 0], [1, 0], [0, 0], [0, 0], [1, 0], [2, 1]]|0"
+ },
+ {
+  "triangle": [
+   6,
+   6,
+   6
+  ],
+  "key": [
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    1
+   ]
+  ],
+  "li": 0,
+  "locally_simple": false,
+  "status": "closed",
+  "certified": true,
+  "chamber_angles": [
+   3,
+   2,
+   12
+  ],
+  "class": "short_edge|[[1, 0], [1, 0], [0, 0], [0, 0], [1, 0], [2, 1]]|0"
+ },
+ {
+  "triangle": [
+   6,
+   12,
+   12
+  ],
+  "key": [
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    2,
+    1
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    2,
+    1
+   ]
+  ],
+  "li": 0,
+  "locally_simple": false,
+  "status": "closed",
+  "certified": true,
+  "chamber_angles": [
+   4,
+   2,
+   12
+  ],
+  "class": "short_edge|[[2, 0], [1, 0], [0, 0], [0, 0], [1, 0], [2, 1]]|0"
+ },
+ {
+  "triangle": [
+   2,
+   6,
+   12
+  ],
+  "key": [
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    2,
+    1
+   ]
+  ],
+  "li": 0,
+  "locally_simple": false,
+  "status": "closed",
+  "certified": true,
+  "chamber_angles": [
+   12,
+   2,
+   3
+  ],
+  "class": "short_edge|[[1, 0], [1, 0], [0, 0], [0, 0], [1, 0], [2, 1]]|0"
+ },
+ {
+  "triangle": [
+   3,
+   4,
+   12
+  ],
+  "key": [
+   [
+    1,
+    0
+   ],
+   [
+    2,
+    1
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    -1,
+    1
+   ]
+  ],
+  "li": 0,
+  "locally_simple": false,
+  "status": "closed",
+  "certified": true,
+  "chamber_angles": [
+   12,
+   3,
+   2
+  ],
+  "class": "short_edge|[[1, 0], [1, 0], [0, 0], [0, 0], [1, 0], [2, 1]]|0"
+ },
+ {
+  "triangle": [
+   3,
+   12,
+   12
+  ],
+  "key": [
+   [
+    1,
+    0
+   ],
+   [
+    2,
+    1
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    2,
+    1
+   ]
+  ],
+  "li": 0,
+  "locally_simple": false,
+  "status": "closed",
+  "certified": true,
+  "chamber_angles": [
+   12,
+   2,
+   3
+  ],
+  "class": "short_edge|[[1, 0], [1, 0], [0, 0], [0, 0], [1, 0], [2, 1]]|0"
+ },
+ {
+  "triangle": [
+   3,
+   4,
+   12
+  ],
+  "key": [
+   [
+    1,
+    0
+   ],
+   [
+    2,
+    1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    -1,
+    1
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    0
+   ]
+  ],
+  "li": 0,
+  "locally_simple": false,
+  "status": "closed",
+  "certified": true,
+  "chamber_angles": [
+   12,
+   3,
+   2
+  ],
+  "class": "short_edge|[[1, 0], [1, 0], [0, 0], [0, 0], [1, 0], [2, 1]]|0"
+ },
+ {
+  "triangle": [
+   6,
+   12,
+   12
+  ],
+  "key": [
+   [
+    1,
+    0
+   ],
+   [
+    2,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    2,
+    1
+   ]
+  ],
+  "li": 0,
+  "locally_simple": false,
+  "status": "closed",
+  "certified": true,
+  "chamber_angles": [
+   12,
+   4,
+   2
+  ],
+  "class": "short_edge|[[2, 0], [1, 0], [0, 0], [0, 0], [1, 0], [2, 1]]|0"
+ },
+ {
+  "triangle": [
+   3,
+   12,
+   12
+  ],
+  "key": [
+   [
+    1,
+    0
+   ],
+   [
+    2,
+    1
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    2,
+    1
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    0
+   ]
+  ],
+  "li": 0,
+  "locally_simple": false,
+  "status": "closed",
+  "certified": true,
+  "chamber_angles": [
+   12,
+   2,
+   3
+  ],
+  "class": "short_edge|[[1, 0], [1, 0], [0, 0], [0, 0], [1, 0], [2, 1]]|0"
+ },
+ {
+  "triangle": [
+   6,
+   12,
+   12
+  ],
+  "key": [
+   [
+    1,
+    0
+   ],
+   [
+    2,
+    1
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    2,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    1
+   ]
+  ],
+  "li": 0,
+  "locally_simple": false,
+  "status": "closed",
+  "certified": true,
+  "chamber_angles": [
+   4,
+   2,
+   12
+  ],
+  "class": "short_edge|[[2, 0], [1, 0], [0, 0], [0, 0], [1, 0], [2, 1]]|0"
+ },
+ {
+  "triangle": [
+   2,
+   3,
+   12
+  ],
+  "key": [
+   [
+    1,
+    0
+   ],
+   [
+    2,
+    1
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    0
+   ]
+  ],
+  "li": 0,
+  "locally_simple": true,
+  "status": "closed",
+  "certified": true,
+  "chamber_angles": [
+   2,
+   3,
+   12
+  ],
+  "class": "short_edge|[[1, 0], [1, 0], [0, 0], [0, 0], [1, 0], [2, 1]]|0"
+ },
+ {
+  "triangle": [
+   2,
+   4,
+   12
+  ],
+  "key": [
+   [
+    1,
+    0
+   ],
+   [
+    2,
+    1
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    2,
+    0
+   ],
+   [
+    1,
+    0
+   ]
+  ],
+  "li": 0,
+  "locally_simple": true,
+  "status": "closed",
+  "certified": true,
+  "chamber_angles": [
+   12,
+   4,
+   2
+  ],
+  "class": "short_edge|[[2, 0], [1, 0], [0, 0], [0, 0], [1, 0], [2, 1]]|0"
+ },
+ {
+  "triangle": [
+   2,
+   6,
+   12
+  ],
+  "key": [
+   [
+    1,
+    0
+   ],
+   [
+    2,
+    1
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    1
+   ]
+  ],
+  "li": 0,
+  "locally_simple": false,
+  "status": "closed",
+  "certified": true,
+  "chamber_angles": [
+   12,
+   2,
+   3
+  ],
+  "class": "short_edge|[[1, 0], [1, 0], [0, 0], [0, 0], [1, 0], [2, 1]]|0"
+ },
+ {
+  "triangle": [
+   2,
+   12,
+   12
+  ],
+  "key": [
+   [
+    1,
+    0
+   ],
+   [
+    2,
+    1
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    2,
+    1
+   ]
+  ],
+  "li": 0,
+  "locally_simple": false,
+  "status": "closed",
+  "certified": true,
+  "chamber_angles": [
+   4,
+   2,
+   12
+  ],
+  "class": "short_edge|[[2, 0], [1, 0], [0, 0], [0, 0], [1, 0], [2, 1]]|0"
+ }
+]

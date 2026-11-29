@@ -524,4 +524,68 @@ def lean_files_sub(D, ci, C, ns, chunk=300, budget=15000):
     for j, pl in enumerate(parts):
         out[f"P{j:03d}"] = "\n".join([f"import {ns}.Base", "", f"namespace {ns}", "", *opener, "",
                                      *pl, "", f"end {ns}", ""])
-    return out, stats
+    return split_pnorms(out, ns), stats
+
+
+NW_PER = 100     # nw theorems per Pnw module
+NW_SPLIT = 700   # split above this many (class 74 over Z[sqrt3]: 1129 in one module > 4 GB;
+                 # the most in any class checked unsplit is 625, class 54 over Z[sqrt3])
+
+
+def split_pnorms(out, ns, per=NW_PER, above=NW_SPLIT):
+    """If Pnorms has more than `above` chunk theorems nw<i>, spread them over modules Pnw00, Pnw01,
+    ... (each imports only Base, like every part). `winCsL` moves to the end of Base, and
+    `nwr`/`norms_eq` move into the main module, which imports the Pnw modules in place of Pnorms.
+    The theorem texts are unchanged. A class with at most `above` chunks is returned as it is,
+    so the classes already checked keep their files.
+    Also applied to existing files by tools/split_pnorms.py."""
+    lines = out["Pnorms"].split("\n")
+    nw = [l for l in lines if l.startswith("theorem nw") and not l.startswith("theorem nwr")]
+    if len(nw) <= above:
+        return out
+    i_def = next(i for i, l in enumerate(lines) if l.startswith("def winCsL"))
+    i_nwr = next(i for i, l in enumerate(lines) if l.startswith("theorem nwr"))
+    i_end = max(i for i, l in enumerate(lines) if l == f"end {ns}")
+    opener = lines[lines.index(f"namespace {ns}") + 1:i_def]  # blank, open ..., blank
+    final = lines[i_nwr:i_end]
+    end = f"end {ns}"
+    base = out["Base"].split("\n")
+    j = max(i for i, l in enumerate(base) if l == end)
+    new = dict(out)
+    new["Base"] = "\n".join(base[:j] + [lines[i_def], ""] + base[j:])
+    del new["Pnorms"]
+    groups = [nw[s:s + per] for s in range(0, len(nw), per)]
+    names = [f"Pnw{g:02d}" for g in range(len(groups))]
+    # nw<i> : <lhs with "(c * i)"> = winCsL.getD i [] := by decide +kernel
+    stmt = nw[0].split(" : ", 1)[1].split(" := ", 1)[0]
+    c = stmt.split("(", 1)[1].split(" * ", 1)[0]
+    gen = stmt.replace(f"({c} * 0)", f"({c} * i)").replace("winCsL.getD 0 []", "winCsL.getD i []")
+    assert nw[0].startswith("theorem nw0 ") and "(" + c + " * i)" in gen and "getD i" in gen
+    for g, (nm, grp) in enumerate(zip(names, groups)):
+        lo, hi = g * per, g * per + len(grp)
+        lem = [f"theorem nwg{g:02d} : ∀ i, {lo} ≤ i → i < {hi} → {gen} := by",
+               "  intro i h1 h2",
+               "  interval_cases i",
+               "  exacts [" + ", ".join(f"nw{i}" for i in range(lo, hi)) + "]"]
+        new[nm] = "\n".join([f"import {ns}.Base", "", f"namespace {ns}", *opener, *grp, "", *lem,
+                             "", end, ""])
+    # the main module joins the ranges (one interval_cases over all k: > 4 GB for k = 1129)
+    j = next(i for i, l in enumerate(final) if l.startswith("    (by intro i hi; interval_cases i"))
+    assert final[j].endswith(") nwr).trans"), final[j][-40:]
+    case = ["    (by", "      intro i hi"]
+    for g in range(len(groups) - 1):
+        case += [f"      by_cases h{g} : i < {(g + 1) * per}",
+                 f"      · exact nwg{g:02d} i (by omega) h{g}"]
+    case += [f"      exact nwg{len(groups) - 1:02d} i (by omega) (by omega)) nwr).trans"]
+    # the reassembled list is compared as winCsL.flatten (linear), not by getD (quadratic:
+    # > 4 GB for k = 1129); Cert/WinFlat.lean
+    assert final[j + 1] == "    (by decide +kernel)", final[j + 1]
+    final = final[:j] + case + [f"    (by rw [flatMap_range_getD winCsL {len(nw)} (by decide +kernel)]; "
+                                "decide +kernel)"] + final[j + 2:]
+    main = new[""].split("\n")
+    k = main.index(f"import {ns}.Pnorms")
+    main[k:k + 1] = ["import ReflectZphi.Cert.WinFlat"] + [f"import {ns}.{nm}" for nm in names]
+    h = next(i for i, l in enumerate(main) if l.startswith("theorem hd "))
+    main[h:h] = final + [""]
+    new[""] = "\n".join(main)
+    return new

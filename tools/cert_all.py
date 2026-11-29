@@ -10,6 +10,8 @@ Usage: python tools/cert_all.py D [first last] [--cap=N] [--chunk=N] [--maxcell=
        [--split [--budget=NODES]] [--sub [--subcap=N] [--submax=N] [--budget=NODES]]
   --split: one main module C###.lean + C###/Base.lean + C###/P###.lean
   --sub:   split, with per-norm sublattice searches (tools/emit_sub.py, Lean Cert/Sublat.lean)
+  --combo: cell centres also as integer combinations of the corners, bound to 1/4096
+           (emit_polyenum.centre_combo; needed where float centres fail, Z[sqrt3] 75/82/84)
 """
 from __future__ import annotations
 
@@ -22,6 +24,7 @@ sys.path.insert(0, ".")
 from tools.b8_size import FILES  # noqa: E402
 from tools import emit_cert  # noqa: E402
 from tools import emit_sub  # noqa: E402
+from tools import emit_polyenum  # noqa: E402
 
 
 def main():
@@ -35,6 +38,8 @@ def main():
     cap = int(opts.get("cap", 3000))
     chunk = int(opts.get("chunk", 300))
     maxcell = int(opts["maxcell"]) if "maxcell" in opts else None
+    if "combo" in opts:
+        emit_polyenum.COMBO = True
     outdir = f"lean/ReflectZphi/Data/Cert{D}"
     os.makedirs(outdir, exist_ok=True)
     log = open(f"logs/cert_{D}.jsonl", "a")
