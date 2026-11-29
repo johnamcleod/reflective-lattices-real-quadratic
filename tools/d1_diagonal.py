@@ -22,6 +22,10 @@ Usage: caffeinate -i nice -n 19 tools/memcap.sh 4000 .venv/bin/python tools/d1_d
   --graphs: rerun the reflective records, saving the Coxeter graphs (k >= 1) and checking
   AlVin's rank-3 roots against our chamber (k = 0).
   --anchor: only Bugaenko's <-phi, 1^n> (reflective for n <= 7), as a regression check.
+  --eps: the series <-d, 1, 1> + <eps>^k instead (D = 3: eps = 2 + sqrt3, the fundamental unit,
+  not a square). Over Z[sqrt3] a class contains L and eps*L, and eps*(L + <1>^k) = eps*L + <eps>^k,
+  so this is the series of the other representative. k = 0 is the same form, so it starts at
+  k = 1; output data/d1_diag_{D}_eps.jsonl, graphs data/d1_graphs_{D}_eps/.
 """
 from __future__ import annotations
 
@@ -48,10 +52,12 @@ opts = dict((a[2:].split("=", 1) + [""])[:2] for a in sys.argv[1:] if a.startswi
 D = int(args[0]) if args else 5
 TIMEOUT = int(opts.get("timeout", 600))
 PROCS = int(opts.get("procs", 4))
+EPS = {3: (2, 1)}.get(D) if "eps" in opts else None  # fundamental unit, (a, b) = a + b*w
+SFX = "_eps" if EPS else ""
 
 
 def run_alvin(d, k):
-    coeffs = [alvin_coeff((-d[0], -d[1]))] + ["1"] * (2 + k)
+    coeffs = [alvin_coeff((-d[0], -d[1]))] + ["1"] * 2 + [alvin_coeff(EPS) if EPS else "1"] * k
     cmd = [str(ALVIN), f"-k=Q[sqrt {D}]", "-qf", ",".join(coeffs)]  # killed by PID on timeout
     with tempfile.TemporaryDirectory() as td:
         (pathlib.Path(td) / "output").mkdir()
@@ -89,16 +95,16 @@ def run_coxiter(graph):
 def series(d):
     """Records for k = 0, 1, ... up to the first k that does not end (or KMAX)."""
     recs = []
-    for k in range(KMAX + 1):
+    for k in range(1 if EPS else 0, KMAX + 1):
         al = run_alvin(d, k)
-        rec = dict(D=D, d=list(d), k=k, rank=3 + k, timeout_s=TIMEOUT,
+        rec = dict(D=D, d=list(d), k=k, rank=3 + k, timeout_s=TIMEOUT, summand=list(EPS or (1, 0)),
                    **{x: al[x] for x in al if x not in ("graph", "root_lines")})
         if al["ended"] and al["graph"]:
-            gdir = ROOT / f"data/d1_graphs_{D}"
+            gdir = ROOT / f"data/d1_graphs_{D}{SFX}"
             gdir.mkdir(exist_ok=True)
             gname = f"d{d[0]}_{d[1]}_k{k}.coxiter"
             (gdir / gname).write_text(al["graph"])  # for the manuscript's diagrams
-            rec["graph_file"] = f"data/d1_graphs_{D}/{gname}"
+            rec["graph_file"] = f"data/d1_graphs_{D}{SFX}/{gname}"
             cx = run_coxiter(al["graph"])
             rec["coxiter"] = cx
             ok = (cx["finite_covolume"] == "yes" and cx["cocompact"] == "yes"
@@ -109,7 +115,7 @@ def series(d):
         recs.append(rec)
         if rec["status"] != "reflective":
             break
-    kmax = max((r["k"] for r in recs if r["status"] == "reflective"), default=None)
+    kmax = max((r["k"] for r in recs if r["status"] == "reflective"), default=0 if EPS else None)
     final = dict(D=D, d=list(d), final=True, k_reflective_max=kmax,
                  stop=recs[-1]["status"], stop_k=recs[-1]["k"], timeout_s=TIMEOUT)
     return recs + [final]
@@ -151,6 +157,8 @@ def graphs_pass():
 
 def main():
     assert ALVIN.exists() and COXITER.exists(), "run tools/build_alvin.sh first"
+    assert not ("eps" in opts and EPS is None), "--eps: only D = 3"
+    assert not (EPS and ("graphs" in opts or "anchor" in opts)), "--eps: main run only"
     if "graphs" in opts:
         return graphs_pass()
     if "anchor" in opts:
@@ -159,7 +167,7 @@ def main():
     else:
         recs = json.load(open(ROOT / f"data/diagonal_{D}.json"))["b"]
         forms = [tuple(r["d"]) for r in recs if r["status"] == "reflective"]
-        outp = ROOT / f"data/d1_diag_{D}.jsonl"
+        outp = ROOT / f"data/d1_diag_{D}{SFX}.jsonl"
     done = set()
     if outp.exists():
         for line in open(outp):

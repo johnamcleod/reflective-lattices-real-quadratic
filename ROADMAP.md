@@ -81,7 +81,12 @@ of hyperbolic lattices of rank 3 + k (ℍ^{2+k}).
     - Every reflective chamber was found by two programs. The one gap is the general implementation on d = −3+2√3 at k = 2, stopped after 2.4 h.
     - The 22 first open steps are undetermined.
     - Paper: §13, a ℤ[√3] block in tab:kmax, 5 diagrams for k ≥ 1.
-    - **Open question for the user:** the ⟨1⟩^k vs ⟨ε⟩^k series. For the 3 pairs {d, εd} in one class (#3, #40, #41) the k_A agree, but L ⊕ ⟨1⟩^k depends on the representative.
+    - **⟨ε⟩^k series (user, 2026-11-29: "Run the series first"): done.**
+      - `tools/d1_diagonal.py 3 --eps` gives `data/d1_diag_3_eps.jsonl`.
+      - k_A^ε = 1 for −3+2√3, √3 and ±1+√3; 0 for the other 18.
+      - All 4 reflective steps were confirmed by the general implementation, up to congruence (`tools/d1_eps_check.py`).
+      - At k = 1 the ⟨1⟩ and ⟨ε⟩ chambers are never congruent, so the two series differ. Pair #3 cross-checks: ε-series(d) ≅ 1-series(εd).
+      - Not run: the mixed sums ⟨1⟩^a ⊕ ⟨ε⟩^b.
     - Not done: the σ-negative family and the non-diagonal classes. These need rank-≥4 Vinberg on non-diagonal Gram matrices; the general implementation exists but has not been run on them.
 - **Tools:**
   - AlVin covers diagonal L, which includes the 38 classes ⟨−d,1,1⟩ over ℤ[φ] and their analogues over the other fields.

@@ -1,0 +1,48 @@
+{"D": 3, "d": [-3, 2], "k": 1, "rank": 4, "timeout_s": 600, "summand": [2, 1], "ended": true, "timed_out": false, "returncode": 0, "crashes": 0, "nroots": 8, "secs": 0.7, "signature": [3, 1], "says_nonreflective": false, "graph_file": "data/d1_graphs_3_eps/d-3_2_k1.coxiter", "coxiter": {"cocompact": "yes", "finite_covolume": "yes", "dimension": "3"}, "status": "reflective"}
+{"D": 3, "d": [-3, 2], "k": 2, "rank": 5, "timeout_s": 600, "summand": [2, 1], "ended": false, "timed_out": true, "returncode": -9, "crashes": 0, "nroots": 52, "secs": 600.0, "signature": [4, 1], "says_nonreflective": false, "status": "open"}
+{"D": 3, "d": [-3, 2], "final": true, "k_reflective_max": 1, "stop": "open", "stop_k": 2, "timeout_s": 600}
+{"D": 3, "d": [0, 1], "k": 1, "rank": 4, "timeout_s": 600, "summand": [2, 1], "ended": true, "timed_out": false, "returncode": 0, "crashes": 0, "nroots": 7, "secs": 0.7, "signature": [3, 1], "says_nonreflective": false, "graph_file": "data/d1_graphs_3_eps/d0_1_k1.coxiter", "coxiter": {"cocompact": "yes", "finite_covolume": "yes", "dimension": "3"}, "status": "reflective"}
+{"D": 3, "d": [0, 1], "k": 2, "rank": 5, "timeout_s": 600, "summand": [2, 1], "ended": false, "timed_out": true, "returncode": -9, "crashes": 0, "nroots": 53, "secs": 600.0, "signature": [4, 1], "says_nonreflective": false, "status": "open"}
+{"D": 3, "d": [0, 1], "final": true, "k_reflective_max": 1, "stop": "open", "stop_k": 2, "timeout_s": 600}
+{"D": 3, "d": [1, 1], "k": 1, "rank": 4, "timeout_s": 600, "summand": [2, 1], "ended": true, "timed_out": false, "returncode": 0, "crashes": 0, "nroots": 8, "secs": 0.8, "signature": [3, 1], "says_nonreflective": false, "graph_file": "data/d1_graphs_3_eps/d1_1_k1.coxiter", "coxiter": {"cocompact": "yes", "finite_covolume": "yes", "dimension": "3"}, "status": "reflective"}
+{"D": 3, "d": [1, 1], "k": 2, "rank": 5, "timeout_s": 600, "summand": [2, 1], "ended": false, "timed_out": true, "returncode": -9, "crashes": 0, "nroots": 32, "secs": 600.0, "signature": [4, 1], "says_nonreflective": false, "status": "open"}
+{"D": 3, "d": [1, 1], "final": true, "k_reflective_max": 1, "stop": "open", "stop_k": 2, "timeout_s": 600}
+{"D": 3, "d": [-1, 1], "k": 1, "rank": 4, "timeout_s": 600, "summand": [2, 1], "ended": true, "timed_out": false, "returncode": 0, "crashes": 0, "nroots": 8, "secs": 0.8, "signature": [3, 1], "says_nonreflective": false, "graph_file": "data/d1_graphs_3_eps/d-1_1_k1.coxiter", "coxiter": {"cocompact": "yes", "finite_covolume": "yes", "dimension": "3"}, "status": "reflective"}
+{"D": 3, "d": [-1, 1], "k": 2, "rank": 5, "timeout_s": 600, "summand": [2, 1], "ended": false, "timed_out": true, "returncode": -9, "crashes": 0, "nroots": 28, "secs": 600.0, "signature": [4, 1], "says_nonreflective": false, "status": "open"}
+{"D": 3, "d": [-1, 1], "final": true, "k_reflective_max": 1, "stop": "open", "stop_k": 2, "timeout_s": 600}
+{"D": 3, "d": [-1, 2], "k": 1, "rank": 4, "timeout_s": 600, "summand": [2, 1], "ended": false, "timed_out": true, "returncode": -9, "crashes": 0, "nroots": 3, "secs": 600.1, "signature": [3, 1], "says_nonreflective": false, "status": "open"}
+{"D": 3, "d": [-1, 2], "final": true, "k_reflective_max": 0, "stop": "open", "stop_k": 1, "timeout_s": 600}
+{"D": 3, "d": [4, 3], "k": 1, "rank": 4, "timeout_s": 600, "summand": [2, 1], "ended": false, "timed_out": true, "returncode": -9, "crashes": 0, "nroots": 3, "secs": 600.1, "signature": [3, 1], "says_nonreflective": false, "status": "open"}
+{"D": 3, "d": [4, 3], "final": true, "k_reflective_max": 0, "stop": "open", "stop_k": 1, "timeout_s": 600}
+{"D": 3, "d": [-4, 3], "k": 1, "rank": 4, "timeout_s": 600, "summand": [2, 1], "ended": false, "timed_out": true, "returncode": -9, "crashes": 0, "nroots": 58, "secs": 600.1, "signature": [3, 1], "says_nonreflective": false, "status": "open"}
+{"D": 3, "d": [-4, 3], "final": true, "k_reflective_max": 0, "stop": "open", "stop_k": 1, "timeout_s": 600}
+{"D": 3, "d": [1, 2], "k": 1, "rank": 4, "timeout_s": 600, "summand": [2, 1], "ended": false, "timed_out": true, "returncode": -9, "crashes": 0, "nroots": 133, "secs": 600.1, "signature": [3, 1], "says_nonreflective": false, "status": "open"}
+{"D": 3, "d": [1, 2], "final": true, "k_reflective_max": 0, "stop": "open", "stop_k": 1, "timeout_s": 600}
+{"D": 3, "d": [-5, 4], "k": 1, "rank": 4, "timeout_s": 600, "summand": [2, 1], "ended": false, "timed_out": true, "returncode": -9, "crashes": 0, "nroots": 374, "secs": 600.1, "signature": [3, 1], "says_nonreflective": false, "status": "open"}
+{"D": 3, "d": [-5, 4], "final": true, "k_reflective_max": 0, "stop": "open", "stop_k": 1, "timeout_s": 600}
+{"D": 3, "d": [5, 4], "k": 1, "rank": 4, "timeout_s": 600, "summand": [2, 1], "ended": false, "timed_out": true, "returncode": -9, "crashes": 0, "nroots": 3, "secs": 600.1, "signature": [3, 1], "says_nonreflective": false, "status": "open"}
+{"D": 3, "d": [5, 4], "final": true, "k_reflective_max": 0, "stop": "open", "stop_k": 1, "timeout_s": 600}
+{"D": 3, "d": [-3, 4], "k": 1, "rank": 4, "timeout_s": 600, "summand": [2, 1], "ended": false, "timed_out": true, "returncode": -9, "crashes": 0, "nroots": 295, "secs": 600.1, "signature": [3, 1], "says_nonreflective": false, "status": "open"}
+{"D": 3, "d": [-3, 4], "final": true, "k_reflective_max": 0, "stop": "open", "stop_k": 1, "timeout_s": 600}
+{"D": 3, "d": [-2, 3], "k": 1, "rank": 4, "timeout_s": 600, "summand": [2, 1], "ended": false, "timed_out": true, "returncode": -9, "crashes": 0, "nroots": 3, "secs": 600.1, "signature": [3, 1], "says_nonreflective": false, "status": "open"}
+{"D": 3, "d": [-2, 3], "final": true, "k_reflective_max": 0, "stop": "open", "stop_k": 1, "timeout_s": 600}
+{"D": 3, "d": [-6, 5], "k": 1, "rank": 4, "timeout_s": 600, "summand": [2, 1], "ended": false, "timed_out": true, "returncode": -9, "crashes": 0, "nroots": 364, "secs": 600.1, "signature": [3, 1], "says_nonreflective": false, "status": "open"}
+{"D": 3, "d": [-6, 5], "final": true, "k_reflective_max": 0, "stop": "open", "stop_k": 1, "timeout_s": 600}
+{"D": 3, "d": [3, 4], "k": 1, "rank": 4, "timeout_s": 600, "summand": [2, 1], "ended": false, "timed_out": true, "returncode": -9, "crashes": 0, "nroots": 326, "secs": 600.1, "signature": [3, 1], "says_nonreflective": false, "status": "open"}
+{"D": 3, "d": [3, 4], "final": true, "k_reflective_max": 0, "stop": "open", "stop_k": 1, "timeout_s": 600}
+{"D": 3, "d": [6, 5], "k": 1, "rank": 4, "timeout_s": 600, "summand": [2, 1], "ended": false, "timed_out": true, "returncode": -9, "crashes": 0, "nroots": 369, "secs": 600.1, "signature": [3, 1], "says_nonreflective": false, "status": "open"}
+{"D": 3, "d": [6, 5], "final": true, "k_reflective_max": 0, "stop": "open", "stop_k": 1, "timeout_s": 600}
+{"D": 3, "d": [-3, 5], "k": 1, "rank": 4, "timeout_s": 600, "summand": [2, 1], "ended": false, "timed_out": true, "returncode": -9, "crashes": 0, "nroots": 451, "secs": 600.1, "signature": [3, 1], "says_nonreflective": false, "status": "open"}
+{"D": 3, "d": [-3, 5], "final": true, "k_reflective_max": 0, "stop": "open", "stop_k": 1, "timeout_s": 600}
+{"D": 3, "d": [3, 5], "k": 1, "rank": 4, "timeout_s": 600, "summand": [2, 1], "ended": false, "timed_out": true, "returncode": -9, "crashes": 0, "nroots": 3, "secs": 600.0, "signature": [3, 1], "says_nonreflective": false, "status": "open"}
+{"D": 3, "d": [3, 5], "final": true, "k_reflective_max": 0, "stop": "open", "stop_k": 1, "timeout_s": 600}
+{"D": 3, "d": [-9, 8], "k": 1, "rank": 4, "timeout_s": 600, "summand": [2, 1], "ended": false, "timed_out": true, "returncode": -9, "crashes": 0, "nroots": 624, "secs": 600.0, "signature": [3, 1], "says_nonreflective": false, "status": "open"}
+{"D": 3, "d": [-9, 8], "final": true, "k_reflective_max": 0, "stop": "open", "stop_k": 1, "timeout_s": 600}
+{"D": 3, "d": [-9, 7], "k": 1, "rank": 4, "timeout_s": 600, "summand": [2, 1], "ended": false, "timed_out": true, "returncode": -9, "crashes": 0, "nroots": 3, "secs": 600.0, "signature": [3, 1], "says_nonreflective": false, "status": "open"}
+{"D": 3, "d": [-9, 7], "final": true, "k_reflective_max": 0, "stop": "open", "stop_k": 1, "timeout_s": 600}
+{"D": 3, "d": [9, 7], "k": 1, "rank": 4, "timeout_s": 600, "summand": [2, 1], "ended": false, "timed_out": true, "returncode": -9, "crashes": 0, "nroots": 417, "secs": 600.0, "signature": [3, 1], "says_nonreflective": false, "status": "open"}
+{"D": 3, "d": [9, 7], "final": true, "k_reflective_max": 0, "stop": "open", "stop_k": 1, "timeout_s": 600}
+{"D": 3, "d": [-21, 14], "k": 1, "rank": 4, "timeout_s": 600, "summand": [2, 1], "ended": false, "timed_out": true, "returncode": -9, "crashes": 0, "nroots": 670, "secs": 600.0, "signature": [3, 1], "says_nonreflective": false, "status": "open"}
+{"D": 3, "d": [-21, 14], "final": true, "k_reflective_max": 0, "stop": "open", "stop_k": 1, "timeout_s": 600}
+{"D": 3, "d": [9, 8], "k": 1, "rank": 4, "timeout_s": 600, "summand": [2, 1], "ended": false, "timed_out": true, "returncode": -9, "crashes": 0, "nroots": 632, "secs": 600.0, "signature": [3, 1], "says_nonreflective": false, "status": "open"}
+{"D": 3, "d": [9, 8], "final": true, "k_reflective_max": 0, "stop": "open", "stop_k": 1, "timeout_s": 600}
