@@ -71,10 +71,18 @@ Dimension = 2 + k, facets = walls. Matched by eye against the drawings (caveat: 
 - `tools/d2_isometry.py`: all unit-square identities d_source = u² d hold. ⟨−(∓1+√3),1,1⟩⊕⟨ε⟩ ≅ ⟨−(±1+√3),1,1,1⟩ (explicit isometries, λ = 1). ⟨−(−3+2√3),1,1⟩⊕⟨ε⟩ has a chamber congruent to that of ⟨−√3,1,1,1⟩, but no similarity exists (exhaustive search over wall bijections and units).
 - Paper: Table tab:d1-novelty, "Which chambers are new", Remark rem:omega, the extended literature table, Guglielmetti §6.8.3.3 cited in rem:mcleod, and the known rank-3 members named in §14 and §15.
 
+## ℤ[√2] (added 2026-11-30, for the higher-dimensional paper)
+
+- D1 for ℤ[√2] was run at the user's request (refactor into three papers, the third covering all fields). Diagonal stage: 88 forms, 26 reflective, all in the 146-class list; all 27 π/4 classes diagonal (`data/diagonal_2.json`). Series: `data/d1_diag_2.jsonl`; checks `d1_rootcheck_2`, `d1_fast_2` (all 41 reflective steps confirmed), `d1_crosscheck_2` (running).
+- Literature: Bugaenko 1990 ⟨−(1+√2),1ⁿ⟩ iff n ≤ 6 (via Guglielmetti §6.8.3.2); Guglielmetti ⟨−(5+4√2),1ⁿ⟩ n ≤ 5; Bogachev arXiv:2003.11944v5, Theorem C (signature (3,1)) and Prop. 7.3 ⟨−(7+6√2),1,1,1⟩.
+- **DISCREPANCIES #11:** in Theorem C, no.6 ≅ no.1 and no.4 ≅ no.2 (unit squares); the published facet counts/diagrams for no.4 and no.6 are AlVin polytopes that are not chambers (`tools/d2_bogachev_check.py`).
+- Status (`data/d2_novelty.json`): 15 reflective L_k (k ≥ 1): 10 known lattices, 4 new, 1 not yet compared (L₂ for √2, a compact 4-polytope with 8 facets: Ma–Zheng 2024 / Burcroff classify these, 348 polytopes; not compared).
+
 ## Open items
 
 1. ~~Definition of "known"~~ (decided, above).
 2. ~~Discrepancy #10: paper remark~~ (Remark rem:omega). It is still not checked against Guglielmetti's 16 vectors (his list is not in the thesis text we have).
 3. ~~Explicit isometries for ℤ[ω], ℤ[√3]~~ (unit squares, `data/d2_isometries.json`).
+6. Compare L₂ for ⟨−√2⟩ (8 facets, dimension 4) with the Ma–Zheng/Burcroff list.
 4. Sources not obtained: Bugaenko 1990/1992, Mark's 2015 dissertation (HTTP 403), Kaplinskaya 1974 original, Felikson–Tumarkin n+4 papers (needed only for dimension-3 or known-lattice cases).
 5. ~~A machine check of the Tumarkin matches~~ (done, except the transcription).

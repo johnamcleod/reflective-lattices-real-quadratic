@@ -1,0 +1,10 @@
+no.1 {'d': [1, 1], 'alvin_ended': True, 'n_alvin': 5, 'alvin_genuine': True, 'ours': 'reflective', 'n_ours': 5}
+no.6 {'d': [7, 5], 'alvin_ended': True, 'n_alvin': 5, 'alvin_genuine': True, 'ours': 'reflective', 'n_ours': 5}
+no.2 {'d': [1, 2], 'alvin_ended': True, 'n_alvin': 6, 'alvin_genuine': True, 'ours': 'reflective', 'n_ours': 6}
+no.4 {'d': [11, 8], 'alvin_ended': True, 'n_alvin': 17, 'alvin_genuine': True, 'ours': 'reflective', 'n_ours': 6}
+congruent: ('no.1', 'AlVin') ('no.1', 'ours')
+congruent: ('no.1', 'AlVin') ('no.6', 'ours')
+congruent: ('no.1', 'ours') ('no.6', 'ours')
+congruent: ('no.2', 'AlVin') ('no.2', 'ours')
+congruent: ('no.2', 'AlVin') ('no.4', 'ours')
+congruent: ('no.2', 'ours') ('no.4', 'ours')

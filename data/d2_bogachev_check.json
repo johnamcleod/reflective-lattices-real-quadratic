@@ -1,0 +1,358 @@
+{
+ "forms": {
+  "no.1": {
+   "d": [
+    1,
+    1
+   ],
+   "alvin_ended": true,
+   "n_alvin": 5,
+   "alvin_genuine": true,
+   "ours": "reflective",
+   "n_ours": 5
+  },
+  "no.6": {
+   "d": [
+    7,
+    5
+   ],
+   "alvin_ended": true,
+   "n_alvin": 5,
+   "alvin_genuine": true,
+   "ours": "reflective",
+   "n_ours": 5
+  },
+  "no.2": {
+   "d": [
+    1,
+    2
+   ],
+   "alvin_ended": true,
+   "n_alvin": 6,
+   "alvin_genuine": true,
+   "ours": "reflective",
+   "n_ours": 6
+  },
+  "no.4": {
+   "d": [
+    11,
+    8
+   ],
+   "alvin_ended": true,
+   "n_alvin": 17,
+   "alvin_genuine": true,
+   "ours": "reflective",
+   "n_ours": 6
+  }
+ },
+ "congruent": [
+  {
+   "a": [
+    "no.1",
+    "AlVin"
+   ],
+   "b": [
+    "no.1",
+    "ours"
+   ],
+   "congruent": true
+  },
+  {
+   "a": [
+    "no.1",
+    "AlVin"
+   ],
+   "b": [
+    "no.6",
+    "AlVin"
+   ],
+   "congruent": false
+  },
+  {
+   "a": [
+    "no.1",
+    "AlVin"
+   ],
+   "b": [
+    "no.6",
+    "ours"
+   ],
+   "congruent": true
+  },
+  {
+   "a": [
+    "no.1",
+    "AlVin"
+   ],
+   "b": [
+    "no.2",
+    "AlVin"
+   ],
+   "congruent": false
+  },
+  {
+   "a": [
+    "no.1",
+    "AlVin"
+   ],
+   "b": [
+    "no.2",
+    "ours"
+   ],
+   "congruent": false
+  },
+  {
+   "a": [
+    "no.1",
+    "AlVin"
+   ],
+   "b": [
+    "no.4",
+    "AlVin"
+   ],
+   "congruent": false
+  },
+  {
+   "a": [
+    "no.1",
+    "AlVin"
+   ],
+   "b": [
+    "no.4",
+    "ours"
+   ],
+   "congruent": false
+  },
+  {
+   "a": [
+    "no.1",
+    "ours"
+   ],
+   "b": [
+    "no.6",
+    "AlVin"
+   ],
+   "congruent": false
+  },
+  {
+   "a": [
+    "no.1",
+    "ours"
+   ],
+   "b": [
+    "no.6",
+    "ours"
+   ],
+   "congruent": true
+  },
+  {
+   "a": [
+    "no.1",
+    "ours"
+   ],
+   "b": [
+    "no.2",
+    "AlVin"
+   ],
+   "congruent": false
+  },
+  {
+   "a": [
+    "no.1",
+    "ours"
+   ],
+   "b": [
+    "no.2",
+    "ours"
+   ],
+   "congruent": false
+  },
+  {
+   "a": [
+    "no.1",
+    "ours"
+   ],
+   "b": [
+    "no.4",
+    "AlVin"
+   ],
+   "congruent": false
+  },
+  {
+   "a": [
+    "no.1",
+    "ours"
+   ],
+   "b": [
+    "no.4",
+    "ours"
+   ],
+   "congruent": false
+  },
+  {
+   "a": [
+    "no.6",
+    "AlVin"
+   ],
+   "b": [
+    "no.6",
+    "ours"
+   ],
+   "congruent": false
+  },
+  {
+   "a": [
+    "no.6",
+    "AlVin"
+   ],
+   "b": [
+    "no.2",
+    "AlVin"
+   ],
+   "congruent": false
+  },
+  {
+   "a": [
+    "no.6",
+    "AlVin"
+   ],
+   "b": [
+    "no.2",
+    "ours"
+   ],
+   "congruent": false
+  },
+  {
+   "a": [
+    "no.6",
+    "AlVin"
+   ],
+   "b": [
+    "no.4",
+    "AlVin"
+   ],
+   "congruent": false
+  },
+  {
+   "a": [
+    "no.6",
+    "AlVin"
+   ],
+   "b": [
+    "no.4",
+    "ours"
+   ],
+   "congruent": false
+  },
+  {
+   "a": [
+    "no.6",
+    "ours"
+   ],
+   "b": [
+    "no.2",
+    "AlVin"
+   ],
+   "congruent": false
+  },
+  {
+   "a": [
+    "no.6",
+    "ours"
+   ],
+   "b": [
+    "no.2",
+    "ours"
+   ],
+   "congruent": false
+  },
+  {
+   "a": [
+    "no.6",
+    "ours"
+   ],
+   "b": [
+    "no.4",
+    "AlVin"
+   ],
+   "congruent": false
+  },
+  {
+   "a": [
+    "no.6",
+    "ours"
+   ],
+   "b": [
+    "no.4",
+    "ours"
+   ],
+   "congruent": false
+  },
+  {
+   "a": [
+    "no.2",
+    "AlVin"
+   ],
+   "b": [
+    "no.2",
+    "ours"
+   ],
+   "congruent": true
+  },
+  {
+   "a": [
+    "no.2",
+    "AlVin"
+   ],
+   "b": [
+    "no.4",
+    "AlVin"
+   ],
+   "congruent": false
+  },
+  {
+   "a": [
+    "no.2",
+    "AlVin"
+   ],
+   "b": [
+    "no.4",
+    "ours"
+   ],
+   "congruent": true
+  },
+  {
+   "a": [
+    "no.2",
+    "ours"
+   ],
+   "b": [
+    "no.4",
+    "AlVin"
+   ],
+   "congruent": false
+  },
+  {
+   "a": [
+    "no.2",
+    "ours"
+   ],
+   "b": [
+    "no.4",
+    "ours"
+   ],
+   "congruent": true
+  },
+  {
+   "a": [
+    "no.4",
+    "AlVin"
+   ],
+   "b": [
+    "no.4",
+    "ours"
+   ],
+   "congruent": false
+  }
+ ]
+}

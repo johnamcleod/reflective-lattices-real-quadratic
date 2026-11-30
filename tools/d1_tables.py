@@ -14,13 +14,18 @@ Output: ../reflect-zphi-paper/sections/x13-roots.tex
 from __future__ import annotations
 
 import json
+import sys
 import pathlib
 
-GEN = {5: r"\varphi", 13: r"\omega", 3: r"\sqrt3"}  # generator w of O = Z[w]
-RING = {5: r"\ZZ[\varphi]", 13: r"\ZZ[\omega]", 3: r"\ZZ[\sqrt3]"}
+GEN = {5: r"\varphi", 13: r"\omega", 3: r"\sqrt3", 2: r"\sqrt2"}  # generator w of O = Z[w]
+RING = {5: r"\ZZ[\varphi]", 13: r"\ZZ[\omega]", 3: r"\ZZ[\sqrt3]", 2: r"\ZZ[\sqrt2]"}
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-OUT = ROOT.parent / "reflect-zphi-paper/sections/x13-roots.tex"
+# --fields=5,13,3 (default: the original manuscript) and --out=PATH (default: its x13-roots.tex;
+# the companion paper on higher dimensions uses --fields=5,13,3,2 --out=.../paper3-higher/...)
+_opts = dict(a[2:].split("=", 1) for a in sys.argv[1:] if a.startswith("--") and "=" in a)
+FIELDS = tuple(int(x) for x in _opts.get("fields", "5,13,3").split(","))
+OUT = pathlib.Path(_opts["out"]) if "out" in _opts else ROOT.parent / "reflect-zphi-paper/sections/x13-roots.tex"
 
 
 def el(x, D):
@@ -89,7 +94,7 @@ def ranges(S, ntop):
 
 def load():
     forms = {}
-    for p in (ROOT / "data/d1_roots_5.jsonl", ROOT / "data/d1_roots_3.jsonl", ROOT / "data/d1_roots_ours.jsonl"):
+    for p in [ROOT / f"data/d1_roots_{D}.jsonl" for D in FIELDS if D in (5, 3, 2)] + [ROOT / "data/d1_roots_ours.jsonl"]:
         if not p.exists():
             continue
         for line in open(p):
@@ -105,7 +110,7 @@ def load():
                                                        normalised=r.get("normalised", True))
     # chambers from the diagonal fast path (zphi/vinbergdiag.py, tools/d1_fast.py), already in
     # AlVin's convention; used only for steps no other source covers
-    for D in (5, 13, 3):
+    for D in FIELDS:
         p = ROOT / f"data/d1_fast_{D}.jsonl"
         if not p.exists():
             continue
@@ -210,13 +215,14 @@ def main():
            "to multiplication by a unit; we list the representatives of the program that computed",
            "the chamber (``AlVin'' or ``ours'' in the table header), and the norm column refers to",
            "that representative.", ""]
-    for D in (5, 13, 3):
+    for D in FIELDS:
         ring = RING[D]
         out.append(rf"\subsubsection*{{Over ${ring}$}}")
         keys = sorted([k for k in forms if k[0] == D], key=lambda k: (-max(forms[k]), -k[1][1], k[1][0]))
         for key in keys:
             out.append(table(D, key[1], forms[key]))
-    out += eps_tables()
+    if 3 in FIELDS:
+        out += eps_tables()
     OUT.write_text("\n".join(out) + "\n")
     print(f"{sum(1 for _ in forms)} tables -> {OUT}")
 

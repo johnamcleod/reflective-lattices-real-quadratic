@@ -26,6 +26,7 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
+sys.path.insert(0, str(ROOT))
 import d1_tikz as T  # noqa: E402
 
 # Tumarkin 2007, Table 4 (compact 4-polytopes with 7 facets), as reproduced on p. 4 of
@@ -61,7 +62,27 @@ LIT = {  # (D, series, d, k) -> (status, cite key, location, text)
        for k in (1, 2)},
     (3, "one", (0, 1), 1): ("lattice", "Guglielmetti2017", r"\S6.8.3",
                             r"$\langle-\sqrt3,1^{n}\rangle$ reflective for $n\le3$"),
+    # Z[sqrt2]: -1+sqrt2 = eps^-1 ~ 1+sqrt2 (Bugaenko 1990, as quoted in Guglielmetti's table
+    # 6.8.3.2: reflective iff n <= 6); -1+2sqrt2 ~ 5+4sqrt2 (Guglielmetti: n <= 5); Bogachev's
+    # Theorem C (arXiv:2003.11944v5) no.2 = 1+2sqrt2, no.5 = sqrt2, and Prop. 7.3:
+    # 7+6sqrt2 ~ -3+4sqrt2 reflective. The unit-square identities are checked in main()
+    # (SQRT2_IDS).
+    **{(2, "one", (-1, 1), k): ("lattice", "Guglielmetti2017", r"\S6.8.3.2",
+                                r"$\langle-(1+\sqrt2),1^{n}\rangle$ reflective iff $n\le6$ (Bugaenko)")
+       for k in range(1, 5)},
+    **{(2, "one", (-1, 2), k): ("lattice", "Guglielmetti2017", r"\S6.8.3.2",
+                                r"$\langle-(5+4\sqrt2),1^{n}\rangle$ reflective for $n\le5$")
+       for k in range(1, 4)},
+    (2, "one", (1, 2), 1): ("lattice", "BogachevTG", r"Thm.~C, no.~2",
+                            r"$\langle-(1+2\sqrt2),1,1,1\rangle$ reflective"),
+    (2, "one", (0, 1), 1): ("lattice", "BogachevTG", r"Thm.~C, no.~5",
+                            r"$\langle-\sqrt2,1,1,1\rangle$ reflective"),
+    (2, "one", (-3, 4), 1): ("lattice", "BogachevTG", r"Prop.~7.3",
+                             r"$\langle-(7+6\sqrt2),1,1,1\rangle$ reflective"),
 }
+# d as in the source vs d in our list: source = u^2 * ours (checked exactly in main())
+SQRT2_IDS = [((1, 1), (-1, 1)), ((5, 4), (-1, 2)), ((1, 2), (1, 2)), ((0, 1), (0, 1)),
+             ((7, 6), (-3, 4))]
 
 
 def iso(n, e1, e2):
@@ -83,7 +104,12 @@ def main():
     dup = {(3, "eps", tuple(r["source"]["d"]), r["k"]): (r["target"]["series"], tuple(r["target"]["d"]))
            for r in isos["rank4"] if r["found"]}
     out = []
-    for x in T.collect():
+    from zphi.ring import get_ring, unit_sqrt
+    R2 = get_ring(2)
+    for src, ours in SQRT2_IDS:
+        q = R2(*src) / R2(*ours)
+        assert q.is_integral() and q.is_unit() and unit_sqrt(q) is not None, (src, ours)
+    for x in T.collect((5, 13, 3, 2)):
         ser = "eps" if x["eps"] else "one"
         key = (x["D"], ser, (x["a"], x["b"]), x["k"])
         rec = dict(D=x["D"], series=ser, d=[x["a"], x["b"]], k=x["k"], dim=2 + x["k"],
@@ -102,6 +128,18 @@ def main():
                        same=dict(series="one", d=[0, 1], k=1),
                        text=r"congruent to the chamber of $\langle-\sqrt3,1,1,1\rangle$; "
                             "the lattices are not similar")
+        elif x["k"] == 2 and x["n"] == 8:
+            # compact 4-polytopes with 8 facets are classified (Ma-Zheng, arXiv:2201.00154, J.
+            # Algebraic Combin. 59 (2024); Burcroff, arXiv:2201.03437): 348 polytopes. Our chamber
+            # has not been compared with that list, so it is neither "known" nor "new".
+            rec.update(status="unchecked", cite="MaZheng2024", loc="",
+                       text="compact $4$-polytope with $8$ facets; in the classification of "
+                            "Ma--Zheng and Burcroff, not yet compared")
+        elif x["k"] == 1 and x["n"] == 5:
+            # a compact Coxeter polytope is simple, so a compact 3-polytope with 5 faces is a
+            # triangular prism; these are classified by Kaplinskaya
+            rec.update(status="polytope", cite="Kaplinskaya1974", loc="",
+                       text="a triangular prism (Kaplinskaya's simplicial prisms)")
         else:
             rec.update(status="new")
         if x["k"] >= 2 and x["n"] == x["k"] + 5:  # n+3 facets, dimension >= 4

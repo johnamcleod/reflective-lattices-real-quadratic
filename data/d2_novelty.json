@@ -1,5 +1,233 @@
 [
  {
+  "D": 2,
+  "series": "one",
+  "d": [
+   -3,
+   4
+  ],
+  "k": 1,
+  "dim": 3,
+  "walls": 10,
+  "ultraparallel": 21,
+  "status": "lattice",
+  "cite": "BogachevTG",
+  "loc": "Prop.~7.3",
+  "text": "$\\langle-(7+6\\sqrt2),1,1,1\\rangle$ reflective"
+ },
+ {
+  "D": 2,
+  "series": "one",
+  "d": [
+   -3,
+   3
+  ],
+  "k": 1,
+  "dim": 3,
+  "walls": 12,
+  "ultraparallel": 36,
+  "status": "new"
+ },
+ {
+  "D": 2,
+  "series": "one",
+  "d": [
+   -2,
+   3
+  ],
+  "k": 1,
+  "dim": 3,
+  "walls": 18,
+  "ultraparallel": 105,
+  "status": "new"
+ },
+ {
+  "D": 2,
+  "series": "one",
+  "d": [
+   -1,
+   2
+  ],
+  "k": 1,
+  "dim": 3,
+  "walls": 5,
+  "ultraparallel": 1,
+  "status": "lattice",
+  "cite": "Guglielmetti2017",
+  "loc": "\\S6.8.3.2",
+  "text": "$\\langle-(5+4\\sqrt2),1^{n}\\rangle$ reflective for $n\\le5$"
+ },
+ {
+  "D": 2,
+  "series": "one",
+  "d": [
+   -1,
+   2
+  ],
+  "k": 2,
+  "dim": 4,
+  "walls": 8,
+  "ultraparallel": 5,
+  "status": "lattice",
+  "cite": "Guglielmetti2017",
+  "loc": "\\S6.8.3.2",
+  "text": "$\\langle-(5+4\\sqrt2),1^{n}\\rangle$ reflective for $n\\le5$"
+ },
+ {
+  "D": 2,
+  "series": "one",
+  "d": [
+   -1,
+   2
+  ],
+  "k": 3,
+  "dim": 5,
+  "walls": 20,
+  "ultraparallel": 88,
+  "status": "lattice",
+  "cite": "Guglielmetti2017",
+  "loc": "\\S6.8.3.2",
+  "text": "$\\langle-(5+4\\sqrt2),1^{n}\\rangle$ reflective for $n\\le5$"
+ },
+ {
+  "D": 2,
+  "series": "one",
+  "d": [
+   1,
+   2
+  ],
+  "k": 1,
+  "dim": 3,
+  "walls": 6,
+  "ultraparallel": 3,
+  "status": "lattice",
+  "cite": "BogachevTG",
+  "loc": "Thm.~C, no.~2",
+  "text": "$\\langle-(1+2\\sqrt2),1,1,1\\rangle$ reflective"
+ },
+ {
+  "D": 2,
+  "series": "one",
+  "d": [
+   1,
+   2
+  ],
+  "k": 2,
+  "dim": 4,
+  "walls": 9,
+  "ultraparallel": 9,
+  "status": "new"
+ },
+ {
+  "D": 2,
+  "series": "one",
+  "d": [
+   -1,
+   1
+  ],
+  "k": 1,
+  "dim": 3,
+  "walls": 5,
+  "ultraparallel": 1,
+  "status": "lattice",
+  "cite": "Guglielmetti2017",
+  "loc": "\\S6.8.3.2",
+  "text": "$\\langle-(1+\\sqrt2),1^{n}\\rangle$ reflective iff $n\\le6$ (Bugaenko)"
+ },
+ {
+  "D": 2,
+  "series": "one",
+  "d": [
+   -1,
+   1
+  ],
+  "k": 2,
+  "dim": 4,
+  "walls": 7,
+  "ultraparallel": 1,
+  "status": "lattice",
+  "cite": "Guglielmetti2017",
+  "loc": "\\S6.8.3.2",
+  "text": "$\\langle-(1+\\sqrt2),1^{n}\\rangle$ reflective iff $n\\le6$ (Bugaenko)"
+ },
+ {
+  "D": 2,
+  "series": "one",
+  "d": [
+   -1,
+   1
+  ],
+  "k": 3,
+  "dim": 5,
+  "walls": 10,
+  "ultraparallel": 6,
+  "status": "lattice",
+  "cite": "Guglielmetti2017",
+  "loc": "\\S6.8.3.2",
+  "text": "$\\langle-(1+\\sqrt2),1^{n}\\rangle$ reflective iff $n\\le6$ (Bugaenko)"
+ },
+ {
+  "D": 2,
+  "series": "one",
+  "d": [
+   -1,
+   1
+  ],
+  "k": 4,
+  "dim": 6,
+  "walls": 34,
+  "ultraparallel": 267,
+  "status": "lattice",
+  "cite": "Guglielmetti2017",
+  "loc": "\\S6.8.3.2",
+  "text": "$\\langle-(1+\\sqrt2),1^{n}\\rangle$ reflective iff $n\\le6$ (Bugaenko)"
+ },
+ {
+  "D": 2,
+  "series": "one",
+  "d": [
+   0,
+   1
+  ],
+  "k": 1,
+  "dim": 3,
+  "walls": 6,
+  "ultraparallel": 3,
+  "status": "lattice",
+  "cite": "BogachevTG",
+  "loc": "Thm.~C, no.~5",
+  "text": "$\\langle-\\sqrt2,1,1,1\\rangle$ reflective"
+ },
+ {
+  "D": 2,
+  "series": "one",
+  "d": [
+   0,
+   1
+  ],
+  "k": 2,
+  "dim": 4,
+  "walls": 8,
+  "ultraparallel": 4,
+  "status": "unchecked",
+  "cite": "MaZheng2024",
+  "loc": "",
+  "text": "compact $4$-polytope with $8$ facets; in the classification of Ma--Zheng and Burcroff, not yet compared"
+ },
+ {
+  "D": 2,
+  "series": "one",
+  "d": [
+   0,
+   1
+  ],
+  "k": 3,
+  "dim": 5,
+  "walls": 27,
+  "ultraparallel": 201,
+  "status": "new"
+ },
+ {
   "D": 3,
   "series": "one",
   "d": [

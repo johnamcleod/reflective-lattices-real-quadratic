@@ -131,6 +131,14 @@ def main():
             if r["status"] == "reflective" and lab in want and lab not in reps:
                 reps[lab] = ([[from_json(R, x) for x in row] for row in r["gram"]],
                              [[from_json(R, x) for x in v] for v in r["roots"]])
+    if D == 2:
+        # over Z[sqrt2] most class representatives come from Mark's tables ("mark|i"), which
+        # are not in the candidate checkpoints: take every class from the final list
+        for c in json.load(open(os.path.join(ROOT, "data", "zsqrt2_rank3.json")))["classes"]:
+            reps.setdefault(c["representative"],
+                            ([[from_json(R, x) for x in row] for row in c["gram"]],
+                             [[from_json(R, x) for x in v] for v in c["polygon"]["roots"]]))
+        assert len(reps) == len(want), (len(reps), len(want))
     # (a)
     part_a = []
     b2 = []

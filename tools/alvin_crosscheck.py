@@ -27,7 +27,7 @@ TIMEOUT = 60
 D = int(next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--D=")), 5))
 # AlVin's T(d) is the generator w of O = Z[w] in our profiles (phi for d = 5,
 # (1 + sqrt13)/2 for d = 13), so coordinates (a, b) = a + b w carry over unchanged.
-_C0C1 = {5: (1, 1), 13: (3, 1), 3: (3, 0)}  # 3: w = sqrt3, w^2 = 3
+_C0C1 = {5: (1, 1), 13: (3, 1), 3: (3, 0), 2: (2, 0)}  # 3: w = sqrt3, w^2 = 3; 2: w = sqrt2
 
 # --- Z[phi] / Q(sqrt5) arithmetic on pairs (phi^2 = 1 + phi) -----------------------------
 def mul(x, y):
