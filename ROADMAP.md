@@ -156,6 +156,15 @@ The user's list, kept as given (numbering kept for reference). Notes in *italics
 29. Pin the exact Mathlib commit and archive the Lean build artefacts with a DOI. *Conflicts with the standing no-Zenodo/no-DOI decision (code and data cited by repo URL + commit): ask before acting; meanwhile pin the commit only.*
 30. Add CI that rebuilds the Lean development on each change to the certificate generators.
 
+**Status (2026-11-30).**
+- Done: **1, 2, 6** as proved equivalences in `lean/ReflectZphi/Lattice/MathlibBridge.lean`: `isRoot_iff` (IsRoot = primitive + totally positive + `LinearMap.IsReflective`), `isReflectionOf_iff` (= `Module.reflection` with the coroot), `isOrthogonal_reflection`, `isRoot_reflection` (W(L) permutes the roots), `Jmat_eq_indefiniteDiagonal`. The definitions themselves are kept, so the certificates need no recheck; axioms within propext, Classical.choice, Quot.sound.
+- **3**: `lean/ReflectZphi/Lattice/Signature.lean`: `sig21_iff` (det < 0 and a positive vector iff Mathlib's `sigPos = 2`, `sigNeg = 1`, via the spectral theorem) and `admissible_iff_sig`.
+- **7**: the data files already import only checker, bridge and ring modules. `import Mathlib` remains in 6 hand-written modules (Euclid, Mat3, Enum, WinFlat, Hyperbolic, Minkowski); replacing it changes every certificate's dependencies and needs the full recheck (~12 h), so it is to be done together with the next such recheck.
+- **27**: `tools/run_leanchecker.py` (toolchain `leanchecker`, batches of 25, ~6 GB per process); results in `logs/leanchecker.jsonl`.
+- **28**: done in the papers (Paper 1 App., Paper 2 §6: `#print axioms` and `#audit_axioms` results).
+- **30**: `.github/workflows/lean.yml` written (core build + axioms; certificates in 24 shards); not yet run on GitHub (needs a push).
+- Not started: **4, 5** (InfinitePlace bridge; transport to `𝓞 ℚ(√5)` etc.), **8–13** (Mathlib contributions: outward-facing, need the user's approval), **14–26** (formalisation projects: completeness of enumeration, Allcock, Vinberg, Poincaré, Gauss–Bonnet, …; each a project of its own), **29** (DOI: ask first).
+
 ### D4. Can the gap between AlVin and our implementation be fixed in AlVin? (requested 2026-11-30)
 User: "investigate whether the gap between Alvin and our implementation can be fixed in Alvin". Investigation first; whether to patch, and whether to send anything upstream, is decided afterwards.
 - **The gap, as documented so far** (AlVin pinned at `tools/AlVin.commit` = d92006a8, plus the memory fix in `tools/patches/port_alvin.py`, DISCREPANCIES #9):
@@ -176,4 +185,9 @@ User: "investigate whether the gap between Alvin and our implementation can be f
   3. If a fix is found, add it as a patch in `tools/patches/port_alvin.py`, as for #9. Then rerun the D1 root and chamber checks (`tools/d1_rootcheck.py`, `tools/d1_crosscheck.py`, `tools/alvin_crosscheck.py`) on all four fields. Acceptance: on every reproducer, the patched AlVin returns our chamber, up to units or congruence. Everywhere it already agreed, the output is identical.
   4. Time-outs: profile the 14 cases against the fast path (`zphi/vinbergdiag.py`) to see what AlVin spends the time on (norm list, enumeration, or the CoxIter checks along the way).
   5. Upstream (rgugliel/AlVin): an issue or pull request is outward-facing, so ask the user first.
+- **Status (2026-11-30): steps 1–4 done; step 5 awaits the user.**
+  - Step 2: AlVin's norm list contains 6−2ω (hypothesis 1 refuted). The cause is a rounding error in the lower bound of the first coordinate (`computeNextAlVinFractions`): C++ truncating division makes the "ceil" one too large for odd negative values (DISCREPANCIES #12).
+  - Step 3: fix `tools/patches/fix_alvin_x0.py`, built separately by `tools/build_alvin_fix.sh` (`tools/src/AlVin-fix`; the pinned build is unchanged). Acceptance (`tools/d4_alvin_fix.py`, `data/d4_alvin_fix_{D}.jsonl`): on all 145 reflective diagonal steps of the four fields, the fixed AlVin ends on 133, every polytope congruent to our chamber with genuine roots; identical to the pinned output on all 131 steps where the pinned version ended, except ⟨−ω,1,1⟩ and ⟨−ω,1,1,1⟩ (now 4 and 10 walls). #7, #10, #11 explained; Bogachev's Table 4 roots are the pinned AlVin's.
+  - Step 4: 12 of the 14 time-outs remain (2 now end: 3+5√2 and −12+14φ). A profile of −9+7√3 (`logs/d4_alvin_profile_sqrt3_-9+7.txt`): after 90 s only the 2 stabiliser walls are found; the time is spent generating first-coordinate candidates (`computeNextAlVinFractions`) and in `dynamic_cast` inside the virtual number comparisons. A cost of the enumeration order, not a correctness problem; no fix attempted.
+  - Step 5: draft report in `notes/d4-alvin-upstream-draft.md`, **not sent**.
 - **Effect on the papers:** none on any stated result. Reflectivity rests on genuine roots plus our own chambers, and every chamber is cross-checked by our implementations. With a fix, though, AlVin could serve as an independent check of the chambers over ℤ[ω] and of the non-reduced coefficients, and the "[AlVin]" diagrams over ℤ[ω] could be confirmed (Paper 3, `sec:zsqrt13`).
