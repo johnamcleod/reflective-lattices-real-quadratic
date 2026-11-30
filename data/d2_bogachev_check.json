@@ -20,7 +20,12 @@
    "n_alvin": 5,
    "alvin_genuine": true,
    "ours": "reflective",
-   "n_ours": 5
+   "n_ours": 5,
+   "table4": {
+    "n": 5,
+    "genuine": true,
+    "same_set_as_alvin": true
+   }
   },
   "no.2": {
    "d": [
@@ -42,7 +47,12 @@
    "n_alvin": 17,
    "alvin_genuine": true,
    "ours": "reflective",
-   "n_ours": 6
+   "n_ours": 6,
+   "table4": {
+    "n": 17,
+    "genuine": true,
+    "same_set_as_alvin": true
+   }
   }
  },
  "congruent": [
@@ -85,6 +95,17 @@
     "AlVin"
    ],
    "b": [
+    "no.6",
+    "Table4"
+   ],
+   "congruent": false
+  },
+  {
+   "a": [
+    "no.1",
+    "AlVin"
+   ],
+   "b": [
     "no.2",
     "AlVin"
    ],
@@ -120,6 +141,17 @@
    "b": [
     "no.4",
     "ours"
+   ],
+   "congruent": false
+  },
+  {
+   "a": [
+    "no.1",
+    "AlVin"
+   ],
+   "b": [
+    "no.4",
+    "Table4"
    ],
    "congruent": false
   },
@@ -151,6 +183,17 @@
     "ours"
    ],
    "b": [
+    "no.6",
+    "Table4"
+   ],
+   "congruent": false
+  },
+  {
+   "a": [
+    "no.1",
+    "ours"
+   ],
+   "b": [
     "no.2",
     "AlVin"
    ],
@@ -191,6 +234,17 @@
   },
   {
    "a": [
+    "no.1",
+    "ours"
+   ],
+   "b": [
+    "no.4",
+    "Table4"
+   ],
+   "congruent": false
+  },
+  {
+   "a": [
     "no.6",
     "AlVin"
    ],
@@ -199,6 +253,17 @@
     "ours"
    ],
    "congruent": false
+  },
+  {
+   "a": [
+    "no.6",
+    "AlVin"
+   ],
+   "b": [
+    "no.6",
+    "Table4"
+   ],
+   "congruent": true
   },
   {
    "a": [
@@ -247,6 +312,28 @@
   {
    "a": [
     "no.6",
+    "AlVin"
+   ],
+   "b": [
+    "no.4",
+    "Table4"
+   ],
+   "congruent": false
+  },
+  {
+   "a": [
+    "no.6",
+    "ours"
+   ],
+   "b": [
+    "no.6",
+    "Table4"
+   ],
+   "congruent": false
+  },
+  {
+   "a": [
+    "no.6",
     "ours"
    ],
    "b": [
@@ -285,6 +372,72 @@
    "b": [
     "no.4",
     "ours"
+   ],
+   "congruent": false
+  },
+  {
+   "a": [
+    "no.6",
+    "ours"
+   ],
+   "b": [
+    "no.4",
+    "Table4"
+   ],
+   "congruent": false
+  },
+  {
+   "a": [
+    "no.6",
+    "Table4"
+   ],
+   "b": [
+    "no.2",
+    "AlVin"
+   ],
+   "congruent": false
+  },
+  {
+   "a": [
+    "no.6",
+    "Table4"
+   ],
+   "b": [
+    "no.2",
+    "ours"
+   ],
+   "congruent": false
+  },
+  {
+   "a": [
+    "no.6",
+    "Table4"
+   ],
+   "b": [
+    "no.4",
+    "AlVin"
+   ],
+   "congruent": false
+  },
+  {
+   "a": [
+    "no.6",
+    "Table4"
+   ],
+   "b": [
+    "no.4",
+    "ours"
+   ],
+   "congruent": false
+  },
+  {
+   "a": [
+    "no.6",
+    "Table4"
+   ],
+   "b": [
+    "no.4",
+    "Table4"
    ],
    "congruent": false
   },
@@ -324,6 +477,17 @@
   {
    "a": [
     "no.2",
+    "AlVin"
+   ],
+   "b": [
+    "no.4",
+    "Table4"
+   ],
+   "congruent": false
+  },
+  {
+   "a": [
+    "no.2",
     "ours"
    ],
    "b": [
@@ -345,12 +509,45 @@
   },
   {
    "a": [
+    "no.2",
+    "ours"
+   ],
+   "b": [
+    "no.4",
+    "Table4"
+   ],
+   "congruent": false
+  },
+  {
+   "a": [
     "no.4",
     "AlVin"
    ],
    "b": [
     "no.4",
     "ours"
+   ],
+   "congruent": false
+  },
+  {
+   "a": [
+    "no.4",
+    "AlVin"
+   ],
+   "b": [
+    "no.4",
+    "Table4"
+   ],
+   "congruent": true
+  },
+  {
+   "a": [
+    "no.4",
+    "ours"
+   ],
+   "b": [
+    "no.4",
+    "Table4"
    ],
    "congruent": false
   }

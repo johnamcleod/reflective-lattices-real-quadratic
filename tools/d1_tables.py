@@ -205,7 +205,11 @@ def main():
            r"\subsection{Root tables}\label{sec:d1-roots}",
            "For each reflective diagonal class we list the roots of the chamber of $L_k$ at",
            "$v_0=e_0$ for every reflective $k$, writing $n=2+k$ for the hyperbolic dimension.",
-           "The chambers are normalised so that the stabiliser of $v_0$ contributes the walls",
+           ("For the series $L_k=\\langle-d,1,1\\rangle\\oplus\\langle1\\rangle^k$ the chambers are"
+            " normalised (the $\\varepsilon$-series over $\\ZZ[\\sqrt3]$ at the end of this section is"
+            " listed as AlVin returns it) so that the stabiliser of $v_0$ contributes the walls"
+            if NEW and 3 in FIELDS else
+            "The chambers are normalised so that the stabiliser of $v_0$ contributes the walls"),
            "$-e_i+e_{i+1}$ ($1\\le i<n$) and $-e_n$; every other wall then has",
            "$x_1\\ge\\dots\\ge x_n\\ge0$, and a root of $L_k$ padded with zeros is a vector of",
            "$L_{k+1}$. A root is written with its trailing zeros dropped, and the last column",

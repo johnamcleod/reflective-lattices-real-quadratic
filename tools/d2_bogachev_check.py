@@ -9,6 +9,11 @@ For each of the four forms <-d,1,1,1>: AlVin's polytope (roots checked genuine) 
 implementation's chamber (zphi/vinbergn.py, v0 = e0); then pairwise congruence of all chambers
 (tools/d1_eps_check.congruent). Output data/d2_bogachev_check.json. Exact arithmetic.
 
+Also Table 4 of the source (p. 23, L(4) = no.4 and L(9) = no.6): its roots, transcribed by hand from
+papers/bogachev_2003.11944.txt (pdftotext drops the sqrt signs; a trailing "2" after a coefficient
+or "+" is sqrt2). Each is checked to be a genuine root, compared as a set with AlVin's roots, and
+its Coxeter graph enters the pairwise congruence test as (name, "Table4").
+
 Usage: caffeinate -i nice -n 19 tools/memcap.sh 4000 .venv/bin/python tools/d2_bogachev_check.py
 """
 from __future__ import annotations
@@ -33,6 +38,38 @@ AC.D = 2
 R = get_ring(2)
 FORMS = {"no.1": (1, 1), "no.6": (7, 5), "no.2": (1, 2), "no.4": (11, 8)}
 
+# Table 4, entries (a, b) = a + b sqrt2.
+_A123 = [[(0, 0), (-1, 0), (1, 0), (0, 0)], [(0, 0), (0, 0), (-1, 0), (1, 0)],
+         [(0, 0), (0, 0), (0, 0), (-1, 0)]]
+TABLE4 = {
+    "no.4": _A123 + [  # L(4) = [-11-8sqrt2] + [1]^3, a4..a17
+        [(1, 0), (2, 1), (2, 1), (1, 0)],
+        [(1, 0), (2, 2), (1, 0), (0, 0)],
+        [(1, 0), (2, 1), (1, 1), (1, 1)],
+        [(2, 1), (7, 5), (3, 3), (2, 1)],
+        [(1, 2), (8, 5), (4, 3), (3, 2)],
+        [(1, 2), (8, 6), (3, 2), (2, 2)],
+        [(2, 3), (13, 9), (7, 5), (2, 1)],
+        [(4, 2), (13, 10), (9, 6), (0, 0)],
+        [(4, 4), (19, 14), (9, 6), (8, 6)],
+        [(4, 4), (20, 14), (11, 8), (1, 0)],
+        [(4, 2), (14, 10), (6, 4), (5, 4)],
+        [(4, 3), (17, 12), (8, 5), (6, 4)],
+        [(4, 3), (17, 12), (9, 7), (1, 1)],
+        [(5, 4), (22, 15), (13, 9), (1, 1)]],
+    "no.6": _A123 + [  # L(9) = [-7-5sqrt2] + [1]^3, a4, a5
+        [(2, -1), (1, 1), (1, 0), (0, 0)],
+        [(1, 0), (1, 1), (1, 1), (1, 1)]],
+}
+
+
+def _key(r):
+    """Root up to sign, as a hashable tuple."""
+    t = tuple(x.to_json() if hasattr(x, "to_json") else x for x in r)
+    t = tuple(tuple(x) if isinstance(x, list) else x for x in t)
+    neg = tuple(tuple(-c for c in x) if isinstance(x, tuple) else -x for x in t)
+    return min(t, neg)
+
 
 def gram(d):
     diag = [-R(*d), R.one, R.one, R.one]
@@ -52,6 +89,11 @@ def main():
         if res["status"] == "reflective":
             rec["n_ours"] = len(res["roots"])
             ch[(name, "ours")] = E.cmatrix(G, res["roots"])
+        if name in TABLE4:
+            T = [[R(*x) for x in v] for v in TABLE4[name]]
+            rec["table4"] = dict(n=len(T), genuine=all(is_root(G, r) for r in T),
+                                 same_set_as_alvin={_key(r) for r in T} == {_key(r) for r in A})
+            ch[(name, "Table4")] = E.cmatrix(G, T)
         out["forms"][name] = rec
         print(name, rec, flush=True)
     keys = list(ch)
