@@ -40,9 +40,15 @@ FORMS = {"guglielmetti": [-R(0, 1), R(3, 1), R.one, R.one],
 
 
 def main():
-    out, ch = {}, {}
+    path = ROOT / "data/d2_gugl_sqrt2.json"
+    out = json.load(open(path)) if path.exists() else {}  # resumable: finished forms kept
+    ch = {}
     for name, entries in FORMS.items():
         G = diag(entries)
+        if name in out:
+            if out[name]["status"] == "reflective":
+                ch[name] = E.cmatrix(G, [[R(*x) for x in v] for v in out[name]["roots"]])
+            continue
         t0 = time.time()
         res = vinberg_n(G, [R.one, R.zero, R.zero, R.zero], time_limit=TL)
         rec = dict(entries=[x.to_json() for x in entries], status=res["status"],
@@ -55,10 +61,11 @@ def main():
             ch[name] = E.cmatrix(G, rts)
         out[name] = rec
         print(name, {k: v for k, v in rec.items() if k not in ("roots", "norms")}, flush=True)
+        json.dump(out, open(path, "w"), indent=1)
     if len(ch) == 2:
         out["congruent"] = E.congruent(*ch.values())
         print("congruent:", out["congruent"], flush=True)
-    json.dump(out, open(ROOT / "data/d2_gugl_sqrt2.json", "w"), indent=1)
+    json.dump(out, open(path, "w"), indent=1)
 
 
 if __name__ == "__main__":

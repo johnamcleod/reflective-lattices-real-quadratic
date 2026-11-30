@@ -26,6 +26,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 _opts = dict(a[2:].split("=", 1) for a in sys.argv[1:] if a.startswith("--") and "=" in a)
 FIELDS = tuple(int(x) for x in _opts.get("fields", "5,13,3").split(","))
 OUT = pathlib.Path(_opts["out"]) if "out" in _opts else ROOT.parent / "reflect-zphi-paper/sections/x13-roots.tex"
+NEW = "out" in _opts  # companion papers: corrected wording; default output unchanged
 
 
 def el(x, D):
@@ -210,7 +211,9 @@ def main():
            "$L_{k+1}$. A root is written with its trailing zeros dropped, and the last column",
            "gives the dimensions $n$ in which (padded with zeros) it is a wall of the chamber;",
            "``$n\\ge a$'' means every $a\\le n\\le n_{\\max}$, with $n_{\\max}$ the largest",
-           "dimension in which $L$ is known to be reflective. In a root, $a^{(m)}$ stands for",
+           ("dimension in which $L$ is recorded reflective here, $n_{\\max}=2+k_A$. In a root,"
+            " $a^{(m)}$ stands for" if NEW else
+            "dimension in which $L$ is known to be reflective. In a root, $a^{(m)}$ stands for"),
            "$m$ consecutive coordinates equal to~$a$. A root is determined by its mirror only up",
            "to multiplication by a unit; we list the representatives of the program that computed",
            "the chamber (``AlVin'' or ``ours'' in the table header), and the norm column refers to",

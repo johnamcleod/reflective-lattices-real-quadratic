@@ -281,10 +281,27 @@ def collect(fields=None):
                     G = [[(-R(*r["d"]) if i == j == 0 else (R.one if i == j else R.zero))
                           for j in range(n)] for i in range(n)]
                     ours[key] = coxiter_graph(G, [[R(*x) for x in v] for v in r["roots"]])
+        if NEW:
+            # companion papers: every diagram is computed exactly (coxiter_graph) from our own
+            # chamber -- the diagonal fast path (data/d1_fast_{D}.jsonl) -- never read from
+            # AlVin's graph file (Paper 3 review)
+            from zphi.ring import get_ring
+            from zphi.vinbergn import coxiter_graph
+            R = get_ring(D)
+            ours = {}
+            for line in open(ROOT / f"data/d1_fast_{D}.jsonl"):
+                r = json.loads(line)
+                if r["status"] == "reflective" and r["k"] >= 1:
+                    n = 3 + r["k"]
+                    G = [[(-R(*r["d"]) if i == j == 0 else (R.one if i == j else R.zero))
+                          for j in range(n)] for i in range(n)]
+                    ours[(tuple(r["d"]), r["k"])] = coxiter_graph(G, [[R(*x) for x in v] for v in r["roots"]])
         for f in sorted((ROOT / f"data/d1_graphs_{D}").glob("*.coxiter")):
             a, b, k = map(int, re.match(r"d(-?\d+)_(-?\d+)_k(\d+)", f.stem).groups())
             if k < 1:
                 continue
+            if NEW:
+                assert ((a, b), k) in ours, (D, a, b, k)  # every AlVin step has a fast-path chamber
             src = "AlVin"
             text = f.read_text()
             if (a, b) in [x[0] for x in ours] and ((a, b), k) in ours:
@@ -299,10 +316,27 @@ def collect(fields=None):
             for c in json.load(open(p))["cross"]:
                 if c["congruent"]:
                     same[(tuple(c["eps"]), c["k"])] = tuple(c["one"])
+        epsours = {}
+        if NEW and (ROOT / f"data/d1_eps_check_{D}.jsonl").exists():
+            # epsilon series: the general implementation's chamber (zphi/vinbergn.py)
+            from zphi.ring import get_ring
+            from zphi.vinbergn import coxiter_graph
+            R = get_ring(D)
+            for line in open(ROOT / f"data/d1_eps_check_{D}.jsonl"):
+                r = json.loads(line)
+                if r.get("status") == "reflective" and r.get("ours_roots"):
+                    n = 3 + r["k"]
+                    diag = [-R(*r["d"]), R.one, R.one] + [R(*r["summand"])] * r["k"]
+                    G = [[diag[i] if i == j else R.zero for j in range(n)] for i in range(n)]
+                    epsours[(tuple(r["d"]), r["k"])] = coxiter_graph(
+                        G, [[R(*x) for x in v] for v in r["ours_roots"]])
         for f in sorted((ROOT / f"data/d1_graphs_{D}_eps").glob("*.coxiter")):
             a, b, k = map(int, re.match(r"d(-?\d+)_(-?\d+)_k(\d+)", f.stem).groups())
             n, edges = parse(f.read_text())
-            items.append(dict(D=D, a=a, b=b, k=k, n=n, edges=edges, src="AlVin", eps=True,
+            if NEW:
+                assert ((a, b), k) in epsours, (D, a, b, k)
+                n, edges = parse(epsours[((a, b), k)])
+            items.append(dict(D=D, a=a, b=b, k=k, n=n, edges=edges, src=("ours" if NEW else "AlVin"), eps=True,
                               same=same.get(((a, b), k))))
     items.sort(key=lambda x: (x["D"], x["eps"], -x["b"], x["a"], x["k"]))
     return items
@@ -362,7 +396,7 @@ def main():
         "source, or its chamber is a polytope of a published classification, or the lattice is",
         "isometric to another one in the table. We give the Coxeter diagrams of the new ones",
         ("only, and of the chamber not yet compared with a classification; the roots of every"
-         " chamber are in Section~\\ref{sec:d1-roots}." if NEW else
+         " chamber are in the supplement (Section~\\ref{sec:d1-roots})." if NEW else
          "only; the roots of every chamber are in Section~\\ref{sec:d1-roots}."),
         "",
     ] + status_table(items, nov) + [
