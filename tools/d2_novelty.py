@@ -41,6 +41,17 @@ TUMARKIN = {
         ("B1", "B2", 3), ("B2", "R2", 1), ("R2", "R1", 3), ("T", "B2", 3), ("R2", "B1", 3)],
 }
 
+# Burcroff, arXiv:2201.03437v2, App. A ("List of Coxeter 4-polytopes with 8 facets", p. 67),
+# type G13 (missing faces 01, 02, 034, 15, 26, 347, 567), third drawing; transcribed by hand
+# from the rendered page. Weight 1 = dashed (ultraparallel). Dashed weights are not drawn, but a
+# compact Coxeter polytope in dimension >= 3 is determined by its combinatorics and angles
+# (Andreev), and the diagram determines both.
+BURCROFF = {
+    "App. A, type G13, diagram 3": [
+        ("T1", "T2", 4), ("T1", "M", 4), ("T2", "M", 4), ("M", "X", 3), ("X", "Y", 8),
+        ("X", "B", 3), ("T1", "L", 1), ("L", "B", 1), ("T2", "R", 1), ("R", "B", 1)],
+}
+
 LIT = {  # (D, series, d, k) -> (status, cite key, location, text)
     **{(5, "one", (-1, 1), k): ("lattice", "Bugaenko1984", "",
                                 r"$\langle-\varphi,1^{n}\rangle$ reflective for $n\le7$")
@@ -135,11 +146,19 @@ def main():
                             "the lattices are not similar")
         elif x["k"] == 2 and x["n"] == 8:
             # compact 4-polytopes with 8 facets are classified (Ma-Zheng, arXiv:2201.00154, J.
-            # Algebraic Combin. 59 (2024); Burcroff, arXiv:2201.03437): 348 polytopes. Our chamber
-            # has not been compared with that list, so it is neither "known" nor "new".
-            rec.update(status="unchecked", cite="MaZheng2024", loc="",
-                       text="compact $4$-polytope with $8$ facets; in the classification of "
-                            "Ma--Zheng and Burcroff, not yet compared")
+            # Algebraic Combin. 59 (2024); Burcroff, arXiv:2201.03437): 348 polytopes, drawn in
+            # Burcroff's App. A. Compare with the transcribed drawings (BURCROFF).
+            hits = {t: iso(x["n"], x["edges"], e) for t, e in BURCROFF.items()}
+            hits = {t: p for t, p in hits.items() if p}
+            if hits:
+                (t, p), = hits.items()
+                rec.update(status="polytope", cite="Burcroff2022", loc=r"App.~A, type $G_{13}$",
+                           text="compact $4$-polytope with $8$ facets")
+                rec["burcroff"] = dict(drawing=t, bijection={str(i): v for i, v in p.items()})
+            else:
+                rec.update(status="unchecked", cite="MaZheng2024", loc="",
+                           text="compact $4$-polytope with $8$ facets; in the classification of "
+                                "Ma--Zheng and Burcroff, not yet compared")
         elif x["k"] == 1 and x["n"] == 5:
             # a compact Coxeter polytope is simple, so a compact 3-polytope with 5 faces is a
             # triangular prism; these are classified by Kaplinskaya

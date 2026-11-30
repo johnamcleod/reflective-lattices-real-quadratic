@@ -395,8 +395,9 @@ def main():
         "known (Section~\\ref{sec:higher-known}): the lattice is stated to be reflective in a",
         "source, or its chamber is a polytope of a published classification, or the lattice is",
         "isometric to another one in the table. We give the Coxeter diagrams of the new ones",
-        ("only, and of the chamber not yet compared with a classification; the roots of every"
-         " chamber are in the supplement (Section~\\ref{sec:d1-roots})." if NEW else
+        (("only, and of the chamber not yet compared with a classification; the roots of every"
+          if any(v["status"] == "unchecked" for v in nov.values()) else "only; the roots of every")
+         + " chamber are in the supplement (Section~\\ref{sec:d1-roots})." if NEW else
          "only; the roots of every chamber are in Section~\\ref{sec:d1-roots}."),
         "",
     ] + status_table(items, nov) + [

@@ -1,0 +1,178 @@
+{
+ "d": [
+  0,
+  1
+ ],
+ "k": 2,
+ "missing_faces": [
+  "05",
+  "07",
+  "37",
+  "56",
+  "014",
+  "124",
+  "236"
+ ],
+ "type_canonical": "01, 02, 034, 15, 26, 347, 567",
+ "burcroff_G13": "01, 02, 034, 15, 26, 347, 567",
+ "dashed": [
+  [
+   0,
+   5
+  ],
+  [
+   0,
+   7
+  ],
+  [
+   3,
+   7
+  ],
+  [
+   5,
+   6
+  ]
+ ],
+ "dashed_checks": [
+  {
+   "pair": [
+    0,
+    5
+   ],
+   "minor": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "value": [
+    -2,
+    -1
+   ],
+   "other_root": [
+    2,
+    1
+   ],
+   "determined": true
+  },
+  {
+   "pair": [
+    0,
+    7
+   ],
+   "minor": [
+    0,
+    1,
+    2,
+    4,
+    6,
+    7
+   ],
+   "value": [
+    -2,
+    -1
+   ],
+   "other_root": [
+    2,
+    1
+   ],
+   "determined": true
+  },
+  {
+   "pair": [
+    3,
+    7
+   ],
+   "minor": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    7
+   ],
+   "value": [
+    -1,
+    -1
+   ],
+   "other_root": [
+    1,
+    1
+   ],
+   "determined": true
+  },
+  {
+   "pair": [
+    3,
+    7
+   ],
+   "minor": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    7
+   ],
+   "value": [
+    -1,
+    -1
+   ],
+   "other_root": [
+    1,
+    1
+   ],
+   "determined": true
+  },
+  {
+   "pair": [
+    5,
+    6
+   ],
+   "minor": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "value": [
+    -2,
+    -1
+   ],
+   "other_root": [
+    2,
+    1
+   ],
+   "determined": true
+  },
+  {
+   "pair": [
+    5,
+    6
+   ],
+   "minor": [
+    1,
+    2,
+    4,
+    5,
+    6,
+    7
+   ],
+   "value": [
+    -2,
+    -1
+   ],
+   "other_root": [
+    2,
+    1
+   ],
+   "determined": true
+  }
+ ],
+ "all_dashed_determined": true,
+ "type_is_G13": true
+}

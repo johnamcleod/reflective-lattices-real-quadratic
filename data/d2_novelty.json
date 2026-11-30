@@ -221,10 +221,23 @@
   "dim": 4,
   "walls": 8,
   "ultraparallel": 4,
-  "status": "unchecked",
-  "cite": "MaZheng2024",
-  "loc": "",
-  "text": "compact $4$-polytope with $8$ facets; in the classification of Ma--Zheng and Burcroff, not yet compared"
+  "status": "polytope",
+  "cite": "Burcroff2022",
+  "loc": "App.~A, type $G_{13}$",
+  "text": "compact $4$-polytope with $8$ facets",
+  "burcroff": {
+   "drawing": "App. A, type G13, diagram 3",
+   "bijection": {
+    "0": "B",
+    "1": "X",
+    "2": "M",
+    "3": "T1",
+    "4": "Y",
+    "5": "R",
+    "6": "T2",
+    "7": "L"
+   }
+  }
  },
  {
   "D": 2,

@@ -21,7 +21,7 @@ Working notes. The ROADMAP D2 asks for a known/new column per reflective form (r
 | Tumarkin 2007 (EJC 14 R69, arXiv:math/0406226): compact n+3, complete for n ≥ 4 | `papers/felikson/f3.pdf` (Felikson's reproduction of the tables) | diagrams compared by eye | see below |
 | Kaplinskaya 1974; Felikson's "straight prisms" | Guglielmetti App. A.1; `papers/felikson/prisms.pdf` | compared | dimension 3 prisms: infinite families + gluings of two straight prisms |
 | Esselmann (n+2, dim 4) | `papers/felikson/ess.pdf` | — | none of ours is a product of two simplices (our dim-4 6-facet chamber is ⟨−√5⟩, k = 2, a known lattice) |
-| Felikson–Tumarkin n+4; Burcroff; Ma–Zheng | not fetched | — | our n+4 chambers: dim 3 (not classified), dim 5 ⟨−√5⟩ k = 3 and dim 7 ⟨−φ⟩ k = 5 (known lattices) |
+| Felikson–Tumarkin n+4; Ma–Zheng | not fetched | — | our n+4 chambers: dim 3 (not classified), dim 5 ⟨−√5⟩ k = 3 and dim 7 ⟨−φ⟩ k = 5 (known lattices) |
 | Bogachev's survey page; Belolipetsky 2016 | — | — | no rank-3 classification over ℚ(√5), ℚ(√13), ℚ(√3) is listed ("Other ground fields: open problem") |
 
 ## Rank 3
@@ -77,13 +77,13 @@ Dimension = 2 + k, facets = walls. Matched by eye against the drawings (caveat: 
 - Literature: Bugaenko 1990 ⟨−(1+√2),1ⁿ⟩ iff n ≤ 6 (via Guglielmetti §6.8.3.2); Guglielmetti ⟨−(5+4√2),1ⁿ⟩ n ≤ 5; Bogachev arXiv:2003.11944v5, Theorem C (signature (3,1)) and Prop. 7.3 ⟨−(7+6√2),1,1,1⟩.
 - **DISCREPANCIES #11:** in Theorem C, no.6 ≅ no.1 and no.4 ≅ no.2 (unit squares); the published facet counts/diagrams for no.4 and no.6 are AlVin polytopes that are not chambers (`tools/d2_bogachev_check.py`).
 - Guglielmetti's non-diagonal ⟨−√2, 3+√2, 1, 1⟩ (§6.8.3.1) has the same determinant −(2+3√2) as our open L₁ for d = 2+3√2, but is **not isometric, nor similar**: at π = 3+√2 (norm 7) the rank-1 π-modular Jordan components are ⟨π⟩ and ⟨−√2π⟩, ratio −√2 ≡ 3, a non-square in 𝔽₇; signature-preserving similarities scale by ε^{2j}. Our implementation confirms it reflective (20 walls, genuine roots); ⟨−(2+3√2),1,1,1⟩ stayed undetermined after 6766 s (`data/d2_gugl_sqrt2.json`). So that step stays open.
-- Status (`data/d2_novelty.json`): 15 reflective L_k (k ≥ 1): 10 known lattices, 4 new, 1 not yet compared (L₂ for √2, a compact 4-polytope with 8 facets: Ma–Zheng 2024 / Burcroff classify these, 348 polytopes; not compared).
+- Status (`data/d2_novelty.json`): 15 reflective L_k (k ≥ 1): 10 known lattices, 1 known polytope, 4 new. L₂ for √2 (compact 4-polytope, 8 facets) is Burcroff's type G13, third drawing (arXiv:2201.03437v2, App. A, p. 67; `papers/burcroff/`): missing faces computed exactly, drawing transcribed and matched by program, dotted weights determined by the rank condition (`tools/d2_burcroff_check.py`, `data/d2_burcroff_check.json`). Not compared with Ma–Zheng's list. Her code (GitHub agburcroff/Cox_d-Polytopes_with_dplus4_Facets) needs a Wolfram kernel and publishes no output list.
 
 ## Open items
 
 1. ~~Definition of "known"~~ (decided, above).
 2. ~~Discrepancy #10: paper remark~~ (Remark rem:omega). It is still not checked against Guglielmetti's 16 vectors (his list is not in the thesis text we have).
 3. ~~Explicit isometries for ℤ[ω], ℤ[√3]~~ (unit squares, `data/d2_isometries.json`).
-6. Compare L₂ for ⟨−√2⟩ (8 facets, dimension 4) with the Ma–Zheng/Burcroff list.
+6. ~~Compare L₂ for ⟨−√2⟩ (8 facets, dimension 4) with the Ma–Zheng/Burcroff list~~ (Burcroff G13, 2026-11-30).
 4. Sources not obtained: Bugaenko 1990/1992, Mark's 2015 dissertation (HTTP 403), Kaplinskaya 1974 original, Felikson–Tumarkin n+4 papers (needed only for dimension-3 or known-lattice cases).
 5. ~~A machine check of the Tumarkin matches~~ (done, except the transcription).
