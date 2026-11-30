@@ -18,5 +18,15 @@
   "records_differ": 0,
   "first_diffs": [],
   "secs": 193
+ },
+ "close_pair": {
+  "keys_old": 20071,
+  "keys_new": 20071,
+  "keys_identical": true,
+  "records_old": 20071,
+  "missing_in_old": 0,
+  "records_differ": 0,
+  "first_diffs": [],
+  "secs": 599
  }
 }
