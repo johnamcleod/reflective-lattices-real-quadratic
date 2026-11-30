@@ -1,0 +1,127 @@
+"""D2: known/new status of every reflective L_k (k >= 1) of the D1 series, for the manuscript.
+
+"Known" (user, 2026-11-30: "Both 1 and 2 - only keep the diagrams for new examples"):
+  * lattice  -- a source states that this lattice (up to similarity) is reflective in this
+                dimension; the identification is d_source = u^2 d (data/d2_isometries.json,
+                "rank3", tools/d2_isometry.py);
+  * polytope -- the chamber is a Coxeter polytope in a published classification or list
+                (Tumarkin's compact n+3 polytopes; Kaplinskaya's simplicial prisms), or is
+                congruent to the chamber of a known reflective lattice;
+  * duplicate -- the lattice is isometric to another lattice of the table (explicit
+                isometry, data/d2_isometries.json, "rank4"); its diagram is that one's.
+  * new      -- none of these.
+The literature facts are entered by hand below (notes/d2-novelty.md gives the sources and
+pages); the Tumarkin identifications are checked here by graph isomorphism against a
+hand transcription of the two drawings (Felikson's reproduction of Tumarkin's Table 4,
+papers/felikson/f3.pdf, p. 4), so the transcription is the remaining manual step.
+
+Output: data/d2_novelty.json. Usage: .venv/bin/python tools/d2_novelty.py
+"""
+from __future__ import annotations
+
+import itertools
+import json
+import pathlib
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tools"))
+import d1_tikz as T  # noqa: E402
+
+# Tumarkin 2007, Table 4 (compact 4-polytopes with 7 facets), as reproduced on p. 4 of
+# Felikson's tables. Vertices named by position in the drawing; w = m for pi/m (plain
+# edge 3, double 4, triple 5), 1 for a dashed edge (ultraparallel). No edge: pi/2.
+TUMARKIN = {
+    "Table 4 (cont.), row 1, column 3": [
+        ("A", "B", 5), ("B", "C", 3), ("C", "D", 4), ("B", "E", 3),
+        ("E", "F", 1), ("F", "G", 1), ("G", "D", 1)],
+    "Table 4 (cont.), row 3, column 1": [
+        ("T", "L1", 3), ("T", "R1", 5), ("L1", "R1", 3), ("L1", "L2", 4), ("L2", "B1", 1),
+        ("B1", "B2", 3), ("B2", "R2", 1), ("R2", "R1", 3), ("T", "B2", 3), ("R2", "B1", 3)],
+}
+
+LIT = {  # (D, series, d, k) -> (status, cite key, location, text)
+    **{(5, "one", (-1, 1), k): ("lattice", "Bugaenko1984", "",
+                                r"$\langle-\varphi,1^{n}\rangle$ reflective for $n\le7$")
+       for k in range(1, 6)},
+    **{(5, "one", (-1, 2), k): ("lattice", "Guglielmetti2017", r"\S6.8.3",
+                                r"$\langle-\sqrt5,1^{n}\rangle$ reflective for $n\le5$")
+       for k in range(1, 4)},
+    (5, "one", (-1, 3), 1): ("lattice", "McLeod2013", r"\S3.2.2",
+                             r"$\langle-(-3+2\sqrt5),1^{3}\rangle$ reflective"),
+    (5, "one", (-2, 2), 1): ("polytope", "Kaplinskaya1974", "",
+                             "a triangular prism (Kaplinskaya's simplicial prisms)"),
+    (5, "one", (-3, 3), 1): ("polytope", "Kaplinskaya1974", "",
+                             "a triangular prism (Kaplinskaya's simplicial prisms)"),
+    **{(13, "one", (-2, 1), k): ("lattice", "BogachevTG", r"Thm.~6.2",
+                                 r"unimodular, reflective iff $n\le4$")
+       for k in (1, 2)},
+    **{(3, "one", (-3, 2), k): ("lattice", "Guglielmetti2017", r"\S6.8.3",
+                                r"$\langle-(3+2\sqrt3),1^{n}\rangle$ reflective for $n\le4$")
+       for k in (1, 2)},
+    (3, "one", (0, 1), 1): ("lattice", "Guglielmetti2017", r"\S6.8.3",
+                            r"$\langle-\sqrt3,1^{n}\rangle$ reflective for $n\le3$"),
+}
+
+
+def iso(n, e1, e2):
+    names = sorted({v for e in e2 for v in e[:2]})
+    W1 = {frozenset((i, j)): w for i, j, w in e1}
+    W2 = {frozenset((a, b)): w for a, b, w in e2}
+    if len(names) != n or sorted(W1.values()) != sorted(W2.values()):
+        return None
+    for p in itertools.permutations(names):
+        if all(W2.get(frozenset((p[i], p[j])), 2) == W1.get(frozenset((i, j)), 2)
+               for i in range(n) for j in range(i + 1, n)):
+            return dict(zip(range(n), p))
+    return None
+
+
+def main():
+    isos = json.load(open(ROOT / "data/d2_isometries.json"))
+    assert all(r["unit_square"] for r in isos["rank3"])
+    dup = {(3, "eps", tuple(r["source"]["d"]), r["k"]): (r["target"]["series"], tuple(r["target"]["d"]))
+           for r in isos["rank4"] if r["found"]}
+    out = []
+    for x in T.collect():
+        ser = "eps" if x["eps"] else "one"
+        key = (x["D"], ser, (x["a"], x["b"]), x["k"])
+        rec = dict(D=x["D"], series=ser, d=[x["a"], x["b"]], k=x["k"], dim=2 + x["k"],
+                   walls=x["n"], ultraparallel=sum(1 for e in x["edges"] if e[2] == 1))
+        if key in LIT:
+            st, cite, loc, txt = LIT[key]
+            rec.update(status=st, cite=cite, loc=loc, text=txt)
+        elif key in dup:
+            s, d = dup[key]
+            rec.update(status="duplicate", same=dict(series=s, d=list(d), k=x["k"]),
+                       text="isometric to the lattice of the first series (explicit isometry)")
+        elif key == (3, "eps", (-3, 2), 1):
+            # congruent to the chamber of <-sqrt3,1,1,1> (tools/d2_isometry.py: chambers
+            # congruent, but no similarity of the lattices exists)
+            rec.update(status="polytope", cite="Guglielmetti2017", loc=r"\S6.8.3",
+                       same=dict(series="one", d=[0, 1], k=1),
+                       text=r"congruent to the chamber of $\langle-\sqrt3,1,1,1\rangle$; "
+                            "the lattices are not similar")
+        else:
+            rec.update(status="new")
+        if x["k"] >= 2 and x["n"] == x["k"] + 5:  # n+3 facets, dimension >= 4
+            hits = {t: iso(x["n"], x["edges"], e) for t, e in TUMARKIN.items()}
+            hits = {t: p for t, p in hits.items() if p}
+            if hits:
+                (t, p), = hits.items()
+                assert rec["status"] in ("new", "lattice"), rec
+                if rec["status"] == "new":
+                    rec.update(status="polytope", cite="Tumarkin2007", loc="Table~4",
+                               text="compact $4$-polytope with $7$ facets")
+                rec["tumarkin"] = dict(drawing=t, bijection={str(i): v for i, v in p.items()})
+        out.append(rec)
+    json.dump(out, open(ROOT / "data/d2_novelty.json", "w"), indent=1)
+    from collections import Counter
+    print(Counter(r["status"] for r in out))
+    for r in out:
+        print(r["D"], r["series"], r["d"], r["k"], r["walls"], r["status"], r.get("cite", ""),
+              "T" if "tumarkin" in r else "")
+
+
+if __name__ == "__main__":
+    main()

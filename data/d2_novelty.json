@@ -1,0 +1,564 @@
+[
+ {
+  "D": 3,
+  "series": "one",
+  "d": [
+   -3,
+   2
+  ],
+  "k": 1,
+  "dim": 3,
+  "walls": 5,
+  "ultraparallel": 1,
+  "status": "lattice",
+  "cite": "Guglielmetti2017",
+  "loc": "\\S6.8.3",
+  "text": "$\\langle-(3+2\\sqrt3),1^{n}\\rangle$ reflective for $n\\le4$"
+ },
+ {
+  "D": 3,
+  "series": "one",
+  "d": [
+   -3,
+   2
+  ],
+  "k": 2,
+  "dim": 4,
+  "walls": 9,
+  "ultraparallel": 6,
+  "status": "lattice",
+  "cite": "Guglielmetti2017",
+  "loc": "\\S6.8.3",
+  "text": "$\\langle-(3+2\\sqrt3),1^{n}\\rangle$ reflective for $n\\le4$"
+ },
+ {
+  "D": 3,
+  "series": "one",
+  "d": [
+   -1,
+   1
+  ],
+  "k": 1,
+  "dim": 3,
+  "walls": 8,
+  "ultraparallel": 10,
+  "status": "new"
+ },
+ {
+  "D": 3,
+  "series": "one",
+  "d": [
+   0,
+   1
+  ],
+  "k": 1,
+  "dim": 3,
+  "walls": 8,
+  "ultraparallel": 10,
+  "status": "lattice",
+  "cite": "Guglielmetti2017",
+  "loc": "\\S6.8.3",
+  "text": "$\\langle-\\sqrt3,1^{n}\\rangle$ reflective for $n\\le3$"
+ },
+ {
+  "D": 3,
+  "series": "one",
+  "d": [
+   1,
+   1
+  ],
+  "k": 1,
+  "dim": 3,
+  "walls": 8,
+  "ultraparallel": 10,
+  "status": "new"
+ },
+ {
+  "D": 3,
+  "series": "eps",
+  "d": [
+   -3,
+   2
+  ],
+  "k": 1,
+  "dim": 3,
+  "walls": 8,
+  "ultraparallel": 10,
+  "status": "polytope",
+  "cite": "Guglielmetti2017",
+  "loc": "\\S6.8.3",
+  "same": {
+   "series": "one",
+   "d": [
+    0,
+    1
+   ],
+   "k": 1
+  },
+  "text": "congruent to the chamber of $\\langle-\\sqrt3,1,1,1\\rangle$; the lattices are not similar"
+ },
+ {
+  "D": 3,
+  "series": "eps",
+  "d": [
+   -1,
+   1
+  ],
+  "k": 1,
+  "dim": 3,
+  "walls": 8,
+  "ultraparallel": 10,
+  "status": "duplicate",
+  "same": {
+   "series": "one",
+   "d": [
+    1,
+    1
+   ],
+   "k": 1
+  },
+  "text": "isometric to the lattice of the first series (explicit isometry)"
+ },
+ {
+  "D": 3,
+  "series": "eps",
+  "d": [
+   0,
+   1
+  ],
+  "k": 1,
+  "dim": 3,
+  "walls": 7,
+  "ultraparallel": 6,
+  "status": "new"
+ },
+ {
+  "D": 3,
+  "series": "eps",
+  "d": [
+   1,
+   1
+  ],
+  "k": 1,
+  "dim": 3,
+  "walls": 8,
+  "ultraparallel": 10,
+  "status": "duplicate",
+  "same": {
+   "series": "one",
+   "d": [
+    -1,
+    1
+   ],
+   "k": 1
+  },
+  "text": "isometric to the lattice of the first series (explicit isometry)"
+ },
+ {
+  "D": 5,
+  "series": "one",
+  "d": [
+   -6,
+   7
+  ],
+  "k": 1,
+  "dim": 3,
+  "walls": 14,
+  "ultraparallel": 55,
+  "status": "new"
+ },
+ {
+  "D": 5,
+  "series": "one",
+  "d": [
+   -3,
+   6
+  ],
+  "k": 1,
+  "dim": 3,
+  "walls": 12,
+  "ultraparallel": 36,
+  "status": "new"
+ },
+ {
+  "D": 5,
+  "series": "one",
+  "d": [
+   -3,
+   5
+  ],
+  "k": 1,
+  "dim": 3,
+  "walls": 12,
+  "ultraparallel": 36,
+  "status": "new"
+ },
+ {
+  "D": 5,
+  "series": "one",
+  "d": [
+   -2,
+   4
+  ],
+  "k": 1,
+  "dim": 3,
+  "walls": 10,
+  "ultraparallel": 21,
+  "status": "new"
+ },
+ {
+  "D": 5,
+  "series": "one",
+  "d": [
+   -1,
+   4
+  ],
+  "k": 1,
+  "dim": 3,
+  "walls": 9,
+  "ultraparallel": 15,
+  "status": "new"
+ },
+ {
+  "D": 5,
+  "series": "one",
+  "d": [
+   -3,
+   3
+  ],
+  "k": 1,
+  "dim": 3,
+  "walls": 5,
+  "ultraparallel": 1,
+  "status": "polytope",
+  "cite": "Kaplinskaya1974",
+  "loc": "",
+  "text": "a triangular prism (Kaplinskaya's simplicial prisms)"
+ },
+ {
+  "D": 5,
+  "series": "one",
+  "d": [
+   -3,
+   3
+  ],
+  "k": 2,
+  "dim": 4,
+  "walls": 7,
+  "ultraparallel": 2,
+  "status": "polytope",
+  "cite": "Tumarkin2007",
+  "loc": "Table~4",
+  "text": "compact $4$-polytope with $7$ facets",
+  "tumarkin": {
+   "drawing": "Table 4 (cont.), row 3, column 1",
+   "bijection": {
+    "0": "B2",
+    "1": "T",
+    "2": "L1",
+    "3": "L2",
+    "4": "R2",
+    "5": "B1",
+    "6": "R1"
+   }
+  }
+ },
+ {
+  "D": 5,
+  "series": "one",
+  "d": [
+   -2,
+   3
+  ],
+  "k": 1,
+  "dim": 3,
+  "walls": 7,
+  "ultraparallel": 6,
+  "status": "new"
+ },
+ {
+  "D": 5,
+  "series": "one",
+  "d": [
+   -2,
+   3
+  ],
+  "k": 2,
+  "dim": 4,
+  "walls": 12,
+  "ultraparallel": 26,
+  "status": "new"
+ },
+ {
+  "D": 5,
+  "series": "one",
+  "d": [
+   -1,
+   3
+  ],
+  "k": 1,
+  "dim": 3,
+  "walls": 6,
+  "ultraparallel": 3,
+  "status": "lattice",
+  "cite": "McLeod2013",
+  "loc": "\\S3.2.2",
+  "text": "$\\langle-(-3+2\\sqrt5),1^{3}\\rangle$ reflective"
+ },
+ {
+  "D": 5,
+  "series": "one",
+  "d": [
+   -1,
+   3
+  ],
+  "k": 2,
+  "dim": 4,
+  "walls": 10,
+  "ultraparallel": 13,
+  "status": "new"
+ },
+ {
+  "D": 5,
+  "series": "one",
+  "d": [
+   -2,
+   2
+  ],
+  "k": 1,
+  "dim": 3,
+  "walls": 5,
+  "ultraparallel": 1,
+  "status": "polytope",
+  "cite": "Kaplinskaya1974",
+  "loc": "",
+  "text": "a triangular prism (Kaplinskaya's simplicial prisms)"
+ },
+ {
+  "D": 5,
+  "series": "one",
+  "d": [
+   -2,
+   2
+  ],
+  "k": 2,
+  "dim": 4,
+  "walls": 7,
+  "ultraparallel": 3,
+  "status": "polytope",
+  "cite": "Tumarkin2007",
+  "loc": "Table~4",
+  "text": "compact $4$-polytope with $7$ facets",
+  "tumarkin": {
+   "drawing": "Table 4 (cont.), row 1, column 3",
+   "bijection": {
+    "0": "E",
+    "1": "B",
+    "2": "C",
+    "3": "D",
+    "4": "A",
+    "5": "G",
+    "6": "F"
+   }
+  }
+ },
+ {
+  "D": 5,
+  "series": "one",
+  "d": [
+   -2,
+   2
+  ],
+  "k": 3,
+  "dim": 5,
+  "walls": 13,
+  "ultraparallel": 26,
+  "status": "new"
+ },
+ {
+  "D": 5,
+  "series": "one",
+  "d": [
+   -2,
+   2
+  ],
+  "k": 4,
+  "dim": 6,
+  "walls": 18,
+  "ultraparallel": 53,
+  "status": "new"
+ },
+ {
+  "D": 5,
+  "series": "one",
+  "d": [
+   -1,
+   2
+  ],
+  "k": 1,
+  "dim": 3,
+  "walls": 5,
+  "ultraparallel": 1,
+  "status": "lattice",
+  "cite": "Guglielmetti2017",
+  "loc": "\\S6.8.3",
+  "text": "$\\langle-\\sqrt5,1^{n}\\rangle$ reflective for $n\\le5$"
+ },
+ {
+  "D": 5,
+  "series": "one",
+  "d": [
+   -1,
+   2
+  ],
+  "k": 2,
+  "dim": 4,
+  "walls": 6,
+  "ultraparallel": 0,
+  "status": "lattice",
+  "cite": "Guglielmetti2017",
+  "loc": "\\S6.8.3",
+  "text": "$\\langle-\\sqrt5,1^{n}\\rangle$ reflective for $n\\le5$"
+ },
+ {
+  "D": 5,
+  "series": "one",
+  "d": [
+   -1,
+   2
+  ],
+  "k": 3,
+  "dim": 5,
+  "walls": 9,
+  "ultraparallel": 4,
+  "status": "lattice",
+  "cite": "Guglielmetti2017",
+  "loc": "\\S6.8.3",
+  "text": "$\\langle-\\sqrt5,1^{n}\\rangle$ reflective for $n\\le5$"
+ },
+ {
+  "D": 5,
+  "series": "one",
+  "d": [
+   -1,
+   1
+  ],
+  "k": 1,
+  "dim": 3,
+  "walls": 4,
+  "ultraparallel": 0,
+  "status": "lattice",
+  "cite": "Bugaenko1984",
+  "loc": "",
+  "text": "$\\langle-\\varphi,1^{n}\\rangle$ reflective for $n\\le7$"
+ },
+ {
+  "D": 5,
+  "series": "one",
+  "d": [
+   -1,
+   1
+  ],
+  "k": 2,
+  "dim": 4,
+  "walls": 5,
+  "ultraparallel": 0,
+  "status": "lattice",
+  "cite": "Bugaenko1984",
+  "loc": "",
+  "text": "$\\langle-\\varphi,1^{n}\\rangle$ reflective for $n\\le7$"
+ },
+ {
+  "D": 5,
+  "series": "one",
+  "d": [
+   -1,
+   1
+  ],
+  "k": 3,
+  "dim": 5,
+  "walls": 7,
+  "ultraparallel": 1,
+  "status": "lattice",
+  "cite": "Bugaenko1984",
+  "loc": "",
+  "text": "$\\langle-\\varphi,1^{n}\\rangle$ reflective for $n\\le7$"
+ },
+ {
+  "D": 5,
+  "series": "one",
+  "d": [
+   -1,
+   1
+  ],
+  "k": 4,
+  "dim": 6,
+  "walls": 9,
+  "ultraparallel": 1,
+  "status": "lattice",
+  "cite": "Bugaenko1984",
+  "loc": "",
+  "text": "$\\langle-\\varphi,1^{n}\\rangle$ reflective for $n\\le7$"
+ },
+ {
+  "D": 5,
+  "series": "one",
+  "d": [
+   -1,
+   1
+  ],
+  "k": 5,
+  "dim": 7,
+  "walls": 11,
+  "ultraparallel": 2,
+  "status": "lattice",
+  "cite": "Bugaenko1984",
+  "loc": "",
+  "text": "$\\langle-\\varphi,1^{n}\\rangle$ reflective for $n\\le7$"
+ },
+ {
+  "D": 13,
+  "series": "one",
+  "d": [
+   -2,
+   1
+  ],
+  "k": 1,
+  "dim": 3,
+  "walls": 9,
+  "ultraparallel": 15,
+  "status": "lattice",
+  "cite": "BogachevTG",
+  "loc": "Thm.~6.2",
+  "text": "unimodular, reflective iff $n\\le4$"
+ },
+ {
+  "D": 13,
+  "series": "one",
+  "d": [
+   -2,
+   1
+  ],
+  "k": 2,
+  "dim": 4,
+  "walls": 40,
+  "ultraparallel": 564,
+  "status": "lattice",
+  "cite": "BogachevTG",
+  "loc": "Thm.~6.2",
+  "text": "unimodular, reflective iff $n\\le4$"
+ },
+ {
+  "D": 13,
+  "series": "one",
+  "d": [
+   0,
+   1
+  ],
+  "k": 1,
+  "dim": 3,
+  "walls": 10,
+  "ultraparallel": 21,
+  "status": "new"
+ }
+]

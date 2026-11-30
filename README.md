@@ -127,7 +127,8 @@ Section numbers are those of the current manuscript.
   - Chamber roots: [`tools/d1_roots.py`](tools/d1_roots.py) and [`tools/d1_roots_ours.py`](tools/d1_roots_ours.py).
   - Root tables (§15.5) and Coxeter diagrams (§15.4): [`tools/d1_tables.py`](tools/d1_tables.py) and [`tools/d1_tikz.py`](tools/d1_tikz.py). The graphs are in [`data/d1_graphs_5/`](data/d1_graphs_5/), [`data/d1_graphs_13/`](data/d1_graphs_13/) and [`data/d1_graphs_3/`](data/d1_graphs_3/).
   - The AlVin crash and its fix (Remark in §15): [`tools/patches/port_alvin.py`](tools/patches/port_alvin.py) and [`logs/redo_m15_9.out`](logs/redo_m15_9.out).
-  - McLeod's form (Remark 15.3): [`tools/scratch/mcleod_check.py`](tools/scratch/mcleod_check.py).
+  - McLeod's form (Remark 15.4): [`tools/scratch/mcleod_check.py`](tools/scratch/mcleod_check.py).
+  - Novelty (D2; Table 2 and "Which chambers are new" in §15.3): [`tools/d2_novelty.py`](tools/d2_novelty.py) gives [`data/d2_novelty.json`](data/d2_novelty.json), and [`tools/d2_isometry.py`](tools/d2_isometry.py) gives [`data/d2_isometries.json`](data/d2_isometries.json). The sources are in [`notes/d2-novelty.md`](notes/d2-novelty.md).
 - **§16 Limitations.** See [`OPEN_QUESTIONS.md`](OPEN_QUESTIONS.md) and [`DISCREPANCIES.md`](DISCREPANCIES.md).
 
 ### Appendix

@@ -63,10 +63,18 @@ Dimension = 2 + k, facets = walls. Matched by eye against the drawings (caveat: 
   - Dimension-3 prisms are infinite families, so "known" here means only "in the classified families".
 - **No classification covers the others:** dim 3 with ≥ 6 facets; dim 4 with 9, 10, 12, 40 facets; dim 5 with 13; dim 6 with 18. Felikson's page lists no compact polytopes in dims 4–6 beyond these classifications.
 
+## Decisions and results (2026-11-30)
+
+- User: "Both 1 and 2 - only keep the diagrams for new examples". Status per chamber: `data/d2_novelty.json` (`tools/d2_novelty.py`).
+- Tumarkin matches now checked by program (graph isomorphism against a hand transcription of the two drawings, in `tools/d2_novelty.py`); the transcription is the manual step.
+- Triangular prisms: no matching needed. A compact Coxeter polytope is simple, so a compact 3-polytope with 5 facets is a triangular prism, and these are all in Kaplinskaya's classification.
+- `tools/d2_isometry.py`: all unit-square identities d_source = u² d hold. ⟨−(∓1+√3),1,1⟩⊕⟨ε⟩ ≅ ⟨−(±1+√3),1,1,1⟩ (explicit isometries, λ = 1). ⟨−(−3+2√3),1,1⟩⊕⟨ε⟩ has a chamber congruent to that of ⟨−√3,1,1,1⟩, but no similarity exists (exhaustive search over wall bijections and units).
+- Paper: Table tab:d1-novelty, "Which chambers are new", Remark rem:omega, the extended literature table, Guglielmetti §6.8.3.3 cited in rem:mcleod, and the known rank-3 members named in §14 and §15.
+
 ## Open items
 
-1. Decide, with the user, what "known" means for the column and for removing diagrams (lattice known vs polytope known).
-2. Discrepancy #10 (⟨−ω,1,1,1⟩): report to the user; add a remark to the paper as for Mcleod's claim.
-3. Explicit isometries for the ℤ[ω], ℤ[√3] rank-3 identifications.
-4. Sources not obtained: Bugaenko 1990/1992, Mark's 2015 dissertation (HTTP 403), Kaplinskaya 1974 original, Felikson–Tumarkin n+4 papers (only needed for dim-3 or known-lattice cases).
-5. A machine check of the two Tumarkin matches, instead of reading the drawings by eye.
+1. ~~Definition of "known"~~ (decided, above).
+2. ~~Discrepancy #10: paper remark~~ (Remark rem:omega). It is still not checked against Guglielmetti's 16 vectors (his list is not in the thesis text we have).
+3. ~~Explicit isometries for ℤ[ω], ℤ[√3]~~ (unit squares, `data/d2_isometries.json`).
+4. Sources not obtained: Bugaenko 1990/1992, Mark's 2015 dissertation (HTTP 403), Kaplinskaya 1974 original, Felikson–Tumarkin n+4 papers (needed only for dimension-3 or known-lattice cases).
+5. ~~A machine check of the Tumarkin matches~~ (done, except the transcription).
