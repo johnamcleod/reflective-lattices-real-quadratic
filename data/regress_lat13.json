@@ -1,0 +1,22 @@
+{
+ "short_edge": {
+  "keys_old": 821,
+  "keys_new": 821,
+  "keys_identical": true,
+  "records_old": 821,
+  "missing_in_old": 0,
+  "records_differ": 0,
+  "first_diffs": [],
+  "secs": 55
+ },
+ "short_pair": {
+  "keys_old": 39463,
+  "keys_new": 39463,
+  "keys_identical": true,
+  "records_old": 39463,
+  "missing_in_old": 0,
+  "records_differ": 0,
+  "first_diffs": [],
+  "secs": 193
+ }
+}

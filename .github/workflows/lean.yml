@@ -1,0 +1,86 @@
+# ROADMAP D3 item 30: rebuild the Lean development when the Lean sources or the certificate
+# generators change. Not yet run on GitHub (written 2026-11-30; the Linux path of
+# tools/check_split.py and tools/memcap.sh was tested only by inspection).
+#
+# core:  the hand-written library (lake build ReflectZphi) and its axiom check.
+# certs: every certificate class of Z[phi] (144) and Z[sqrt3] (89), kernel-checked by
+#        tools/check_split.py --recheck in shards (a full sequential run takes ~12 h, more
+#        than one GitHub job may run), each class with its `#print axioms`.
+name: lean
+on:
+  push:
+    paths:
+      - "lean/**"
+      - "tools/cert_all.py"
+      - "tools/emit_*.py"
+      - "tools/check_split.py"
+      - "tools/check_certs.py"
+      - "certificates/**"
+      - ".github/workflows/lean.yml"
+  pull_request:
+    paths:
+      - "lean/**"
+      - "tools/cert_all.py"
+      - "tools/emit_*.py"
+      - "tools/check_split.py"
+      - "certificates/**"
+  workflow_dispatch:
+
+jobs:
+  core:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Mathlib cache
+        working-directory: lean
+        run: lake exe cache get
+      - name: Build library
+        working-directory: lean
+        run: lake build ReflectZphi
+      - name: Axioms
+        working-directory: lean
+        run: sh scripts/check_axioms.sh
+
+  certs:
+    needs: core
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        field: [5, 3]
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan, zsh, GNU time
+        run: |
+          sudo apt-get update && sudo apt-get install -y zsh time
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Mathlib cache and library
+        working-directory: lean
+        run: |
+          lake exe cache get
+          lake build ReflectZphi
+      - name: Certificates (classes = shard mod 12)
+        run: |
+          n=$([ "${{ matrix.field }}" = 5 ] && echo 144 || echo 89)
+          only=$(python3 -c "print(','.join(str(c) for c in range($n) if c % 12 == ${{ matrix.shard }}))")
+          python3 tools/check_split.py ${{ matrix.field }} --jobs=2 --mem=5000 --only=$only --recheck
+      - name: Fail on any class not ok
+        run: |
+          python3 - <<'PY'
+          import json, sys
+          bad = [r for r in map(json.loads, open("logs/recheck_${{ matrix.field }}.jsonl")) if not r.get("ok")]
+          print(len(bad), "failed"); sys.exit(1 if bad else 0)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: recheck-${{ matrix.field }}-${{ matrix.shard }}
+          path: logs/recheck_${{ matrix.field }}.jsonl
