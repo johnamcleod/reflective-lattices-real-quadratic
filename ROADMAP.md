@@ -155,3 +155,25 @@ The user's list, kept as given (numbering kept for reference). Notes in *italics
 28. Report `#print axioms` for each main theorem in the paper.
 29. Pin the exact Mathlib commit and archive the Lean build artefacts with a DOI. *Conflicts with the standing no-Zenodo/no-DOI decision (code and data cited by repo URL + commit): ask before acting; meanwhile pin the commit only.*
 30. Add CI that rebuilds the Lean development on each change to the certificate generators.
+
+### D4. Can the gap between AlVin and our implementation be fixed in AlVin? (requested 2026-11-30)
+User: "investigate whether the gap between Alvin and our implementation can be fixed in Alvin". Investigation first; whether to patch, and whether to send anything upstream, is decided afterwards.
+- **The gap, as documented so far** (AlVin pinned at `tools/AlVin.commit` = d92006a8, plus the memory fix in `tools/patches/port_alvin.py`, DISCREPANCIES #9):
+  - **Wrong polytope (correctness).** AlVin can end with a polytope bounded by only some of the mirrors: the polytope of a finite-index reflection subgroup, not the chamber. Its roots are genuine, so its *reflectivity* conclusion holds, but its facet count and Coxeter diagram are wrong.
+    - #7, ⟨−ω,1,1⟩ over ℤ[(1+√13)/2], rank 3: a pentagon (index 3) instead of our quadrilateral. AlVin misses the root (ω−1, ω, 0), of norm 6−2ω.
+    - #10, ⟨−ω,1,1,1⟩: 15 walls against our 10.
+    - #11, over ℤ[√2], non-reduced coefficients: ⟨−(11+8√2),1,1,1⟩ gives 17 walls against 6; ⟨−(7+5√2),1,1,1⟩ gives 5 walls, not congruent to the chamber. With the unit-square-reduced coefficients 1+2√2 and 1+√2, AlVin's output agrees with ours.
+    - Not seen over ℤ[φ]: AlVin's rank-3 roots equal our chambers for all 32 forms it finishes.
+    - Published results inherit the wrong polytopes. Bogachev's Theorem C facet counts and diagrams for no. 4 and no. 6 do. So, probably, does Guglielmetti's involution certificate for ⟨−ω,1,1,1⟩ (#10).
+  - **Time-outs (performance).** In 14 cases AlVin does not finish at k = 0 within 600 s, but the diagonal fast path does (`data/d1_fast_{D}.jsonl`, role "known" with no AlVin k_A):
+    - ℤ[φ], 6 forms: d = −12+14φ, −8+9φ, −8+10φ, −7+8φ, −6+8φ, −4+17φ;
+    - ℤ[ω], 1 form: −3+9ω;
+    - ℤ[√3], 6 forms: −9+7√3, −2+3√3, −1+2√3, 3+5√3, 4+3√3, 5+4√3;
+    - ℤ[√2], 1 form: 3+5√2.
+- **Steps:**
+  1. Minimal reproducers: the forms above, with our chamber as the expected output (`data/d1_fast_*`, `logs/vn13.jsonl`, `data/d2_bogachev_check.json`).
+  2. Locate the cause of the missed roots. Test first whether AlVin's list of candidate root norms (`find*PossibleNorms*`) contains 6−2ω up to unit squares for ⟨−ω,1,1⟩, and the missing norms for 11+8√2. Test second whether the vectors of a given norm are all enumerated (bounds, ordering by distance to v₀). Why ℤ[φ] is unaffected is part of the question.
+  3. If a fix is found, add it as a patch in `tools/patches/port_alvin.py`, as for #9. Then rerun the D1 root and chamber checks (`tools/d1_rootcheck.py`, `tools/d1_crosscheck.py`, `tools/alvin_crosscheck.py`) on all four fields. Acceptance: on every reproducer, the patched AlVin returns our chamber, up to units or congruence. Everywhere it already agreed, the output is identical.
+  4. Time-outs: profile the 14 cases against the fast path (`zphi/vinbergdiag.py`) to see what AlVin spends the time on (norm list, enumeration, or the CoxIter checks along the way).
+  5. Upstream (rgugliel/AlVin): an issue or pull request is outward-facing, so ask the user first.
+- **Effect on the papers:** none on any stated result. Reflectivity rests on genuine roots plus our own chambers, and every chamber is cross-checked by our implementations. With a fix, though, AlVin could serve as an independent check of the chambers over ℤ[ω] and of the non-reduced coefficients, and the "[AlVin]" diagrams over ℤ[ω] could be confirmed (Paper 3, `sec:zsqrt13`).
