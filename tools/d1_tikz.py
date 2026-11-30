@@ -31,6 +31,9 @@ sys.path.insert(0, str(ROOT))
 _opts = dict(a[2:].split("=", 1) for a in sys.argv[1:] if a.startswith("--") and "=" in a)
 FIELDS = tuple(int(x) for x in _opts.get("fields", "5,13,3").split(","))
 OUT = pathlib.Path(_opts["out"]) if "out" in _opts else ROOT.parent / "reflect-zphi-paper/sections/x13-diagrams.tex"
+# Output for the companion papers (--out given) uses the corrected layout below; the default
+# reproduces the original manuscript's file byte for byte.
+NEW = "out" in _opts
 
 
 def parse(text):
@@ -324,6 +327,8 @@ def status_table(items, nov):
             if r["status"] == "polytope" and r.get("same"):
                 st += r": the chamber of $\langle-\sqrt3,1,1,1\rangle$"
             st += r" \cite" + (f"[{r['loc']}]" if r["loc"] else "") + "{" + r["cite"] + "}"
+            for key, loc in r.get("also", []):
+                st += r", \cite" + (f"[{loc}]" if loc else "") + "{" + key + "}"
         elif r["status"] == "duplicate":
             sd = r["same"]["d"]
             st += rf" $\langle{neg(x['D'], *sd)},1,1,1\rangle$"
@@ -333,11 +338,15 @@ def status_table(items, nov):
             rows.append(rf"\multicolumn{{5}}{{@{{}}l}}{{over ${RING[x['D']]}$}}\\[1pt]")
             last = x["D"]
         rows.append(rf"{lat} & ${x['k']}$ & ${2 + x['k']}$ & ${x['n']}$ & {st}\\")
-    return [r"{\footnotesize", r"\begin{longtable}{@{}lccr>{\raggedright\arraybackslash}p{0.42\textwidth}@{}}",
-            r"\caption{The reflective $L_k$, $k\ge1$: dimension $n=2+k$, number of walls,",
-            r"and whether the lattice or its chamber is known.}\label{tab:d1-novelty}\\",
-            r"\toprule", r"$L$ & $k$ & $n$ & walls & status\\", r"\midrule",
-            r"\endhead"] + rows + [r"\bottomrule", r"\end{longtable}}"]
+    head = [r"\toprule", r"$L$ & $k$ & $n$ & walls & status\\", r"\midrule"]
+    cap = [r"\caption{The reflective $L_k$, $k\ge1$: dimension $n=2+k$, number of walls,",
+           r"and whether the lattice or its chamber is known.}\label{tab:d1-novelty}\\"]
+    if NEW:
+        heads = cap + head + [r"\endfirsthead", r"\caption[]{(continued)}\\"] + head + [r"\endhead"]
+    else:
+        heads = cap + head + [r"\endhead"]
+    return [r"{\footnotesize", r"\begin{longtable}{@{}lccr>{\raggedright\arraybackslash}p{0.42\textwidth}@{}}"
+            ] + heads + rows + [r"\bottomrule", r"\end{longtable}}"]
 
 
 def main():
@@ -352,7 +361,9 @@ def main():
         "known (Section~\\ref{sec:higher-known}): the lattice is stated to be reflective in a",
         "source, or its chamber is a polytope of a published classification, or the lattice is",
         "isometric to another one in the table. We give the Coxeter diagrams of the new ones",
-        "only; the roots of every chamber are in Section~\\ref{sec:d1-roots}.",
+        ("only, and of the chamber not yet compared with a classification; the roots of every"
+         " chamber are in Section~\\ref{sec:d1-roots}." if NEW else
+         "only; the roots of every chamber are in Section~\\ref{sec:d1-roots}."),
         "",
     ] + status_table(items, nov) + [
         "",
@@ -368,7 +379,10 @@ def main():
         "",
         "\\emph{Rank $\\ge5$.} The standard Coxeter diagram: no edge means orthogonal mirrors; a",
         "plain edge, angle $\\pi/3$; an edge labelled~$m$, angle $\\pi/m$; a dotted edge,",
-        "ultraparallel mirrors. Each caption gives $d$, $k$, the rank $3+k$ and the number of walls.",
+        "ultraparallel mirrors. Each caption gives $d$, $k$, the rank $3+k$ and the number of walls"
+        + (", and in brackets the program whose chamber is drawn (AlVin, or our own"
+           " implementation; the two agree up to units or congruence, Section~\\ref{sec:d1-checks})."
+           if NEW else "."),
         "",
     ]
     for D in FIELDS:
@@ -399,7 +413,7 @@ def main():
         col = 0
         for x in group:
             cap = (f"$d={fmt_d(D, x['a'], x['b'])}$, $k={x['k']}$ (rank ${3 + x['k']}$), "
-                   f"{x['n']} walls" + ("" if D == 5 else f" [{x['src']}]"))
+                   f"{x['n']} walls" + ("" if D == 5 and not NEW else f" [{x['src']}]"))
             if x["eps"]:
                 cap = (r"$\langle-d,1,1\rangle\oplus\langle\varepsilon\rangle^{k}$, " + cap
                        + ("" if not x["same"] else

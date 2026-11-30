@@ -80,6 +80,9 @@ LIT = {  # (D, series, d, k) -> (status, cite key, location, text)
     (2, "one", (-3, 4), 1): ("lattice", "BogachevTG", r"Prop.~7.3",
                              r"$\langle-(7+6\sqrt2),1,1,1\rangle$ reflective"),
 }
+# further sources for the same statement (Bogachev, Theorem C: no.1 = 1+sqrt2, no.3 = 5+4sqrt2)
+ALSO = {(2, "one", (-1, 1), 1): [("BogachevTG", r"Thm.~C, no.~1")],
+        (2, "one", (-1, 2), 1): [("BogachevTG", r"Thm.~C, no.~3")]}
 # d as in the source vs d in our list: source = u^2 * ours (checked exactly in main())
 SQRT2_IDS = [((1, 1), (-1, 1)), ((5, 4), (-1, 2)), ((1, 2), (1, 2)), ((0, 1), (0, 1)),
              ((7, 6), (-3, 4))]
@@ -117,6 +120,8 @@ def main():
         if key in LIT:
             st, cite, loc, txt = LIT[key]
             rec.update(status=st, cite=cite, loc=loc, text=txt)
+            if key in ALSO:
+                rec["also"] = [list(a) for a in ALSO[key]]
         elif key in dup:
             s, d = dup[key]
             rec.update(status="duplicate", same=dict(series=s, d=list(d), k=x["k"]),

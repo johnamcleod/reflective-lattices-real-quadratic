@@ -55,7 +55,13 @@
   "status": "lattice",
   "cite": "Guglielmetti2017",
   "loc": "\\S6.8.3.2",
-  "text": "$\\langle-(5+4\\sqrt2),1^{n}\\rangle$ reflective for $n\\le5$"
+  "text": "$\\langle-(5+4\\sqrt2),1^{n}\\rangle$ reflective for $n\\le5$",
+  "also": [
+   [
+    "BogachevTG",
+    "Thm.~C, no.~3"
+   ]
+  ]
  },
  {
   "D": 2,
@@ -132,7 +138,13 @@
   "status": "lattice",
   "cite": "Guglielmetti2017",
   "loc": "\\S6.8.3.2",
-  "text": "$\\langle-(1+\\sqrt2),1^{n}\\rangle$ reflective iff $n\\le6$ (Bugaenko)"
+  "text": "$\\langle-(1+\\sqrt2),1^{n}\\rangle$ reflective iff $n\\le6$ (Bugaenko)",
+  "also": [
+   [
+    "BogachevTG",
+    "Thm.~C, no.~1"
+   ]
+  ]
  },
  {
   "D": 2,
