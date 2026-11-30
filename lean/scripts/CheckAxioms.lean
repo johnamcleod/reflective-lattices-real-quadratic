@@ -1,5 +1,10 @@
 import ReflectZphi
 open ReflectZphi
+#print axioms ReflectZphi.Lattice.isRoot_iff
+#print axioms ReflectZphi.Lattice.isReflectionOf_iff
+#print axioms ReflectZphi.Lattice.isOrthogonal_reflection
+#print axioms ReflectZphi.Lattice.isRoot_reflection
+#print axioms ReflectZphi.Lattice.Jmat_eq_indefiniteDiagonal
 #print axioms ReflectZphi.isPrincipalIdealRing
 #print axioms ReflectZphi.emb_pos_iff
 #print axioms ReflectZphi.zphi_isPID
