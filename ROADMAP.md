@@ -109,6 +109,7 @@ For every reflective form found (rank 3, and the higher-dimensional ones from D1
 - **Output:** a per-form column "known (reference) / new". A form counts as new only if it is absent from every source checked; record which sources were checked.
 - **Paper:** add the column to the tables, and a summary of what is new.
 - **Order (user, 2026-11-29):** (1) slow verification of the ℤ[√3] candidates, (2) D1 for ℤ[√3], (3) D2. D2 waits for D1 over ℤ[√3], so that known higher-dimensional polytopes over ℤ[√3] are identified as well.
+- **Status (2026-11-30): started.** The source survey and the higher-dimensional comparison are in `notes/d2-novelty.md`. Found: DISCREPANCIES #10 (Guglielmetti: ⟨−ω,1,1,1⟩ non-reflective; ours reflective). Waiting on the user's definition of "known" (lattice vs polytope).
 - **Order and scope (user, 2026-11-24):** start after the ℤ[√3] work is finished. Once the known/new column exists, remove the already-known diagrams from the manuscript (keep the new ones, cite the known ones).
 
 ### D3. Lean improvements (requested 2026-11-24)
