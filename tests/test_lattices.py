@@ -105,7 +105,8 @@ def test_local_superlattices_ext(D, p):
 
 
 # Every module type O/p^e1 + O/p^e2 + O/p^e3 with max e >= 2 that the candidate stage
-# meets (tools/hull_exponents.py, logs/hull_exponents.json): (D, N(p), sorted e).
+# meets (tools/hull_exponents.py, logs/hull_exponents.json; D = 3: logs/hull_exponents_3.json):
+# (D, N(p), sorted e).
 _CENSUS = {
     2: {2: ["002", "003", "004", "005", "006", "007", "008", "009", "012", "013", "014",
             "015", "016", "017", "018", "022", "023", "024", "025", "026", "027", "112",
@@ -114,6 +115,11 @@ _CENSUS = {
     5: {4: ["002", "003", "004", "012", "013"], 5: ["002", "003", "012"], 9: ["002"],
         11: ["002"]},
     13: {3: ["002", "003", "012"], 4: ["002", "003", "004", "012", "112"]},
+    # Z[sqrt3]: both primes above 2 and 3 ramify (logs/hull_exponents_3.json, 2026-11-30)
+    3: {2: ["002", "003", "004", "005", "006", "007", "008", "009", "012", "013", "014",
+            "015", "016", "022", "023", "024", "025", "112", "113", "114", "115", "122",
+            "123", "124", "222", "223"],
+        3: ["002", "003", "004", "022"]},
 }
 
 
