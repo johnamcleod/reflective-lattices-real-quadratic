@@ -5,6 +5,8 @@ open ReflectZphi
 #print axioms ReflectZphi.Lattice.isOrthogonal_reflection
 #print axioms ReflectZphi.Lattice.isRoot_reflection
 #print axioms ReflectZphi.Lattice.Jmat_eq_indefiniteDiagonal
+#print axioms ReflectZphi.Lattice.sig21_iff
+#print axioms ReflectZphi.Lattice.admissible_iff_sig
 #print axioms ReflectZphi.isPrincipalIdealRing
 #print axioms ReflectZphi.emb_pos_iff
 #print axioms ReflectZphi.zphi_isPID

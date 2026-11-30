@@ -19,7 +19,7 @@ CAP = "9000"  # per leanchecker process (tools/memcap.sh); base ~6 GB for the Ma
 # Aggregators: their environment is the whole certificate library (>13 GB), more than this
 # machine can load next to other jobs. Their own declarations only combine the class theorems,
 # each of which is replayed here in its own module.
-EXCLUDE = {"ReflectZphi.Results", "ReflectZphi.Data.Cert3", "ReflectZphi.Data.Cert5"}
+EXCLUDE = {"ReflectZphi", "ReflectZphi.Results", "ReflectZphi.Data.Cert3", "ReflectZphi.Data.Cert5"}
 
 
 def modules():

@@ -7,6 +7,7 @@ import ReflectZphi.Ring.ZSqrt3
 import ReflectZphi.Geometry.Hyperbolic
 import ReflectZphi.Lattice.Basic
 import ReflectZphi.Lattice.MathlibBridge
+import ReflectZphi.Lattice.Signature
 import ReflectZphi.Imported
 import ReflectZphi.Cert.Mat3
 import ReflectZphi.Cert.Iso
