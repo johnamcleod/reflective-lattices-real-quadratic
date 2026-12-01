@@ -15,6 +15,7 @@
 \\ Output: data/indep/result_D.txt, one line per record, and a final summary line.
 
 default(realprecision, 300);
+default(nbthreads, 1);   \\ the multithreaded CRT in ZM_inv deadlocked twice (main thread in pthread_join)
 
 \\ ------------------------------------------------------------------ the ring
 setring(D) = {
@@ -331,6 +332,7 @@ main() = {
   setring(D);
   recs = readvec(Str("data/indep/records_", D, ".gp"));
   F = Str("data/indep/result_", D, ".txt");
+  system(Str("rm -f ", F));   \\ write() appends: start a fresh file
   write(F, Str("# independent check, D = ", D, ", ", #recs, " records"));
   foreach(recs, r,
     t0 = getwalltime();
