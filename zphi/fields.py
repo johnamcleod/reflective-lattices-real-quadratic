@@ -188,8 +188,12 @@ def compute_gammas(R) -> Dict[int, object]:
                 a = target - b * w1
                 if abs(b - round(b)) < 1e-9 and abs(a - round(a)) < 1e-9:
                     cands.append(R(round(a), round(b)))
+        # exact selection: g passes the exact test, so id(g) and sigma(g) are values
+        # 2 + 2cos(2 pi j/m) with gcd(j, m) = 1; gamma(m) is the largest of them, i.e. the
+        # one with id(g) >= sigma(g) (equality when gamma(m) is rational). The floats above
+        # only propose candidates.
         for g in cands:
-            if _verify_gamma(R, g, m) and abs(float(g) - target) < 1e-9:
+            if _verify_gamma(R, g, m) and (g - g.conj()).sign() >= 0:
                 out[m] = g
                 break
     return dict(sorted(out.items()))
