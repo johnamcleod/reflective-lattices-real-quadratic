@@ -69,7 +69,8 @@ isroot(G, r) = {
   for(j = 1, #r, if(!isO(2*Gr[j]/n), return(0)));
   1;
 }
-\\ m with 4(a.b)^2/(a^2 b^2) = 4cos^2(pi/m) and a.b <= 0; 0 if none (m <= GMAX)
+\\ m with 4(a.b)^2/(a^2 b^2) = 4cos^2(pi/m) and a.b <= 0; 0 if none (m <= GMAX). The float test
+\\ (idf is accurate to about 2^-128) only preselects m; the exact test subst(GPOL[m], t) == 0 decides
 coxm(G, a, b) = {
   my(ab = B(G, a, b), t, tf, best = 0);
   if(sgnid(ab) > 0, return(0));
@@ -77,7 +78,7 @@ coxm(G, a, b) = {
   if(t == 0, return(2));
   tf = idf(t);
   for(m = 3, GMAX,
-    if(abs(tf - 4*cos(Pi/m)^2) < 10^-100 && subst(GPOL[m], 'y, t) == 0, best = m; break));
+    if(abs(tf - 4*cos(Pi/m)^2) < 10^-20 && subst(GPOL[m], 'y, t) == 0, best = m; break));
   best;
 }
 samedir(u, v) = cross3(u, v) == [0, 0, 0]~;
