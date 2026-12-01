@@ -6,6 +6,7 @@ their imports (Mathlib) being trusted as built. Resumable: logs/leanchecker.json
 Usage: caffeinate -i nice -n 19 tools/memcap.sh 14000 .venv/bin/python tools/run_leanchecker.py [batch] (base footprint ~6 GB: the Mathlib environment; batch 50 reached 7.8 GB)
 """
 import json
+import os
 import pathlib
 import subprocess
 import sys
@@ -15,7 +16,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 LEAN = ROOT / "lean"
 BATCH = int(sys.argv[1]) if len(sys.argv) > 1 else 50
 OUT = ROOT / "logs/leanchecker.jsonl"
-CAP = "9000"  # per leanchecker process (tools/memcap.sh); base ~6 GB for the Mathlib environment
+CAP = os.environ.get("LEANCHECK_CAP", "9000")  # per leanchecker process (tools/memcap.sh); base ~6 GB for the Mathlib environment
 # Aggregators: their environment is the whole certificate library (>13 GB), more than this
 # machine can load next to other jobs. Their own declarations only combine the class theorems,
 # each of which is replayed here in its own module.
