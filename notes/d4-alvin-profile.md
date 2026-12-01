@@ -30,7 +30,27 @@ AlVin already searches only non-negative, sorted coordinates for equal diagonal 
    and reject x < 0 only after the multiplications, divisibility test and norm comparisons.
 The source has "TODO: incorporer la valeur MAX pour les composantes" at that point.
 
+## Experiment 2: the fast-path bounds in `findVector` (AlVin-search)
+Patch `tools/patches/alvin_search.py` (on fix + static_cast), build `tools/build_alvin_search.sh`
+(`tools/src/AlVin-search`). It narrows the loop ranges only (1: last coordinate from x² = S/q in
+both embeddings; 2: k q x_i² ≥ S on a sorted chain to the end, also tested exactly; 3: x_i ≥ 0 as a
+loop bound); every exact test of the original body is kept.
+- Race on ⟨−(3+5√2),1,1⟩ (`data/d4_alvin_search_race.json`): 4.0 s against 201.8 s (AlVin-fast);
+  our fast path takes 25.6 s.
+- Acceptance (`tools/d4_alvin_fix.py` with `ALVIN_VARIANT=search`, 600 s,
+  `data/d4_alvin_search_{D}.jsonl`), the same 145 reflective diagonal steps:
+  - ends on **139** (AlVin-fix: 133); every root genuine, every polytope congruent to our chamber;
+  - identical root sets to the pinned AlVin on all steps where it ended, except ⟨−ω,1,1⟩ k = 0, 1
+    (the #12 fix, as for AlVin-fix); none of the 133 steps AlVin-fix ends is lost;
+  - 6 newly ended: ℤ[ω] −3+9ω (446 s); ℤ[φ] −8+9φ (3.7 s), −8+10φ (99.9 s), −7+8φ (19.1 s),
+    −6+8φ (3.9 s), −4+17φ (440 s);
+  - still timed out: the 6 ℤ[√3] forms at k = 0 (−9+7√3, −2+3√3, −1+2√3, 3+5√3, 4+3√3, 5+4√3);
+  - time on the 133 steps both end: 56 s against 2342 s for AlVin-fix (**42×**);
+    ℤ[√2] 13 s vs 674 s, ℤ[φ] 22 s vs 992 s, ℤ[√3] 12 s vs 394 s, ℤ[ω] 9 s vs 282 s.
+- So the `bReturn` early stop was not affected on any of the 145 steps. This is an empirical result,
+  not a proof: the patch skips values that the original loop would have examined.
+
 ## Next (not done)
-- Experiment 2: 1–3 in AlVin's `findVector` (diagonal case with equal coefficients), then the
-  same race and the 145-step acceptance of `tools/d4_alvin_fix.py`.
-- An upstream PR for either change is outward-facing: user approval first.
+- The ℤ[√3] time-outs: profile one of them with AlVin-search.
+- An upstream PR for either change (static_cast, search bounds) is outward-facing: user approval
+  first. The search change would need an argument that the early stop is unaffected.
