@@ -1,4 +1,6 @@
-# Draft upstream report for rgugliel/AlVin (NOT SENT: needs the user's approval, ROADMAP D4 step 5)
+# Upstream report for rgugliel/AlVin
+
+**Sent 2026-12-01** (user approval) as issue #15 and PR #16, rewritten in ASD-STE100 with re-run numbers; the posted text is the reference. The first draft follows.
 
 **Title:** Lower bound for the first coordinate rounds the wrong way for negative values (missed roots over quadratic fields)
 
