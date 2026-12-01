@@ -13,8 +13,9 @@ implied by an exact test):
   (3) x_i >= 0 at the identity embedding (already required by the original body) bounds the
       inner loop from below instead of being tested after the arithmetic.
 Values skipped by (1) and (2) may pass the original pre-admissibility tests; they then would have
-entered the admissibility block, whose early stop (bReturn) assumes monotonicity. The acceptance
-run (tools/d4_alvin_fix.py with this binary) checks that the output is unchanged.
+entered the admissibility block, whose early stop (bReturn) assumes monotonicity. The output is
+nevertheless unchanged: proof in notes/d4-alvin-profile.md ("Proof that AlVin-search gives the same
+output"). Confirmed on the 145-step acceptance (tools/d4_alvin_fix.py with this binary).
 
 Usage: python3 alvin_search.py <AlVin source dir>"""
 import pathlib

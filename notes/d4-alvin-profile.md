@@ -50,7 +50,62 @@ loop bound); every exact test of the original body is kept.
 - So the `bReturn` early stop was not affected on any of the 145 steps. This is an empirical result,
   not a proof: the patch skips values that the original loop would have examined.
 
+## Proof that AlVin-search gives the same output as AlVin-fix
+Claim: for every call `findVector(x0, norm)`, AlVin-search appends the same candidates, in the same
+order, as AlVin-fix. Hence the run is identical. Two assumptions: the input is a diagonal admissible
+form (q_0 < 0 < q_i for i ≥ 1 at the identity embedding id); and the double-precision bounds are
+accurate to less than the margin (2 loop steps; true while the coefficients stay far below 2^26).
+All comparisons in `findVector` (`isLessThan`, `isGreaterThan`, …) are at id.
+
+Facts about the original loop at level i (prefix x_0..x_{i-1} fixed, S the remaining norm):
+- (F1) **State does not depend on history.** After the admissibility block for a value v,
+  `qiBilinearProducts[j]` is P_j(v) = (prefix part) + q_i v e_j[i]: the updates by
+  (v − qiLastComponent) telescope. At exit the loop subtracts q_i·last, which restores the entry
+  state. So the outcome for v (admissible or not, bReturn or not) depends only on the prefix and v,
+  not on which earlier values were visited.
+- (F2) **Monotone products.** e_j (j ≥ iDimension) are roots that `findVector` found earlier, so
+  e_j[i] ≥ 0 at id for i ≥ 1 (the `qi ≥ 0` test). The first iDimension vectors, the stabiliser
+  walls, are not in the products. With q_i > 0: if id(v') ≥ id(v), then P_j(v') ≥ P_j(v) at id.
+  Later coordinates add q_k x_k e_j[k] ≥ 0. So an inadmissible prefix has no admissible extension,
+  and if v is inadmissible, every v' with id(v') ≥ id(v) is inadmissible too.
+- (F3) Only values that pass all the exact pre-tests (divisibility, q v² ≤ S at both embeddings,
+  v ≥ 0, v ≤ x_prev) enter the admissibility block. Only such values can recurse, add a candidate,
+  or set bReturn.
+
+Proof, by induction on the depth (the deepest level first). Let V be the values the patch skips at
+one level. Values not in V are visited in the same order with the same outcome (F1), and by
+induction their recursive calls give the same candidates. So the outputs can differ only if:
+(a) a skipped value would have given a candidate (directly or by recursion) before the original
+stopped; or (b) the original stopped (bReturn) at a skipped value v, and the patched run, which
+continues, later finds a candidate. The patched run never stops before the original. It stops only
+at values that both runs visit, with the same outcome (F1).
+- **(3) v < 0 at id.** The exact test `qi ≥ 0` rejects v before the block (F3). Neither (a) nor (b)
+  is possible.
+- **(2) Sorted chain to the end, k q v² < S, v ≥ 0.** The later coordinates satisfy
+  0 ≤ x_m ≤ … ≤ v at id (exact pre-tests), so their norm is at most (k−1) q v² < S − q v². The
+  remainder cannot reach 0, so (a) is not possible. For (b): every value that enters the block in the
+  patched run passes the exact test k q v'² ≥ S > k q v², so id(v') > id(v) ≥ 0. Since v is
+  inadmissible, v' is inadmissible (F2). It gives no candidate and no recursion.
+- **(1) Last coordinate, q v² ≠ S.** At the last level, a value adds a candidate only if q v² = S.
+  Otherwise nothing happens, except possibly bReturn. So (a) is not possible. For (b): the only
+  possible later candidate is the solution v* (q v*² = S, v* ≥ 0 at id; it is unique, because the
+  other solution is −v*). The skipped v entered the block, so q v² ≤ S = q v*² at id, which gives
+  id(v) ≤ id(v*). Since v is inadmissible, v* is inadmissible too (F2). It is not a candidate in
+  either run.
+
+So the candidate lists are equal. This proves the observation of the 145-step acceptance, under the
+two assumptions above. The proof does not use the original's comment "the products will grow":
+whether that early stop is complete does not matter, because the patched run stops wherever the
+original does, or finds nothing more.
+
+Side observation (not tested): that early stop is not obviously complete in either version. The
+loop runs by rows (first, then second coefficient), and a later row can hold a smaller id value. For
+example, over ℤ[√2], 2 comes after 1+√2. A value that is admissible and smaller than the stop value
+can therefore come after the stop. Possible new item for DISCREPANCIES or OPEN_QUESTIONS; not
+investigated.
+
 ## Next (not done)
 - The ℤ[√3] time-outs: profile one of them with AlVin-search.
 - An upstream PR for either change (static_cast, search bounds) is outward-facing: user approval
-  first. The search change would need an argument that the early stop is unaffected.
+  first. For the search change, the proof above would go in the PR. To remove the floating-point
+  assumption, the bounds could be computed with AlVin's exact integer square roots (`iSQRT_quotient`).
