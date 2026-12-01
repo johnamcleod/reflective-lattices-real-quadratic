@@ -256,14 +256,17 @@ Total: 811 candidates. The close-pair recount `count_close` gives 20071 configur
 | + walk, 900 s limit | 365 | 443 | 3 |
 | + walk, 2 h limit | 365 | 444 | 2 |
 | + walk, 12 h limit (2026-11-14) | 365 | 444 | 2 |
+| + exact `ceil_el`, no limit (2026-12-01, Q10) | 365 | 446 | 0 |
 
-**Classes.** 39 isometry classes of reflective lattices, with pairwise distinct chamber invariants. So 39 is exact, apart from the 2 undetermined candidates, which could add classes. By number of sides:
+**Classes.** 39 isometry classes of reflective lattices, with pairwise distinct chamber invariants. Every candidate is decided, so 39 is exact. By number of sides:
 
 | sides | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 12 | 14 | 16 | 18 |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | classes | 8 | 2 | 6 | 1 | 7 | 1 | 4 | 4 | 4 | 1 | 1 |
 
-The 12-hour pass decided neither remaining candidate. Both are still undetermined after 12 h of hop search and walking: the short-pair `[[1,0],[2,1],[0,0],[0,0],[1,0],[31,22],[2,0]]` and the short-edge `[[1,0],[1,0],[0,0],[0,0],[1,0],[23,17]]`. After that pass, `verify_all.py` re-confirmed all 809 decided statuses, and `cand_classes.py` reproduced the 39 classes. The ℚ(√13) count stays provisional, and the two candidates are listed in OPEN_QUESTIONS.
+The 12-hour pass decided neither remaining candidate. Both are still undetermined after 12 h of hop search and walking: the short-pair `[[1,0],[2,1],[0,0],[0,0],[1,0],[31,22],[2,0]]` and the short-edge `[[1,0],[1,0],[0,0],[0,0],[1,0],[23,17]]`. After that pass, `verify_all.py` re-confirmed all 809 decided statuses, and `cand_classes.py` reproduced the 39 classes. The ℚ(√13) count stayed provisional (OPEN_QUESTIONS Q10).
+
+**Q10 closed (2026-12-01): both are non-reflective.** The boundary walk finds a translation certificate for each within minutes: corner 1 → corner 8 for the short pair (all corners right angles, tr g ≈ 2.2·10⁵⁴), corner 1 → corner 5 for the short edge (π/3 corners, tr g ≈ 2.7·10⁵⁷). The earlier runs never finished because of `zphi.vinberg.ceil_el`: it stepped by 1 from `float(z)`, and the segment-clearing balls of these chambers have cosh² values near 10⁵⁰, where the float is off by ~10³⁴. With the exact isqrt ceiling (542aa72), `tools/q10_certify.py` checks the short pair in 370 s and the short edge in 174 s, walk included. `tools/q10_merge.py` re-checks both certificates on the Gram matrices stored in `data/zsqrt13_rank3.json` and records them there. Diagnosis: `tools/q10_diagnose.py`, `logs/q10_*.jsonl`; the side lengths agree exactly with the mirror stabilisers (PARI, norm-1 units of K(√Δ)).
 
 There are **no triangles**. This is yet to be compared with Takeuchi's list of arithmetic triangle groups.
 

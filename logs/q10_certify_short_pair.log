@@ -1,0 +1,51 @@
+[     0.0s] start short_pair; walk
+[   200.0s] walk: translation after 8 corners
+[   200.0s] certificate saved; check_nonreflective
+Timeout (0:10:00)!
+Thread 0x00000001f8e35300 (most recent call first):
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/fractions.py", line 262 in denominator
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/fractions.py", line 495 in _mul
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/fractions.py", line 358 in forward
+  File "/Users/jam/dev/sandbox/reflect-zphi/zphi/ring.py", line 80 in __call__
+  File "/Users/jam/dev/sandbox/reflect-zphi/zphi/vinberg.py", line 600 in ceil_el
+  File "/Users/jam/dev/sandbox/reflect-zphi/zphi/vinberg.py", line 697 in cover_balls
+  File "/Users/jam/dev/sandbox/reflect-zphi/zphi/nonrefl.py", line 54 in _segment_clear
+  File "/Users/jam/dev/sandbox/reflect-zphi/zphi/nonrefl.py", line 102 in check_nonreflective
+  File "/Users/jam/dev/sandbox/reflect-zphi/tools/q10_certify.py", line 74 in main
+  File "/Users/jam/dev/sandbox/reflect-zphi/tools/q10_certify.py", line 89 in <module>
+Timeout (0:10:00)!
+Thread 0x00000001f8e35300 (most recent call first):
+  File "/Users/jam/dev/sandbox/reflect-zphi/zphi/ring.py", line 123 in __init__
+  File "/Users/jam/dev/sandbox/reflect-zphi/zphi/ring.py", line 140 in __add__
+  File "/Users/jam/dev/sandbox/reflect-zphi/zphi/ring.py", line 148 in __sub__
+  File "/Users/jam/dev/sandbox/reflect-zphi/zphi/vinberg.py", line 599 in ceil_el
+  File "/Users/jam/dev/sandbox/reflect-zphi/zphi/vinberg.py", line 697 in cover_balls
+  File "/Users/jam/dev/sandbox/reflect-zphi/zphi/nonrefl.py", line 54 in _segment_clear
+  File "/Users/jam/dev/sandbox/reflect-zphi/zphi/nonrefl.py", line 102 in check_nonreflective
+  File "/Users/jam/dev/sandbox/reflect-zphi/tools/q10_certify.py", line 74 in main
+  File "/Users/jam/dev/sandbox/reflect-zphi/tools/q10_certify.py", line 89 in <module>
+Timeout (0:10:00)!
+Thread 0x00000001f8e35300 (most recent call first):
+  File "/Users/jam/dev/sandbox/reflect-zphi/zphi/ring.py", line 80 in __call__
+  File "/Users/jam/dev/sandbox/reflect-zphi/zphi/vinberg.py", line 599 in ceil_el
+  File "/Users/jam/dev/sandbox/reflect-zphi/zphi/vinberg.py", line 697 in cover_balls
+  File "/Users/jam/dev/sandbox/reflect-zphi/zphi/nonrefl.py", line 54 in _segment_clear
+  File "/Users/jam/dev/sandbox/reflect-zphi/zphi/nonrefl.py", line 102 in check_nonreflective
+  File "/Users/jam/dev/sandbox/reflect-zphi/tools/q10_certify.py", line 74 in main
+  File "/Users/jam/dev/sandbox/reflect-zphi/tools/q10_certify.py", line 89 in <module>
+Timeout (0:10:00)!
+Thread 0x00000001f8e35300 (most recent call first):
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/fractions.py", line 93 in __new__
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/fractions.py", line 495 in _mul
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/fractions.py", line 358 in forward
+  File "/Users/jam/dev/sandbox/reflect-zphi/zphi/vinberg.py", line 599 in ceil_el
+  File "/Users/jam/dev/sandbox/reflect-zphi/zphi/vinberg.py", line 697 in cover_balls
+  File "/Users/jam/dev/sandbox/reflect-zphi/zphi/nonrefl.py", line 54 in _segment_clear
+  File "/Users/jam/dev/sandbox/reflect-zphi/zphi/nonrefl.py", line 102 in check_nonreflective
+  File "/Users/jam/dev/sandbox/reflect-zphi/tools/q10_certify.py", line 74 in main
+  File "/Users/jam/dev/sandbox/reflect-zphi/tools/q10_certify.py", line 89 in <module>
+---- restart with exact ceil_el Tue  1 Dec 2026 16:18:52 GMT
+[     0.0s] start short_pair; walk
+[   143.2s] walk: translation after 8 corners
+[   143.2s] certificate saved; check_nonreflective
+[   369.9s] result nonreflective {"ok": true, "issues": [], "m": 2, "trace": [794442154361913150251196675577561309923260213545425062, 609807346217311429034193461461578840948043374823593132]}

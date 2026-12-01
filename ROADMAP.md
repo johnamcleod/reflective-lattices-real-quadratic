@@ -16,7 +16,7 @@ The method is field-generic under (H1), (H2) and (N2) (paper, Part I).
 |---|---|---|---|---|
 | 2 | √2 | (2, 0) | 1 + √2 | done (validation; 146 classes) |
 | 5 | (1+√5)/2 | (1, 1) | φ | done (144 classes) |
-| 13 | (1+√13)/2 | (3, 1) | 1 + ω = (3+√13)/2 | provisional (39 classes; 2 candidates in a 12 h run) |
+| 13 | (1+√13)/2 | (3, 1) | 1 + ω = (3+√13)/2 | done: exactly 39 classes (the last 2 candidates certified non-reflective 2026-12-01, Q10) |
 | 17 | (1+√17)/2 | (4, 1) | 4 + √17 = 3 + 2ω | excluded for now (needs the prerequisite below) |
 | 29 | (1+√29)/2 | (7, 1) | (5+√29)/2 = 2 + ω | excluded for now (needs the prerequisite below) |
 | 37 | (1+√37)/2 | (9, 1) | 6 + √37 = 5 + 2ω | excluded for now (needs the prerequisite below) |

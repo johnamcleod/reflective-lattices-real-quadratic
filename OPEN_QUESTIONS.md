@@ -87,7 +87,11 @@ Each entry gives its status and how it will be resolved. None of these is assume
 - **Status:** statement located through a secondary source (Mcleod's restatement). Still to do: check it against Bugaenko's original when the paper is available, including the ground ring (Mcleod uses it over Q(√5)). Deferred with D1.
 - **Update 2026-11-23 (pre-arXiv review):** the paper now cites Bugaenko 1990, Thm 2 (the rank-one unimodular case used) and 1992, Thm 2.1, through the restatements of Bogachev and the author's thesis, lists the theorem as imported, and says that only Corollary 14.2 (monotonicity in k) depends on it; the lower bounds k_A do not. The originals are still unread.
 
-## Q10. Two undetermined ℚ(√13) candidates (2026-11-15)
+## Q10. Two undetermined ℚ(√13) candidates (2026-11-15) — CLOSED 2026-12-01
+
+**Resolution:** both are non-reflective, with exact translation certificates (`data/q10_{short_pair,short_edge}_cert.json`, merged into `data/zsqrt13_rank3.json` by `tools/q10_merge.py`). The walk had found them within minutes; the check never finished because of a float-start linear loop in `zphi.vinberg.ceil_el`, now exact (542aa72). The ℚ(√13) count is exactly 39. Details: report.md (ℚ(√13) section).
+
+Original entry:
 
 Neither of these was decided after 12 h of hop search plus walking (`logs/cand_13_pass4.log`):
 - the short-pair `[[1,0],[2,1],[0,0],[0,0],[1,0],[31,22],[2,0]]`;

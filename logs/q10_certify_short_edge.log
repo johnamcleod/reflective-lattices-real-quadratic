@@ -1,0 +1,4 @@
+[     0.0s] start short_edge; walk
+[    80.7s] walk: translation after 5 corners
+[    80.7s] certificate saved; check_nonreflective
+[   173.5s] result nonreflective {"ok": true, "issues": [], "m": 3, "trace": [962014662234149473431167354591476710489361017809034307685, 738434642444590993166973476111259773808997720025131095371]}
