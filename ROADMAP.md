@@ -90,7 +90,8 @@ of hyperbolic lattices of rank 3 + k (ℍ^{2+k}).
     - Not done: the σ-negative family and the non-diagonal classes. These need rank-≥4 Vinberg on non-diagonal Gram matrices; the general implementation exists but has not been run on them.
 - **Tools:**
   - AlVin covers diagonal L, which includes the 38 classes ⟨−d,1,1⟩ over ℤ[φ] and their analogues over the other fields.
-  - Non-diagonal L ⊕ ⟨1⟩^k needs a Vinberg implementation for a general Gram matrix in rank ≥ 4 (Bugaenko's version for totally real fields), plus non-reflectivity certificates in higher rank. Neither exists yet: our Vinberg code is rank 3 only.
+  - Non-diagonal L ⊕ ⟨1⟩^k: the general rank-n implementation (`zphi/vinbergn.py`, arbitrary Gram matrix) exists. Non-reflectivity certificates in rank ≥ 4 do not.
+  - **Non-diagonal classes over ℤ[φ] (started 2026-12-01):** `tools/d1_nondiag.py` runs the 106 non-diagonal classes, k = 1, 2, … while reflective, 600 s per step, v0 the G-orthogonal complement of a positive coordinate plane; output `data/d1_nondiag_5.jsonl`. First class: L₁ reflective (8 walls, compact). Not yet cross-checked by a second program (AlVin cannot take non-diagonal forms).
   - Vinberg's bound (no reflective arithmetic forms in dimension ≥ 30) caps k.
 - **Paper:** a new Part or section, "Higher-dimensional extensions", with a table of k_max per class (stub added 2026-11-13).
   - **Diagrams (user, 2026-11-18):** "all the reflective groups for n>3 should have diagrams in the manuscript". Read as: every reflective L_k of rank n = 3 + k > 3 (k ≥ 1) gets its Coxeter diagram in the manuscript. The diagrams are drawn from the Coxeter graphs that AlVin writes (CoxIter format), which `tools/d1_diagonal.py` keeps in `data/d1_graphs_{D}/`.
