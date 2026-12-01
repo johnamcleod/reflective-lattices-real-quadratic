@@ -594,10 +594,26 @@ def check_polygon(G: Mat, roots: Sequence[Vec], ball_delta: Fr = Fr(256)) -> Dic
 
 
 def ceil_el(z: El) -> Fr:
-    """Exact ceiling (as an integer Fraction >= z) of a real element."""
-    D = Fr(int(float(z)) + 1)
-    while (z - z.R(D)).sign() > 0:
-        D += 1
+    """Exact ceiling (as an integer Fraction >= z) of a real element, at id.
+
+    z = (X + Y sqrt(disc)) / (2n) with X = 2a + c1 b, Y = b, n > 0. For Y != 0, t = X +
+    Y sqrt(disc) is irrational and lies in (M, M + 1) with M = X + floor(Y sqrt(disc))
+    (floor via isqrt), so no integer k has M < 2nk < t or t < 2nk < M + 1, and
+    ceil(t / 2n) = floor(M / 2n) + 1. (The former loop started from float(z) and stepped
+    by 1: for |z| ~ 1e50 the float error made it run practically forever.)"""
+    from math import isqrt
+    R = z.R
+    if R.degree == 1:
+        return Fr(-((-z.a) // z.n))
+    X, Y, den = 2 * z.a + R.c1 * z.b, z.b, 2 * z.n
+    if Y == 0:
+        N = -((-X) // den)
+    else:
+        f = isqrt(Y * Y * R.disc)
+        f = f if Y > 0 else -f - 1
+        N = (X + f) // den + 1
+    D = Fr(N)
+    assert (z - R(D)).sign() <= 0 and (z - R(D - 1)).sign() > 0, "ceil_el"
     return D
 
 
