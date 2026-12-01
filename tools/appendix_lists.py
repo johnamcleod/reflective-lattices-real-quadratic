@@ -1,6 +1,8 @@
 """Appendix lists of the manuscript (LaTeX longtables), from the exported class data.
 
-  sections/z-list.tex     the 144 classes over Z[phi]     (data/zphi_rank3.json)
+  paper1-general/sections/z-list.tex
+                          the 144 classes over Z[phi]     (data/zphi_rank3.json). The shared
+                          sections/z-list.tex belongs to the original manuscript and is frozen.
   sections/z-list-2.tex   the 2 new classes over Z[sqrt2] (data/zsqrt2_rank3.json, the
                           classes matching no entry of Mark's appendix), with simple roots
   paper1-general/sections/z-list-13.tex
@@ -13,11 +15,14 @@
 For each class: the cyclic angle sequence pi/m_i, the cyclic sequence of root norms
 r_i^2 (canonical totally positive representative modulo unit squares, zphi.ring.tp_normalise;
 with the determinant ideal this is the chamber invariant iota of the paper), and the
-determinant and Gram matrix of the member with the smallest Gram matrix (sum of |coefficients|).
+determinant and Gram matrix of the member with the smallest Gram matrix (sum of |coefficients|);
+for a class isometric to a diagonal form <-d,1,1> (data/diagonal_D.json) the Gram matrix column
+gives that form instead (referee report 2, minor 9). The last column is the area divided by pi,
+(n - 2) - sum 1/m_i.
 Classes are ordered by number of sides, then by that size; for Z[phi] this is the numbering
 # used throughout the paper (as in the earlier tools/appendix_table.py).
 
-Usage: .venv/bin/python tools/appendix_lists.py
+Usage: .venv/bin/python tools/appendix_lists.py [--shared]   (--shared: also the frozen shared lists)
 """
 from __future__ import annotations
 
@@ -29,6 +34,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from zphi.ring import get_ring, from_json, gcd_list, sq_normalise  # noqa: E402
 from zphi.linalg import bil  # noqa: E402
+from fractions import Fraction  # noqa: E402
 
 PAPER = ROOT.parent / "reflect-zphi-paper/sections"
 SYM = {5: r"\varphi", 2: r"\sqrt2", 13: r"\omega", 3: r"\sqrt3"}
@@ -59,6 +65,20 @@ def vec_tex(v, D):
     return "(" + ", ".join(el(x, D) for x in v) + ")"
 
 
+def _small(R, d):
+    """The representative of d modulo unit squares with the smallest coefficients."""
+    x = from_json(R, d)
+    best = x
+    for _ in range(2):
+        for u in (R.sq, R.sq.inv() if hasattr(R.sq, "inv") else R.one / R.sq):
+            y = best
+            for _ in range(20):
+                y = y * u
+                if sum(map(abs, y.to_json()[:2])) < sum(map(abs, best.to_json()[:2])):
+                    best = y
+    return best.to_json()
+
+
 def norms(R, cl):
     G = [[from_json(R, x) for x in row] for row in cl["gram"]]
     out = []
@@ -77,18 +97,39 @@ def rows(D):
     def lookup(label):
         k, key, li = label.split("|")
         return cands[f"{k}|{json.dumps(json.loads(key))}|{li}"]
+    diag = {}
+    dpath = ROOT / "data" / f"diagonal_{D}.json"
+    if dpath.exists():
+        for x in json.load(open(dpath))["a"]:
+            if x.get("ok") and x.get("scale", [1, 0]) == [1, 0]:
+                diag[x["class"]] = _small(R, [-c for c in x["det"]])
     out = []
     for cl in d["classes"]:
         labels = [cl["representative"]] + [m["label"] for m in cl["members"]]
         best = min((lookup(l) for l in labels), key=lambda c: height(c["gram"]))
         out.append(dict(sides=cl["sides"], h=height(best["gram"]), cl=cl, best=best,
-                        norms=norms(R, cl), new=not cl["mark_classes"]))
+                        norms=norms(R, cl), new=not cl["mark_classes"],
+                        diag=diag.get(cl["representative"])))
     out.sort(key=lambda r: (r["sides"], r["h"]))
     return d, out
 
 
-HEAD = ("\\begin{longtable}{r>{\\raggedright\\arraybackslash}p{4.2cm}ll}\n\\toprule\n"
-        "\\# & angles $\\pi/m_i$; norms $r_i^2$ & $\\det$ & Gram matrix\\\\\n\\midrule\\endhead\n")
+HEAD = ("\\begin{longtable}{r>{\\raggedright\\arraybackslash}p{3.7cm}lll}\n\\toprule\n"
+        "\\# & angles $\\pi/m_i$; norms $r_i^2$ & $\\det$ & Gram matrix & area$/\\pi$\\\\\n"
+        "\\midrule\\endhead\n")
+
+
+def area(angles):
+    a = (len(angles) - 2) - sum(Fraction(1, m) for m in angles)
+    return str(a.numerator) if a.denominator == 1 else rf"\tfrac{{{a.numerator}}}{{{a.denominator}}}"
+
+
+def gram_col(r, D):
+    if r["diag"] is not None:
+        s = el(r["diag"], D)
+        s = f"({s})" if ("+" in s or "-" in s) else s
+        return rf"\langle-{s},1,1\rangle"
+    return gram_tex(r["best"]["gram"], D)
 
 
 def scaled(r, D):
@@ -106,20 +147,26 @@ def line(i, r, D):
     nm = ",\\allowbreak ".join(f"${el(x, D)}$" for x in r["norms"])
     if scaled(r, D):
         i = f"{i}$^*$"
-    return (f"{i} & ({ang});\\allowbreak\\ ({nm}) & ${el(r['best']['det'], D)}$ & "
-            f"${gram_tex(r['best']['gram'], D)}$\\\\[2pt]\n")
+    det = r["best"]["det"] if r["diag"] is None else [-c for c in r["diag"]]
+    return (f"{i} & ({ang});\\allowbreak\\ ({nm}) & ${el(det, D)}$ & "
+            f"${gram_col(r, D)}$ & ${area(r['cl']['polygon']['angles'])}$\\\\[2pt]\n")
 
 
 def main():
     # Z[phi]
     _, rs = rows(5)
-    with open(PAPER / "z-list.tex", "w") as f:
+    with open(PAPER.parent / "paper1-general/sections/z-list.tex", "w") as f:
         f.write("% Generated by reflect-zphi/tools/appendix_lists.py from data/zphi_rank3.json. Do not edit.\n")
         f.write(HEAD)
         for i, r in enumerate(rs, 1):
             f.write(line(i, r, 5))
         f.write("\\bottomrule\n\\end{longtable}\n")
     print(len(rs), "Z[phi] classes")
+    write_13()
+    if "--shared" not in sys.argv:
+        # sections/z-list-2.tex and sections/z-list-3.tex are shared with the original
+        # manuscript (frozen) and Paper 2; they are regenerated only on request.
+        return
     # Z[sqrt2]: the classes not matching Mark's appendix
     _, rs = rows(2)
     new = [r for r in rs if r["new"]]
@@ -133,7 +180,10 @@ def main():
                     + ",\\]\nsimple roots (in cyclic order) "
                     + ", ".join("$" + vec_tex(v, 2) + "$" for v in cl["polygon"]["roots"]) + ".\n\\end{itemize}\n")
     print(len(new), "new Z[sqrt2] classes")
-    # Z[omega]
+    write_3()
+
+
+def write_13():
     d, rs = rows(13)
     und = [c for c in d["candidates"] if c["status"] not in ("reflective", "nonreflective")]
     with open(PAPER.parent / "paper1-general/sections/z-list-13.tex", "w") as f:
@@ -150,7 +200,9 @@ def main():
                         f"\\[G={gram_tex(c['gram'], 13).replace('psmallmatrix', 'pmatrix')}.\\]\n")
             f.write("\\end{itemize}\n")
     print(len(rs), "Z[omega] classes,", len(und), "undecided")
-    # Z[sqrt3]
+
+
+def write_3():
     if not (ROOT / "data" / "zsqrt3_rank3.json").exists():
         return
     d, rs = rows(3)

@@ -43,6 +43,15 @@ Order: (1) Part I without (N2) (paper; the three done fields must come out uncha
 ### R2. Lean certificate checkers (Part B)
 See `lean-plan.md` §§3, 6 and 7. This runs side by side with R1, at low priority.
 
+**R2a. Translation certificates in Lean (referee report 2, M1(b); author: later, 2026-12-01).**
+Formalise Proposition 7.5 (translation certificate) and check the 1290 non-reflectivity
+certificates over ℤ[φ] (and the 446 over ℤ[ω]) in the kernel. The pieces needed:
+- the mirror enumeration of Lemma 7.4 ("exactly m mirrors through v", "no mirror meets (x, v)"),
+  using the Fincke–Pohst machinery already in the development (ball covers of the segment);
+- sign checks and the exact trace test tr g > 3;
+- the integrality, unit-determinant and isometry checks for g (as for the class isometries).
+Until then the certificates are re-checked by the independent PARI/GP checker (`tools/indep/`).
+
 ## Deferred (start only when R1, R2 and the rest of TASK.md are complete)
 
 ### D1. Higher-dimensional extensions (requested 2026-11-13; started 2026-11-18 at the user's request, alongside the Lean checks)
