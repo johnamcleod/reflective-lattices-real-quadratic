@@ -439,8 +439,8 @@ def main():
                 "These diagrams are those of the chambers found by our own implementation "
                 "(the general implementation, or the diagonal fast path of Section~\\ref{sec:d1-checks}) where it has finished" + (f" ({nv} of {len(group)}; the diagram marked [AlVin] is "
                 "\\textbf{unverified})" if nv < len(group) else "")
-                + "; AlVin's polytopes over this ring may belong to a reflection subgroup "
-                "(Section~\\ref{sec:zsqrt13})." if nv else
+                + ("." if NEW else "; AlVin's polytopes over this ring may belong to a reflection subgroup "
+                   "(Section~\\ref{sec:zsqrt13}).") if nv else
                 "\\textbf{Unverified:} these are AlVin's polytopes, which over this ring may "
                 "belong to a proper reflection subgroup (DISCREPANCIES~\\#7); the chamber check "
                 "by our own implementation is running.")
