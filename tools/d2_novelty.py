@@ -65,7 +65,7 @@ LIT = {  # (D, series, d, k) -> (status, cite key, location, text)
                              "a triangular prism (Kaplinskaya's simplicial prisms)"),
     (5, "one", (-3, 3), 1): ("polytope", "Kaplinskaya1974", "",
                              "a triangular prism (Kaplinskaya's simplicial prisms)"),
-    **{(13, "one", (-2, 1), k): ("lattice", "BogachevTG", r"Thm.~6.2",
+    **{(13, "one", (-2, 1), k): ("lattice", "BogachevTG2023", r"Thm.~6.2",
                                  r"unimodular, reflective iff $n\le4$")
        for k in (1, 2)},
     **{(3, "one", (-3, 2), k): ("lattice", "Guglielmetti2017", r"\S6.8.3",
@@ -84,16 +84,16 @@ LIT = {  # (D, series, d, k) -> (status, cite key, location, text)
     **{(2, "one", (-1, 2), k): ("lattice", "Guglielmetti2017", r"\S6.8.3.2",
                                 r"$\langle-(5+4\sqrt2),1^{n}\rangle$ reflective for $n\le5$")
        for k in range(1, 4)},
-    (2, "one", (1, 2), 1): ("lattice", "BogachevTG", r"Thm.~C, no.~2",
+    (2, "one", (1, 2), 1): ("lattice", "BogachevTG2023", r"Thm.~C, no.~2",
                             r"$\langle-(1+2\sqrt2),1,1,1\rangle$ reflective"),
-    (2, "one", (0, 1), 1): ("lattice", "BogachevTG", r"Thm.~C, no.~5",
+    (2, "one", (0, 1), 1): ("lattice", "BogachevTG2023", r"Thm.~C, no.~5",
                             r"$\langle-\sqrt2,1,1,1\rangle$ reflective"),
-    (2, "one", (-3, 4), 1): ("lattice", "BogachevTG", r"Prop.~7.3",
+    (2, "one", (-3, 4), 1): ("lattice", "BogachevTG2023", r"Prop.~7.3",
                              r"$\langle-(7+6\sqrt2),1,1,1\rangle$ reflective"),
 }
 # further sources for the same statement (Bogachev, Theorem C: no.1 = 1+sqrt2, no.3 = 5+4sqrt2)
-ALSO = {(2, "one", (-1, 1), 1): [("BogachevTG", r"Thm.~C, no.~1")],
-        (2, "one", (-1, 2), 1): [("BogachevTG", r"Thm.~C, no.~3")]}
+ALSO = {(2, "one", (-1, 1), 1): [("BogachevTG2023", r"Thm.~C, no.~1")],
+        (2, "one", (-1, 2), 1): [("BogachevTG2023", r"Thm.~C, no.~3")]}
 # d as in the source vs d in our list: source = u^2 * ours (checked exactly in main())
 SQRT2_IDS = [((1, 1), (-1, 1)), ((5, 4), (-1, 2)), ((1, 2), (1, 2)), ((0, 1), (0, 1)),
              ((7, 6), (-3, 4))]

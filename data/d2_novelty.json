@@ -11,7 +11,7 @@
   "walls": 10,
   "ultraparallel": 21,
   "status": "lattice",
-  "cite": "BogachevTG",
+  "cite": "BogachevTG2023",
   "loc": "Prop.~7.3",
   "text": "$\\langle-(7+6\\sqrt2),1,1,1\\rangle$ reflective"
  },
@@ -58,7 +58,7 @@
   "text": "$\\langle-(5+4\\sqrt2),1^{n}\\rangle$ reflective for $n\\le5$",
   "also": [
    [
-    "BogachevTG",
+    "BogachevTG2023",
     "Thm.~C, no.~3"
    ]
   ]
@@ -107,7 +107,7 @@
   "walls": 6,
   "ultraparallel": 3,
   "status": "lattice",
-  "cite": "BogachevTG",
+  "cite": "BogachevTG2023",
   "loc": "Thm.~C, no.~2",
   "text": "$\\langle-(1+2\\sqrt2),1,1,1\\rangle$ reflective"
  },
@@ -141,7 +141,7 @@
   "text": "$\\langle-(1+\\sqrt2),1^{n}\\rangle$ reflective iff $n\\le6$ (Bugaenko)",
   "also": [
    [
-    "BogachevTG",
+    "BogachevTG2023",
     "Thm.~C, no.~1"
    ]
   ]
@@ -206,7 +206,7 @@
   "walls": 6,
   "ultraparallel": 3,
   "status": "lattice",
-  "cite": "BogachevTG",
+  "cite": "BogachevTG2023",
   "loc": "Thm.~C, no.~5",
   "text": "$\\langle-\\sqrt2,1,1,1\\rangle$ reflective"
  },
@@ -781,7 +781,7 @@
   "walls": 9,
   "ultraparallel": 15,
   "status": "lattice",
-  "cite": "BogachevTG",
+  "cite": "BogachevTG2023",
   "loc": "Thm.~6.2",
   "text": "unimodular, reflective iff $n\\le4$"
  },
@@ -797,7 +797,7 @@
   "walls": 40,
   "ultraparallel": 564,
   "status": "lattice",
-  "cite": "BogachevTG",
+  "cite": "BogachevTG2023",
   "loc": "Thm.~6.2",
   "text": "unimodular, reflective iff $n\\le4$"
  },
