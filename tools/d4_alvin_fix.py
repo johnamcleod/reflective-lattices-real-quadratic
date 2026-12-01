@@ -14,6 +14,7 @@ Usage: caffeinate -i nice -n 19 tools/memcap.sh 4000 .venv/bin/python tools/d4_a
 from __future__ import annotations
 
 import json
+import os
 import pathlib
 import sys
 import time
@@ -31,8 +32,9 @@ import alvin_crosscheck as AC  # noqa: E402
 from zphi.ring import get_ring  # noqa: E402
 from zphi.definite import is_root  # noqa: E402
 
-FIX = ROOT / "tools/src/AlVin-fix/build/alvin"
-assert FIX.exists(), "run tools/build_alvin_fix.sh"
+VARIANT = os.environ.get("ALVIN_VARIANT", "fix")  # fix | fast | search (tools/build_alvin_<variant>.sh)
+FIX = ROOT / f"tools/src/AlVin-{VARIANT}/build/alvin"
+assert FIX.exists(), f"run tools/build_alvin_{VARIANT}.sh"
 DD.ALVIN = FIX
 AC.D = D
 R = get_ring(D)
@@ -62,7 +64,7 @@ def load(path, ok):
 def main():
     ours = load(ROOT / f"data/d1_fast_{D}.jsonl", lambda r: r["status"] == "reflective")
     pinned = load(ROOT / f"data/d1_roots_{D}.jsonl", lambda r: r.get("ended"))
-    path = ROOT / f"data/d4_alvin_fix_{D}.jsonl"
+    path = ROOT / f"data/d4_alvin_{VARIANT}_{D}.jsonl"
     done = load(path, lambda r: True)
     for (d, k), o in sorted(ours.items(), key=lambda t: (t[0][1], t[0][0])):
         if (d, k) in done:
@@ -74,6 +76,8 @@ def main():
                    n_fixed=al["nroots"], n_ours=len(o["roots"]), secs=round(time.time() - t0, 1))
         p = pinned.get((d, k))
         rec["pinned_ended"] = p is not None
+        if VARIANT != "fix":
+            rec["root_lines"] = al["root_lines"]
         if al["ended"]:
             A = [[R(*AC.parse_entry(t)) for t in line] for line in al["root_lines"]]
             O = [[R(*x) for x in v] for v in o["roots"]]
