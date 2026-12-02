@@ -2,25 +2,25 @@
 data/{zsqrt2,zphi,zsqrt13}_rank3.json into PARI/GP syntax, one record per line, for
 tools/indep/check.gp. Plain JSON only: nothing from zphi/ is imported, no arithmetic is done.
 
-An element [a, b] (or [a, b, n]) is (a + b*w)/n, with w = sqrt2, phi or (1+sqrt13)/2
-(PARI: w = quadgen(8), quadgen(5), quadgen(13)). Vectors are columns.
+An element [a, b] (or [a, b, n]) is (a + b*w)/n, with w = sqrt2, sqrt3, phi or (1+sqrt13)/2
+(PARI: w = quadgen(8), quadgen(12), quadgen(5), quadgen(13)). Vectors are columns.
 
 Records (GP vectors):
   ["R", label, G, roots]                     reflective candidate: polygon certificate
   ["N", label, G, [x, a, b, c, d, g]]        non-reflective candidate: translation certificate
   ["C", label, G, roots, det]                class representative: chamber certificate
-  ["I", label, from, Gfrom, Gto, phi]        isometry phi^T Gfrom phi = Gto
+  ["I", label, from, Gfrom, Gto, phi, s]     similarity phi^T (s Gfrom) phi = Gto, s a unit (s = 1: isometry)
   ["L", label, status]                       every candidate (status bookkeeping)
   ["S", n_candidates, n_reflective, n_nonreflective, n_classes]   claimed totals
 
-Usage: .venv/bin/python tools/indep/export.py D     (D = 2, 5, 13) -> data/indep/records_D.gp
+Usage: .venv/bin/python tools/indep/export.py D     (D = 2, 3, 5, 13) -> data/indep/records_D.gp
 """
 import json
 import pathlib
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
-FILES = {2: "zsqrt2_rank3.json", 5: "zphi_rank3.json", 13: "zsqrt13_rank3.json"}
+FILES = {2: "zsqrt2_rank3.json", 3: "zsqrt3_rank3.json", 5: "zphi_rank3.json", 13: "zsqrt13_rank3.json"}
 
 
 def el(x):
@@ -72,10 +72,9 @@ def main():
         rep = cl["representative"]
         lines.append(f'["C",{q(rep)},{mat(cl["gram"])},{roots(cl["polygon"]["roots"])},{el(cl["det"])}]')
         for m in cl["members"]:
-            if "scale" in m:
-                raise SystemExit("scaled isometries (no unit of norm -1) are not handled")
             src = m["phi_from"]
-            lines.append(f'["I",{q(m["label"])},{q(src)},{mat(gram[src])},{mat(gram[m["label"]])},{mat(m["phi"])}]')
+            sc = el(m["scale"]) if "scale" in m else "(1)"
+            lines.append(f'["I",{q(m["label"])},{q(src)},{mat(gram[src])},{mat(gram[m["label"]])},{mat(m["phi"])},{sc}]')
     lines.append(f'["S",{len(d["candidates"])},{st["reflective"]},{st["nonreflective"]},{len(d["classes"])}]')
     out.write_text("\n".join(lines) + "\n")
     print(out, len(lines), "records", st)

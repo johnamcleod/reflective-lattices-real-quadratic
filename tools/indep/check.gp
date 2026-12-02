@@ -10,7 +10,7 @@
 \\ Floating point is used only to choose subdivision points and LLL bases, which affects
 \\ running time, not correctness.
 \\
-\\ Usage: gp -q tools/indep/check.gp  with  D = 2 | 5 | 13  set first, e.g.
+\\ Usage: gp -q tools/indep/check.gp  with  D = 2 | 3 | 5 | 13  set first, e.g.
 \\   echo 'D=5; read("tools/indep/check.gp"); main()' | gp -q -s 2G
 \\ Output: data/indep/result_D.txt, one line per record, and a final summary line.
 
@@ -19,14 +19,15 @@ default(nbthreads, 1);   \\ the multithreaded CRT in ZM_inv deadlocked twice (ma
 
 \\ ------------------------------------------------------------------ the ring
 setring(D) = {
-  DISC = if(D == 2, 8, D);            \\ quadgen(8): w = sqrt2; quadgen(5), quadgen(13): (1+sqrt)/2
+  DISC = if(D == 2, 8, if(D == 3, 12, D));            \\ quadgen(8): w = sqrt2; quadgen(5), quadgen(13): (1+sqrt)/2
   w = quadgen(DISC);
   C1 = if(DISC % 4 == 1, 1, 0);       \\ w = (C1 + sqrt(DISC))/2
-  NFPOL = if(D == 2, x^2 - 2, if(D == 5, x^2 - x - 1, x^2 - x - 3));
+  NFPOL = if(D == 2, x^2 - 2, if(D == 3, x^2 - 3, if(D == 5, x^2 - x - 1, x^2 - x - 3)));
   BNF = bnfinit(NFPOL, 1);
   if(BNF.no != 1, error("class number"));
   EPS = q_of(BNF.fu[1]);
-  if(norm(EPS) != -1, error("no unit of norm -1"));
+  NEG = (norm(EPS) == -1);   \\ (Neg) of Paper 1; false over Z[sqrt3] (Paper 2)
+  if(!NEG, if(!tpos(EPS), EPS = -EPS); if(!tpos(EPS), error("EPS")));
   GMAX = 60;
   GPOL = vector(GMAX, m, if(m >= 2, polresultant(polcyclo(m, 'z), 'z^2 - ('y - 2)*'z + 1, 'z)));
 }
@@ -106,9 +107,14 @@ normlist(G) = {
     if(#g[1] > 0 && g[1] != 0*g[1], error("not principal"));
     g = q_of(g[2]);
     t = 0;
-    foreach([g, -g, EPS*g, -EPS*g], c, if(tpos(c), t = c; break));
-    if(t == 0, error("no totally positive generator"));
-    listput(out, t));
+    if(NEG,
+      foreach([g, -g, EPS*g, -EPS*g], c, if(tpos(c), t = c; break));
+      if(t == 0, error("no totally positive generator"));
+      listput(out, t),
+      \\ no unit of norm -1: an ideal has a totally positive generator iff N(g) > 0, and
+      \\ then the root norms up to unit squares are t and EPS*t (U+ = <EPS>, U^2 = <EPS^2>)
+      foreach([g, -g], c, if(tpos(c), t = c; break));
+      if(t != 0, listput(out, t); listput(out, EPS*t))));
   out = Vec(out);
   mapput(NORMCACHE, key, out);
   out;
@@ -307,10 +313,12 @@ translation(G, cert) = {
   if(sgnid(trace(g) - 3) <= 0, return([0, "tr g <= 3"]));
   [1, "", m1];
 }
-isometry(Gf, Gt, phi) = {
+isometry(Gf, Gt, phi, sc = 1) = {
+  if(!isunit(sc) || !tpos(sc), return([0, "scale not a totally positive unit"]));
+  Gf = sc*Gf;
   for(i = 1, 3, for(j = 1, 3, if(!isO(phi[i, j]), return([0, "phi not integral"]))));
   if(!isunit(matdet(phi)), return([0, "det phi not a unit"]));
-  if(phi~*Gf*phi != Gt, return([0, "phi^T Gfrom phi != Gto"]));
+  if(phi~*Gf*phi != Gt, return([0, "phi^T (s Gfrom) phi != Gto"]));
   [1, ""];
 }
 \\ chamber invariant (Lemma 4.4): cyclic angles and ideals of the root norms, up to the
@@ -343,7 +351,7 @@ main() = {
     if(r[1] == "N", res = translation(r[3], r[4]));
     if(r[1] == "C", res = chamber(r[3], r[4]); mapput(covered, r[2], 1);
        if(res[1], listput(invs, invariant(r[3], r[4], res[3], r[5]))));
-    if(r[1] == "I", res = isometry(r[4], r[5], r[6]); mapput(covered, r[2], 1));
+    if(r[1] == "I", res = isometry(r[4], r[5], r[6], if(#r >= 7, r[7], 1)); mapput(covered, r[2], 1));
     n++; if(!res[1], bad++);
     mapput(cnt, r[1], if(mapisdefined(cnt, r[1]), mapget(cnt, r[1]), 0) + 1);
     write(F, Str(r[1], "\t", r[2], "\t", if(res[1], "ok", Str("FAIL ", res[2])), "\t", strprintf("%.2f", (getwalltime() - t0)/1000.)));
