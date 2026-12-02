@@ -2,8 +2,8 @@
  "summary": {
   "timeout_s": 1800,
   "cases": 198,
-  "ok": 195,
-  "reflective_agree": 10,
+  "ok": 196,
+  "reflective_agree": 11,
   "nonreflective_agree": 185,
   "alvin_says_nonreflective": 0,
   "failures": [
@@ -35,28 +35,6 @@
    {
     "d": [
      -3,
-     6
-    ],
-    "ours": "reflective",
-    "alvin_ended": false,
-    "alvin_timed_out": true,
-    "alvin_says_nonreflective": false,
-    "alvin_signature": [
-     2,
-     1
-    ],
-    "alvin_form": "3 - 6 * T(13), 1, 1",
-    "alvin_nroots": 9,
-    "roots_match": false,
-    "alvin_roots_in_ours": true,
-    "ours_nroots": 10,
-    "coxiter": {},
-    "ok": false,
-    "timeout_s": 1800
-   },
-   {
-    "d": [
-     -3,
      9
     ],
     "ours": "reflective",
@@ -68,7 +46,7 @@
      1
     ],
     "alvin_form": "3 - 9 * T(13), 1, 1",
-    "alvin_nroots": 16,
+    "alvin_nroots": 17,
     "roots_match": false,
     "alvin_roots_in_ours": true,
     "ours_nroots": 18,
@@ -1067,20 +1045,23 @@
     6
    ],
    "ours": "reflective",
-   "alvin_ended": false,
-   "alvin_timed_out": true,
+   "alvin_ended": true,
+   "alvin_timed_out": false,
    "alvin_says_nonreflective": false,
    "alvin_signature": [
     2,
     1
    ],
    "alvin_form": "3 - 6 * T(13), 1, 1",
-   "alvin_nroots": 9,
-   "roots_match": false,
+   "alvin_nroots": 10,
+   "roots_match": true,
    "alvin_roots_in_ours": true,
    "ours_nroots": 10,
-   "coxiter": {},
-   "ok": false,
+   "coxiter": {
+    "cocompact": "yes",
+    "finite_covolume": "yes"
+   },
+   "ok": true,
    "timeout_s": 1800
   },
   {
@@ -2284,7 +2265,7 @@
     1
    ],
    "alvin_form": "3 - 9 * T(13), 1, 1",
-   "alvin_nroots": 16,
+   "alvin_nroots": 17,
    "roots_match": false,
    "alvin_roots_in_ours": true,
    "ours_nroots": 18,

@@ -1,0 +1,2058 @@
+{
+ "summary": {
+  "timeout_s": 3600,
+  "cases": 104,
+  "ok": 98,
+  "reflective_agree": 16,
+  "nonreflective_agree": 82,
+  "alvin_says_nonreflective": 0,
+  "failures": [
+   {
+    "d": [
+     -1,
+     2
+    ],
+    "ours": "reflective",
+    "alvin_ended": false,
+    "alvin_timed_out": true,
+    "alvin_says_nonreflective": false,
+    "alvin_signature": [
+     2,
+     1
+    ],
+    "alvin_form": "1 - 2 * T(3), 1, 1",
+    "alvin_nroots": 2,
+    "roots_match": false,
+    "alvin_roots_in_ours": true,
+    "ours_nroots": 4,
+    "coxiter": {},
+    "ok": false,
+    "timeout_s": 3600
+   },
+   {
+    "d": [
+     4,
+     3
+    ],
+    "ours": "reflective",
+    "alvin_ended": false,
+    "alvin_timed_out": true,
+    "alvin_says_nonreflective": false,
+    "alvin_signature": [
+     2,
+     1
+    ],
+    "alvin_form": "-4 - 3 * T(3), 1, 1",
+    "alvin_nroots": 2,
+    "roots_match": false,
+    "alvin_roots_in_ours": true,
+    "ours_nroots": 8,
+    "coxiter": {},
+    "ok": false,
+    "timeout_s": 3600
+   },
+   {
+    "d": [
+     -2,
+     3
+    ],
+    "ours": "reflective",
+    "alvin_ended": false,
+    "alvin_timed_out": true,
+    "alvin_says_nonreflective": false,
+    "alvin_signature": [
+     2,
+     1
+    ],
+    "alvin_form": "2 - 3 * T(3), 1, 1",
+    "alvin_nroots": 2,
+    "roots_match": false,
+    "alvin_roots_in_ours": true,
+    "ours_nroots": 14,
+    "coxiter": {},
+    "ok": false,
+    "timeout_s": 3600
+   },
+   {
+    "d": [
+     5,
+     4
+    ],
+    "ours": "reflective",
+    "alvin_ended": false,
+    "alvin_timed_out": true,
+    "alvin_says_nonreflective": false,
+    "alvin_signature": [
+     2,
+     1
+    ],
+    "alvin_form": "-5 - 4 * T(3), 1, 1",
+    "alvin_nroots": 2,
+    "roots_match": false,
+    "alvin_roots_in_ours": true,
+    "ours_nroots": 6,
+    "coxiter": {},
+    "ok": false,
+    "timeout_s": 3600
+   },
+   {
+    "d": [
+     3,
+     5
+    ],
+    "ours": "reflective",
+    "alvin_ended": false,
+    "alvin_timed_out": true,
+    "alvin_says_nonreflective": false,
+    "alvin_signature": [
+     2,
+     1
+    ],
+    "alvin_form": "-3 - 5 * T(3), 1, 1",
+    "alvin_nroots": 2,
+    "roots_match": false,
+    "alvin_roots_in_ours": true,
+    "ours_nroots": 8,
+    "coxiter": {},
+    "ok": false,
+    "timeout_s": 3600
+   },
+   {
+    "d": [
+     -9,
+     7
+    ],
+    "ours": "reflective",
+    "alvin_ended": false,
+    "alvin_timed_out": true,
+    "alvin_says_nonreflective": false,
+    "alvin_signature": [
+     2,
+     1
+    ],
+    "alvin_form": "9 - 7 * T(3), 1, 1",
+    "alvin_nroots": 2,
+    "roots_match": false,
+    "alvin_roots_in_ours": true,
+    "ours_nroots": 8,
+    "coxiter": {},
+    "ok": false,
+    "timeout_s": 3600
+   }
+  ]
+ },
+ "cases": [
+  {
+   "d": [
+    -1,
+    1
+   ],
+   "ours": "reflective",
+   "alvin_ended": true,
+   "alvin_timed_out": false,
+   "alvin_says_nonreflective": false,
+   "alvin_signature": [
+    2,
+    1
+   ],
+   "alvin_form": "1 - 1 * T(3), 1, 1",
+   "alvin_nroots": 4,
+   "roots_match": true,
+   "alvin_roots_in_ours": true,
+   "ours_nroots": 4,
+   "coxiter": {
+    "cocompact": "yes",
+    "finite_covolume": "yes"
+   },
+   "ok": true
+  },
+  {
+   "d": [
+    1,
+    1
+   ],
+   "ours": "reflective",
+   "alvin_ended": true,
+   "alvin_timed_out": false,
+   "alvin_says_nonreflective": false,
+   "alvin_signature": [
+    2,
+    1
+   ],
+   "alvin_form": "-1 - 1 * T(3), 1, 1",
+   "alvin_nroots": 4,
+   "roots_match": true,
+   "alvin_roots_in_ours": true,
+   "ours_nroots": 4,
+   "coxiter": {
+    "cocompact": "yes",
+    "finite_covolume": "yes"
+   },
+   "ok": true
+  },
+  {
+   "d": [
+    0,
+    1
+   ],
+   "ours": "reflective",
+   "alvin_ended": true,
+   "alvin_timed_out": false,
+   "alvin_says_nonreflective": false,
+   "alvin_signature": [
+    2,
+    1
+   ],
+   "alvin_form": "-1 * T(3), 1, 1",
+   "alvin_nroots": 4,
+   "roots_match": true,
+   "alvin_roots_in_ours": true,
+   "ours_nroots": 4,
+   "coxiter": {
+    "cocompact": "yes",
+    "finite_covolume": "yes"
+   },
+   "ok": true
+  },
+  {
+   "d": [
+    -3,
+    2
+   ],
+   "ours": "reflective",
+   "alvin_ended": true,
+   "alvin_timed_out": false,
+   "alvin_says_nonreflective": false,
+   "alvin_signature": [
+    2,
+    1
+   ],
+   "alvin_form": "3 - 2 * T(3), 1, 1",
+   "alvin_nroots": 3,
+   "roots_match": true,
+   "alvin_roots_in_ours": true,
+   "ours_nroots": 3,
+   "coxiter": {
+    "cocompact": "yes",
+    "finite_covolume": "yes"
+   },
+   "ok": true
+  },
+  {
+   "d": [
+    -1,
+    2
+   ],
+   "ours": "reflective",
+   "alvin_ended": false,
+   "alvin_timed_out": true,
+   "alvin_says_nonreflective": false,
+   "alvin_signature": [
+    2,
+    1
+   ],
+   "alvin_form": "1 - 2 * T(3), 1, 1",
+   "alvin_nroots": 2,
+   "roots_match": false,
+   "alvin_roots_in_ours": true,
+   "ours_nroots": 4,
+   "coxiter": {},
+   "ok": false,
+   "timeout_s": 3600
+  },
+  {
+   "d": [
+    1,
+    2
+   ],
+   "ours": "reflective",
+   "alvin_ended": true,
+   "alvin_timed_out": false,
+   "alvin_says_nonreflective": false,
+   "alvin_signature": [
+    2,
+    1
+   ],
+   "alvin_form": "-1 - 2 * T(3), 1, 1",
+   "alvin_nroots": 4,
+   "roots_match": true,
+   "alvin_roots_in_ours": true,
+   "ours_nroots": 4,
+   "coxiter": {
+    "cocompact": "yes",
+    "finite_covolume": "yes"
+   },
+   "ok": true
+  },
+  {
+   "d": [
+    -4,
+    3
+   ],
+   "ours": "reflective",
+   "alvin_ended": true,
+   "alvin_timed_out": false,
+   "alvin_says_nonreflective": false,
+   "alvin_signature": [
+    2,
+    1
+   ],
+   "alvin_form": "4 - 3 * T(3), 1, 1",
+   "alvin_nroots": 8,
+   "roots_match": true,
+   "alvin_roots_in_ours": true,
+   "ours_nroots": 8,
+   "coxiter": {
+    "cocompact": "yes",
+    "finite_covolume": "yes"
+   },
+   "ok": true
+  },
+  {
+   "d": [
+    4,
+    3
+   ],
+   "ours": "reflective",
+   "alvin_ended": false,
+   "alvin_timed_out": true,
+   "alvin_says_nonreflective": false,
+   "alvin_signature": [
+    2,
+    1
+   ],
+   "alvin_form": "-4 - 3 * T(3), 1, 1",
+   "alvin_nroots": 2,
+   "roots_match": false,
+   "alvin_roots_in_ours": true,
+   "ours_nroots": 8,
+   "coxiter": {},
+   "ok": false,
+   "timeout_s": 3600
+  },
+  {
+   "d": [
+    -2,
+    3
+   ],
+   "ours": "reflective",
+   "alvin_ended": false,
+   "alvin_timed_out": true,
+   "alvin_says_nonreflective": false,
+   "alvin_signature": [
+    2,
+    1
+   ],
+   "alvin_form": "2 - 3 * T(3), 1, 1",
+   "alvin_nroots": 2,
+   "roots_match": false,
+   "alvin_roots_in_ours": true,
+   "ours_nroots": 14,
+   "coxiter": {},
+   "ok": false,
+   "timeout_s": 3600
+  },
+  {
+   "d": [
+    2,
+    3
+   ],
+   "ours": "nonreflective",
+   "alvin_ended": false,
+   "alvin_timed_out": true,
+   "alvin_says_nonreflective": false,
+   "alvin_signature": [
+    2,
+    1
+   ],
+   "alvin_form": "-2 - 3 * T(3), 1, 1",
+   "alvin_nroots": 11,
+   "ok": true
+  },
+  {
+   "d": [
+    -5,
+    4
+   ],
+   "ours": "reflective",
+   "alvin_ended": true,
+   "alvin_timed_out": false,
+   "alvin_says_nonreflective": false,
+   "alvin_signature": [
+    2,
+    1
+   ],
+   "alvin_form": "5 - 4 * T(3), 1, 1",
+   "alvin_nroots": 6,
+   "roots_match": true,
+   "alvin_roots_in_ours": true,
+   "ours_nroots": 6,
+   "coxiter": {
+    "cocompact": "yes",
+    "finite_covolume": "yes"
+   },
+   "ok": true
+  },
+  {
+   "d": [
+    5,
+    4
+   ],
+   "ours": "reflective",
+   "alvin_ended": false,
+   "alvin_timed_out": true,
+   "alvin_says_nonreflective": false,
+   "alvin_signature": [
+    2,
+    1
+   ],
+   "alvin_form": "-5 - 4 * T(3), 1, 1",
+   "alvin_nroots": 2,
+   "roots_match": false,
+   "alvin_roots_in_ours": true,
+   "ours_nroots": 6,
+   "coxiter": {},
+   "ok": false,
+   "timeout_s": 3600
+  },
+  {
+   "d": [
+    -1,
+    3
+   ],
+   "ours": "nonreflective",
+   "alvin_ended": false,
+   "alvin_timed_out": true,
+   "alvin_says_nonreflective": false,
+   "alvin_signature": [
+    2,
+    1
+   ],
+   "alvin_form": "1 - 3 * T(3), 1, 1",
+   "alvin_nroots": 12,
+   "ok": true
+  },
+  {
+   "d": [
+    1,
+    3
+   ],
+   "ours": "nonreflective",
+   "alvin_ended": false,
+   "alvin_timed_out": true,
+   "alvin_says_nonreflective": false,
+   "alvin_signature": [
+    2,
+    1
+   ],
+   "alvin_form": "-1 - 3 * T(3), 1, 1",
+   "alvin_nroots": 16,
+   "ok": true
+  },
+  {
+   "d": [
+    -7,
+    5
+   ],
+   "ours": "nonreflective",
+   "alvin_ended": false,
+   "alvin_timed_out": true,
+   "alvin_says_nonreflective": false,
+   "alvin_signature": [
+    2,
+    1
+   ],
+   "alvin_form": "7 - 5 * T(3), 1, 1",
+   "alvin_nroots": 16,
+   "ok": true
+  },
+  {
+   "d": [
+    7,
+    5
+   ],
+   "ours": "nonreflective",
+   "alvin_ended": false,
+   "alvin_timed_out": true,
+   "alvin_says_nonreflective": false,
+   "alvin_signature": [
+    2,
+    1
+   ],
+   "alvin_form": "-7 - 5 * T(3), 1, 1",
+   "alvin_nroots": 12,
+   "ok": true
+  },
+  {
+   "d": [
+    -3,
+    4
+   ],
+   "ours": "reflective",
+   "alvin_ended": true,
+   "alvin_timed_out": false,
+   "alvin_says_nonreflective": false,
+   "alvin_signature": [
+    2,
+    1
+   ],
+   "alvin_form": "3 - 4 * T(3), 1, 1",
+   "alvin_nroots": 5,
+   "roots_match": true,
+   "alvin_roots_in_ours": true,
+   "ours_nroots": 5,
+   "coxiter": {
+    "cocompact": "yes",
+    "finite_covolume": "yes"
+   },
+   "ok": true
+  },
+  {
+   "d": [
+    3,
+    4
+   ],
+   "ours": "reflective",
+   "alvin_ended": true,
+   "alvin_timed_out": false,
+   "alvin_says_nonreflective": false,
+   "alvin_signature": [
+    2,
+    1
+   ],
+   "alvin_form": "-3 - 4 * T(3), 1, 1",
+   "alvin_nroots": 5,
+   "roots_match": true,
+   "alvin_roots_in_ours": true,
+   "ours_nroots": 5,
+   "coxiter": {
+    "cocompact": "yes",
+    "finite_covolume": "yes"
+   },
+   "ok": true
+  },
+  {
+   "d": [
+    -6,
+    5
+   ],
+   "ours": "reflective",
+   "alvin_ended": true,
+   "alvin_timed_out": false,
+   "alvin_says_nonreflective": false,
+   "alvin_signature": [
+    2,
+    1
+   ],
+   "alvin_form": "6 - 5 * T(3), 1, 1",
+   "alvin_nroots": 10,
+   "roots_match": true,
+   "alvin_roots_in_ours": true,
+   "ours_nroots": 10,
+   "coxiter": {
+    "cocompact": "yes",
+    "finite_covolume": "yes"
+   },
+   "ok": true
+  },
+  {
+   "d": [
+    6,
+    5
+   ],
+   "ours": "reflective",
+   "alvin_ended": true,
+   "alvin_timed_out": false,
+   "alvin_says_nonreflective": false,
+   "alvin_signature": [
+    2,
+    1
+   ],
+   "alvin_form": "-6 - 5 * T(3), 1, 1",
+   "alvin_nroots": 7,
+   "roots_match": true,
+   "alvin_roots_in_ours": true,
+   "ours_nroots": 7,
+   "coxiter": {
+    "cocompact": "yes",
+    "finite_covolume": "yes"
+   },
+   "ok": true
+  },
+  {
+   "d": [
+    -1,
+    4
+   ],
+   "ours": "nonreflective",
+   "alvin_ended": false,
+   "alvin_timed_out": true,
+   "alvin_says_nonreflective": false,
+   "alvin_signature": [
+    2,
+    1
+   ],
+   "alvin_form": "1 - 4 * T(3), 1, 1",
+   "alvin_nroots": 2,
+   "ok": true
+  },
+  {
+   "d": [
+    1,
+    4
+   ],
+   "ours": "nonreflective",
+   "alvin_ended": false,
+   "alvin_timed_out": true,
+   "alvin_says_nonreflective": false,
+   "alvin_signature": [
+    2,
+    1
+   ],
+   "alvin_form": "-1 - 4 * T(3), 1, 1",
+   "alvin_nroots": 13,
+   "ok": true
+  },
+  {
+   "d": [
+    -10,
+    7
+   ],
+   "ours": "nonreflective",
+   "alvin_ended": false,
+   "alvin_timed_out": true,
+   "alvin_says_nonreflective": false,
+   "alvin_signature": [
+    2,
+    1
+   ],
+   "alvin_form": "10 - 7 * T(3), 1, 1",
+   "alvin_nroots": 16,
+   "ok": true
+  },
+  {
+   "d": [
+    10,
+    7
+   ],
+   "ours": "nonreflective",
+   "alvin_ended": false,
+   "alvin_timed_out": true,
+   "alvin_says_nonreflective": false,
+   "alvin_signature": [
+    2,
+    1
+   ],
+   "alvin_form": "-10 - 7 * T(3), 1, 1",
+   "alvin_nroots": 2,
+   "ok": true
+  },
+  {
+   "d": [
+    -5,
+    5
+   ],
+   "ours": "nonreflective",
+   "alvin_ended": false,
+   "alvin_timed_out": true,
+   "alvin_says_nonreflective": false,
+   "alvin_signature": [
+    2,
+    1
+   ],
+   "alvin_form": "5 - 5 * T(3), 1, 1",
+   "alvin_nroots": 13,
+   "ok": true
+  },
+  {
+   "d": [
+    5,
+    5
+   ],
+   "ours": "nonreflective",
+   "alvin_ended": false,
+   "alvin_timed_out": true,
+   "alvin_says_nonreflective": false,
+   "alvin_signature": [
+    2,
+    1
+   ],
+   "alvin_form": "-5 - 5 * T(3), 1, 1",
+   "alvin_nroots": 14,
+   "ok": true
+  },
+  {
+   "d": [
+    -4,
+    5
+   ],
+   "ours": "nonreflective",
+   "alvin_ended": false,
+   "alvin_timed_out": true,
+   "alvin_says_nonreflective": false,
+   "alvin_signature": [
+    2,
+    1
+   ],
+   "alvin_form": "4 - 5 * T(3), 1, 1",
+   "alvin_nroots": 2,
+   "ok": true
+  },
+  {
+   "d": [
+    4,
+    5
+   ],
+   "ours": "nonreflective",
+   "alvin_ended": false,
+   "alvin_timed_out": true,
+   "alvin_says_nonreflective": false,
+   "alvin_signature": [
+    2,
+    1
+   ],
+   "alvin_form": "-4 - 5 * T(3), 1, 1",
+   "alvin_nroots": 16,
+   "ok": true
+  },
+  {
+   "d": [
+    -7,
+    6
+   ],
+   "ours": "nonreflective",
+   "alvin_ended": false,
+   "alvin_timed_out": true,
+   "alvin_says_nonreflective": false,
+   "alvin_signature": [
+    2,
+    1
+   ],
+   "alvin_form": "7 - 6 * T(3), 1, 1",
+   "alvin_nroots": 12,
+   "ok": true
+  },
+  {
+   "d": [
+    7,
+    6
+   ],
+   "ours": "nonreflective",
+   "alvin_ended": false,
+   "alvin_timed_out": true,
+   "alvin_says_nonreflective": false,
+   "alvin_signature": [
+    2,
+    1
+   ],
+   "alvin_form": "-7 - 6 * T(3), 1, 1",
+   "alvin_nroots": 2,
+   "ok": true
+  },
+  {
+   "d": [
+    -3,
+    5
+   ],
+   "ours": "reflective",
+   "alvin_ended": true,
+   "alvin_timed_out": false,
+   "alvin_says_nonreflective": false,
+   "alvin_signature": [
+    2,
+    1
+   ],
+   "alvin_form": "3 - 5 * T(3), 1, 1",
+   "alvin_nroots": 8,
+   "roots_match": true,
+   "alvin_roots_in_ours": true,
+   "ours_nroots": 8,
+   "coxiter": {
+    "cocompact": "yes",
+    "finite_covolume": "yes"
+   },
+   "ok": true
+  },
+  {
+   "d": [
+    3,
+    5
+   ],
+   "ours": "reflective",
+   "alvin_ended": false,
+   "alvin_timed_out": true,
+   "alvin_says_nonreflective": false,
+   "alvin_signature": [
+    2,
+    1
+   ],
+   "alvin_form": "-3 - 5 * T(3), 1, 1",
+   "alvin_nroots": 2,
+   "roots_match": false,
+   "alvin_roots_in_ours": true,
+   "ours_nroots": 8,
+   "coxiter": {},
+   "ok": false,
+   "timeout_s": 3600
+  },
+  {
+   "d": [
+    -9,
+    7
+   ],
+   "ours": "reflective",
+   "alvin_ended": false,
+   "alvin_timed_out": true,
+   "alvin_says_nonreflective": false,
+   "alvin_signature": [
+    2,
+    1
+   ],
+   "alvin_form": "9 - 7 * T(3), 1, 1",
+   "alvin_nroots": 2,
+   "roots_match": false,
+   "alvin_roots_in_ours": true,
+   "ours_nroots": 8,
+   "coxiter": {},
+   "ok": false,
+   "timeout_s": 3600
+  },
+  {
+   "d": [
+    9,
+    7
+   ],
+   "ours": "reflective",
+   "alvin_ended": true,
+   "alvin_timed_out": false,
+   "alvin_says_nonreflective": false,
+   "alvin_signature": [
+    2,
+    1
+   ],
+   "alvin_form": "-9 - 7 * T(3), 1, 1",
+   "alvin_nroots": 8,
+   "roots_match": true,
+   "alvin_roots_in_ours": true,
+   "ours_nroots": 8,
+   "coxiter": {
+    "cocompact": "yes",
+    "finite_covolume": "yes"
+   },
+   "ok": true
+  },
+  {
+   "d": [
+    -2,
+    5
+   ],
+   "ours": "nonreflective",
+   "alvin_ended": false,
+   "alvin_timed_out": true,
+   "alvin_says_nonreflective": false,
+   "alvin_signature": [
+    2,
+    1
+   ],
+   "alvin_form": "2 - 5 * T(3), 1, 1",
+   "alvin_nroots": 2,
+   "ok": true
+  },
+  {
+   "d": [
+    2,
+    5
+   ],
+   "ours": "nonreflective",
+   "alvin_ended": false,
+   "alvin_timed_out": true,
+   "alvin_says_nonreflective": false,
+   "alvin_signature": [
+    2,
+    1
+   ],
+   "alvin_form": "-2 - 5 * T(3), 1, 1",
+   "alvin_nroots": 26,
+   "ok": true
+  },
+  {
+   "d": [
+    -11,
+    8
+   ],
+   "ours": "nonreflective",
+   "alvin_ended": false,
+   "alvin_timed_out": true,
+   "alvin_says_nonreflective": false,
+   "alvin_signature": [
+    2,
+    1
+   ],
+   "alvin_form": "11 - 8 * T(3), 1, 1",
+   "alvin_nroots": 12,
+   "ok": true
+  },
+  {
+   "d": [
+    11,
+    8
+   ],
+   "ours": "nonreflective",
+   "alvin_ended": false,
+   "alvin_timed_out": true,
+   "alvin_says_nonreflective": false,
+   "alvin_signature": [
+    2,
+    1
+   ],
+   "alvin_form": "-11 - 8 * T(3), 1, 1",
+   "alvin_nroots": 2,
+   "ok": true
+  },
+  {
+   "d": [
+    -1,
+    5
+   ],
+   "ours": "nonreflective",
+   "alvin_ended": false,
+   "alvin_timed_out": true,
+   "alvin_says_nonreflective": false,
+   "alvin_signature": [
+    2,
+    1
+   ],
+   "alvin_form": "1 - 5 * T(3), 1, 1",
+   "alvin_nroots": 12,
+   "ok": true
+  },
+  {
+   "d": [
+    1,
+    5
+   ],
+   "ours": "nonreflective",
+   "alvin_ended": false,
+   "alvin_timed_out": true,
+   "alvin_says_nonreflective": false,
+   "alvin_signature": [
+    2,
+    1
+   ],
+   "alvin_form": "-1 - 5 * T(3), 1, 1",
+   "alvin_nroots": 17,
+   "ok": true
+  },
+  {
+   "d": [
+    -13,
+    9
+   ],
+   "ours": "nonreflective",
+   "alvin_ended": false,
+   "alvin_timed_out": true,
+   "alvin_says_nonreflective": false,
+   "alvin_signature": [
+    2,
+    1
+   ],
+   "alvin_form": "13 - 9 * T(3), 1, 1",
+   "alvin_nroots": 18,
+   "ok": true
+  },
+  {
+   "d": [
+    13,
+    9
+   ],
+   "ours": "nonreflective",
+   "alvin_ended": false,
+   "alvin_timed_out": true,
+   "alvin_says_nonreflective": false,
+   "alvin_signature": [
+    2,
+    1
+   ],
+   "alvin_form": "-13 - 9 * T(3), 1, 1",
+   "alvin_nroots": 12,
+   "ok": true
+  },
+  {
+   "d": [
+    0,
+    5
+   ],
+   "ours": "nonreflective",
+   "alvin_ended": false,
+   "alvin_timed_out": true,
+   "alvin_says_nonreflective": false,
+   "alvin_signature": [
+    2,
+    1
+   ],
+   "alvin_form": "-5 * T(3), 1, 1",
+   "alvin_nroots": 17,
+   "ok": true
+  },
+  {
+   "d": [
+    -15,
+    10
+   ],
+   "ours": "nonreflective",
+   "alvin_ended": false,
+   "alvin_timed_out": true,
+   "alvin_says_nonreflective": false,
+   "alvin_signature": [
+    2,
+    1
+   ],
+   "alvin_form": "15 - 10 * T(3), 1, 1",
+   "alvin_nroots": 10,
+   "ok": true
+  },
+  {
+   "d": [
+    -5,
+    6
+   ],
+   "ours": "nonreflective",
+   "alvin_ended": false,
+   "alvin_timed_out": true,
+   "alvin_says_nonreflective": false,
+   "alvin_signature": [
+    2,
+    1
+   ],
+   "alvin_form": "5 - 6 * T(3), 1, 1",
+   "alvin_nroots": 2,
+   "ok": true
+  },
+  {
+   "d": [
+    5,
+    6
+   ],
+   "ours": "nonreflective",
+   "alvin_ended": false,
+   "alvin_timed_out": true,
+   "alvin_says_nonreflective": false,
+   "alvin_signature": [
+    2,
+    1
+   ],
+   "alvin_form": "-5 - 6 * T(3), 1, 1",
+   "alvin_nroots": 12,
+   "ok": true
+  },
+  {
+   "d": [
+    -8,
+    7
+   ],
+   "ours": "nonreflective",
+   "alvin_ended": false,
+   "alvin_timed_out": true,
+   "alvin_says_nonreflective": false,
+   "alvin_signature": [
+    2,
+    1
+   ],
+   "alvin_form": "8 - 7 * T(3), 1, 1",
+   "alvin_nroots": 18,
+   "ok": true
+  },
+  {
+   "d": [
+    8,
+    7
+   ],
+   "ours": "nonreflective",
+   "alvin_ended": false,
+   "alvin_timed_out": true,
+   "alvin_says_nonreflective": false,
+   "alvin_signature": [
+    2,
+    1
+   ],
+   "alvin_form": "-8 - 7 * T(3), 1, 1",
+   "alvin_nroots": 2,
+   "ok": true
+  },
+  {
+   "d": [
+    -7,
+    7
+   ],
+   "ours": "nonreflective",
+   "alvin_ended": false,
+   "alvin_timed_out": true,
+   "alvin_says_nonreflective": false,
+   "alvin_signature": [
+    2,
+    1
+   ],
+   "alvin_form": "7 - 7 * T(3), 1, 1",
+   "alvin_nroots": 14,
+   "ok": true
+  },
+  {
+   "d": [
+    7,
+    7
+   ],
+   "ours": "nonreflective",
+   "alvin_ended": false,
+   "alvin_timed_out": true,
+   "alvin_says_nonreflective": false,
+   "alvin_signature": [
+    2,
+    1
+   ],
+   "alvin_form": "-7 - 7 * T(3), 1, 1",
+   "alvin_nroots": 13,
+   "ok": true
+  },
+  {
+   "d": [
+    -1,
+    6
+   ],
+   "ours": "nonreflective",
+   "alvin_ended": false,
+   "alvin_timed_out": true,
+   "alvin_says_nonreflective": false,
+   "alvin_signature": [
+    2,
+    1
+   ],
+   "alvin_form": "1 - 6 * T(3), 1, 1",
+   "alvin_nroots": 2,
+   "ok": true
+  },
+  {
+   "d": [
+    1,
+    6
+   ],
+   "ours": "nonreflective",
+   "alvin_ended": false,
+   "alvin_timed_out": true,
+   "alvin_says_nonreflective": false,
+   "alvin_signature": [
+    2,
+    1
+   ],
+   "alvin_form": "-1 - 6 * T(3), 1, 1",
+   "alvin_nroots": 13,
+   "ok": true
+  },
+  {
+   "d": [
+    -16,
+    11
+   ],
+   "ours": "nonreflective",
+   "alvin_ended": false,
+   "alvin_timed_out": true,
+   "alvin_says_nonreflective": false,
+   "alvin_signature": [
+    2,
+    1
+   ],
+   "alvin_form": "16 - 11 * T(3), 1, 1",
+   "alvin_nroots": 8,
+   "ok": true
+  },
+  {
+   "d": [
+    16,
+    11
+   ],
+   "ours": "nonreflective",
+   "alvin_ended": false,
+   "alvin_timed_out": true,
+   "alvin_says_nonreflective": false,
+   "alvin_signature": [
+    2,
+    1
+   ],
+   "alvin_form": "-16 - 11 * T(3), 1, 1",
+   "alvin_nroots": 2,
+   "ok": true
+  },
+  {
+   "d": [
+    -6,
+    7
+   ],
+   "ours": "nonreflective",
+   "alvin_ended": false,
+   "alvin_timed_out": true,
+   "alvin_says_nonreflective": false,
+   "alvin_signature": [
+    2,
+    1
+   ],
+   "alvin_form": "6 - 7 * T(3), 1, 1",
+   "alvin_nroots": 18,
+   "ok": true
+  },
+  {
+   "d": [
+    6,
+    7
+   ],
+   "ours": "nonreflective",
+   "alvin_ended": false,
+   "alvin_timed_out": true,
+   "alvin_says_nonreflective": false,
+   "alvin_signature": [
+    2,
+    1
+   ],
+   "alvin_form": "-6 - 7 * T(3), 1, 1",
+   "alvin_nroots": 22,
+   "ok": true
+  },
+  {
+   "d": [
+    -9,
+    8
+   ],
+   "ours": "reflective",
+   "alvin_ended": true,
+   "alvin_timed_out": false,
+   "alvin_says_nonreflective": false,
+   "alvin_signature": [
+    2,
+    1
+   ],
+   "alvin_form": "9 - 8 * T(3), 1, 1",
+   "alvin_nroots": 14,
+   "roots_match": true,
+   "alvin_roots_in_ours": true,
+   "ours_nroots": 14,
+   "coxiter": {
+    "cocompact": "yes",
+    "finite_covolume": "yes"
+   },
+   "ok": true,
+   "timeout_s": 3600
+  },
+  {
+   "d": [
+    9,
+    8
+   ],
+   "ours": "reflective",
+   "alvin_ended": true,
+   "alvin_timed_out": false,
+   "alvin_says_nonreflective": false,
+   "alvin_signature": [
+    2,
+    1
+   ],
+   "alvin_form": "-9 - 8 * T(3), 1, 1",
+   "alvin_nroots": 14,
+   "roots_match": true,
+   "alvin_roots_in_ours": true,
+   "ours_nroots": 14,
+   "coxiter": {
+    "cocompact": "yes",
+    "finite_covolume": "yes"
+   },
+   "ok": true
+  },
+  {
+   "d": [
+    -5,
+    7
+   ],
+   "ours": "nonreflective",
+   "alvin_ended": false,
+   "alvin_timed_out": true,
+   "alvin_says_nonreflective": false,
+   "alvin_signature": [
+    2,
+    1
+   ],
+   "alvin_form": "5 - 7 * T(3), 1, 1",
+   "alvin_nroots": 15,
+   "ok": true
+  },
+  {
+   "d": [
+    5,
+    7
+   ],
+   "ours": "nonreflective",
+   "alvin_ended": false,
+   "alvin_timed_out": true,
+   "alvin_says_nonreflective": false,
+   "alvin_signature": [
+    2,
+    1
+   ],
+   "alvin_form": "-5 - 7 * T(3), 1, 1",
+   "alvin_nroots": 17,
+   "ok": true
+  },
+  {
+   "d": [
+    -11,
+    9
+   ],
+   "ours": "nonreflective",
+   "alvin_ended": false,
+   "alvin_timed_out": true,
+   "alvin_says_nonreflective": false,
+   "alvin_signature": [
+    2,
+    1
+   ],
+   "alvin_form": "11 - 9 * T(3), 1, 1",
+   "alvin_nroots": 17,
+   "ok": true
+  },
+  {
+   "d": [
+    11,
+    9
+   ],
+   "ours": "nonreflective",
+   "alvin_ended": false,
+   "alvin_timed_out": true,
+   "alvin_says_nonreflective": false,
+   "alvin_signature": [
+    2,
+    1
+   ],
+   "alvin_form": "-11 - 9 * T(3), 1, 1",
+   "alvin_nroots": 15,
+   "ok": true
+  },
+  {
+   "d": [
+    -4,
+    7
+   ],
+   "ours": "nonreflective",
+   "alvin_ended": false,
+   "alvin_timed_out": true,
+   "alvin_says_nonreflective": false,
+   "alvin_signature": [
+    2,
+    1
+   ],
+   "alvin_form": "4 - 7 * T(3), 1, 1",
+   "alvin_nroots": 2,
+   "ok": true
+  },
+  {
+   "d": [
+    4,
+    7
+   ],
+   "ours": "nonreflective",
+   "alvin_ended": false,
+   "alvin_timed_out": true,
+   "alvin_says_nonreflective": false,
+   "alvin_signature": [
+    2,
+    1
+   ],
+   "alvin_form": "-4 - 7 * T(3), 1, 1",
+   "alvin_nroots": 10,
+   "ok": true
+  },
+  {
+   "d": [
+    -13,
+    10
+   ],
+   "ours": "nonreflective",
+   "alvin_ended": false,
+   "alvin_timed_out": true,
+   "alvin_says_nonreflective": false,
+   "alvin_signature": [
+    2,
+    1
+   ],
+   "alvin_form": "13 - 10 * T(3), 1, 1",
+   "alvin_nroots": 18,
+   "ok": true
+  },
+  {
+   "d": [
+    13,
+    10
+   ],
+   "ours": "nonreflective",
+   "alvin_ended": false,
+   "alvin_timed_out": true,
+   "alvin_says_nonreflective": false,
+   "alvin_signature": [
+    2,
+    1
+   ],
+   "alvin_form": "-13 - 10 * T(3), 1, 1",
+   "alvin_nroots": 2,
+   "ok": true
+  },
+  {
+   "d": [
+    -3,
+    7
+   ],
+   "ours": "nonreflective",
+   "alvin_ended": false,
+   "alvin_timed_out": true,
+   "alvin_says_nonreflective": false,
+   "alvin_signature": [
+    2,
+    1
+   ],
+   "alvin_form": "3 - 7 * T(3), 1, 1",
+   "alvin_nroots": 17,
+   "ok": true
+  },
+  {
+   "d": [
+    3,
+    7
+   ],
+   "ours": "nonreflective",
+   "alvin_ended": false,
+   "alvin_timed_out": true,
+   "alvin_says_nonreflective": false,
+   "alvin_signature": [
+    2,
+    1
+   ],
+   "alvin_form": "-3 - 7 * T(3), 1, 1",
+   "alvin_nroots": 2,
+   "ok": true
+  },
+  {
+   "d": [
+    -15,
+    11
+   ],
+   "ours": "nonreflective",
+   "alvin_ended": false,
+   "alvin_timed_out": true,
+   "alvin_says_nonreflective": false,
+   "alvin_signature": [
+    2,
+    1
+   ],
+   "alvin_form": "15 - 11 * T(3), 1, 1",
+   "alvin_nroots": 2,
+   "ok": true
+  },
+  {
+   "d": [
+    15,
+    11
+   ],
+   "ours": "nonreflective",
+   "alvin_ended": false,
+   "alvin_timed_out": true,
+   "alvin_says_nonreflective": false,
+   "alvin_signature": [
+    2,
+    1
+   ],
+   "alvin_form": "-15 - 11 * T(3), 1, 1",
+   "alvin_nroots": 19,
+   "ok": true
+  },
+  {
+   "d": [
+    -2,
+    7
+   ],
+   "ours": "nonreflective",
+   "alvin_ended": false,
+   "alvin_timed_out": true,
+   "alvin_says_nonreflective": false,
+   "alvin_signature": [
+    2,
+    1
+   ],
+   "alvin_form": "2 - 7 * T(3), 1, 1",
+   "alvin_nroots": 9,
+   "ok": true
+  },
+  {
+   "d": [
+    2,
+    7
+   ],
+   "ours": "nonreflective",
+   "alvin_ended": false,
+   "alvin_timed_out": true,
+   "alvin_says_nonreflective": false,
+   "alvin_signature": [
+    2,
+    1
+   ],
+   "alvin_form": "-2 - 7 * T(3), 1, 1",
+   "alvin_nroots": 2,
+   "ok": true
+  },
+  {
+   "d": [
+    -7,
+    8
+   ],
+   "ours": "nonreflective",
+   "alvin_ended": false,
+   "alvin_timed_out": true,
+   "alvin_says_nonreflective": false,
+   "alvin_signature": [
+    2,
+    1
+   ],
+   "alvin_form": "7 - 8 * T(3), 1, 1",
+   "alvin_nroots": 12,
+   "ok": true
+  },
+  {
+   "d": [
+    7,
+    8
+   ],
+   "ours": "nonreflective",
+   "alvin_ended": false,
+   "alvin_timed_out": true,
+   "alvin_says_nonreflective": false,
+   "alvin_signature": [
+    2,
+    1
+   ],
+   "alvin_form": "-7 - 8 * T(3), 1, 1",
+   "alvin_nroots": 2,
+   "ok": true
+  },
+  {
+   "d": [
+    -10,
+    9
+   ],
+   "ours": "nonreflective",
+   "alvin_ended": false,
+   "alvin_timed_out": true,
+   "alvin_says_nonreflective": false,
+   "alvin_signature": [
+    2,
+    1
+   ],
+   "alvin_form": "10 - 9 * T(3), 1, 1",
+   "alvin_nroots": 2,
+   "ok": true
+  },
+  {
+   "d": [
+    10,
+    9
+   ],
+   "ours": "nonreflective",
+   "alvin_ended": false,
+   "alvin_timed_out": true,
+   "alvin_says_nonreflective": false,
+   "alvin_signature": [
+    2,
+    1
+   ],
+   "alvin_form": "-10 - 9 * T(3), 1, 1",
+   "alvin_nroots": 25,
+   "ok": true
+  },
+  {
+   "d": [
+    -17,
+    12
+   ],
+   "ours": "nonreflective",
+   "alvin_ended": false,
+   "alvin_timed_out": true,
+   "alvin_says_nonreflective": false,
+   "alvin_signature": [
+    2,
+    1
+   ],
+   "alvin_form": "17 - 12 * T(3), 1, 1",
+   "alvin_nroots": 2,
+   "ok": true
+  },
+  {
+   "d": [
+    17,
+    12
+   ],
+   "ours": "nonreflective",
+   "alvin_ended": false,
+   "alvin_timed_out": true,
+   "alvin_says_nonreflective": false,
+   "alvin_signature": [
+    2,
+    1
+   ],
+   "alvin_form": "-17 - 12 * T(3), 1, 1",
+   "alvin_nroots": 14,
+   "ok": true
+  },
+  {
+   "d": [
+    -1,
+    7
+   ],
+   "ours": "nonreflective",
+   "alvin_ended": false,
+   "alvin_timed_out": true,
+   "alvin_says_nonreflective": false,
+   "alvin_signature": [
+    2,
+    1
+   ],
+   "alvin_form": "1 - 7 * T(3), 1, 1",
+   "alvin_nroots": 11,
+   "ok": true
+  },
+  {
+   "d": [
+    1,
+    7
+   ],
+   "ours": "nonreflective",
+   "alvin_ended": false,
+   "alvin_timed_out": true,
+   "alvin_says_nonreflective": false,
+   "alvin_signature": [
+    2,
+    1
+   ],
+   "alvin_form": "-1 - 7 * T(3), 1, 1",
+   "alvin_nroots": 15,
+   "ok": true
+  },
+  {
+   "d": [
+    -19,
+    13
+   ],
+   "ours": "nonreflective",
+   "alvin_ended": false,
+   "alvin_timed_out": true,
+   "alvin_says_nonreflective": false,
+   "alvin_signature": [
+    2,
+    1
+   ],
+   "alvin_form": "19 - 13 * T(3), 1, 1",
+   "alvin_nroots": 15,
+   "ok": true
+  },
+  {
+   "d": [
+    19,
+    13
+   ],
+   "ours": "nonreflective",
+   "alvin_ended": false,
+   "alvin_timed_out": true,
+   "alvin_says_nonreflective": false,
+   "alvin_signature": [
+    2,
+    1
+   ],
+   "alvin_form": "-19 - 13 * T(3), 1, 1",
+   "alvin_nroots": 13,
+   "ok": true
+  },
+  {
+   "d": [
+    0,
+    7
+   ],
+   "ours": "nonreflective",
+   "alvin_ended": false,
+   "alvin_timed_out": true,
+   "alvin_says_nonreflective": false,
+   "alvin_signature": [
+    2,
+    1
+   ],
+   "alvin_form": "-7 * T(3), 1, 1",
+   "alvin_nroots": 20,
+   "ok": true
+  },
+  {
+   "d": [
+    -21,
+    14
+   ],
+   "ours": "reflective",
+   "alvin_ended": true,
+   "alvin_timed_out": false,
+   "alvin_says_nonreflective": false,
+   "alvin_signature": [
+    2,
+    1
+   ],
+   "alvin_form": "21 - 14 * T(3), 1, 1",
+   "alvin_nroots": 18,
+   "roots_match": true,
+   "alvin_roots_in_ours": true,
+   "ours_nroots": 18,
+   "coxiter": {
+    "cocompact": "yes",
+    "finite_covolume": "yes"
+   },
+   "ok": true,
+   "timeout_s": 3600
+  },
+  {
+   "d": [
+    -5,
+    8
+   ],
+   "ours": "nonreflective",
+   "alvin_ended": false,
+   "alvin_timed_out": true,
+   "alvin_says_nonreflective": false,
+   "alvin_signature": [
+    2,
+    1
+   ],
+   "alvin_form": "5 - 8 * T(3), 1, 1",
+   "alvin_nroots": 2,
+   "ok": true
+  },
+  {
+   "d": [
+    5,
+    8
+   ],
+   "ours": "nonreflective",
+   "alvin_ended": false,
+   "alvin_timed_out": true,
+   "alvin_says_nonreflective": false,
+   "alvin_signature": [
+    2,
+    1
+   ],
+   "alvin_form": "-5 - 8 * T(3), 1, 1",
+   "alvin_nroots": 21,
+   "ok": true
+  },
+  {
+   "d": [
+    -14,
+    11
+   ],
+   "ours": "nonreflective",
+   "alvin_ended": false,
+   "alvin_timed_out": true,
+   "alvin_says_nonreflective": false,
+   "alvin_signature": [
+    2,
+    1
+   ],
+   "alvin_form": "14 - 11 * T(3), 1, 1",
+   "alvin_nroots": 18,
+   "ok": true
+  },
+  {
+   "d": [
+    14,
+    11
+   ],
+   "ours": "nonreflective",
+   "alvin_ended": false,
+   "alvin_timed_out": true,
+   "alvin_says_nonreflective": false,
+   "alvin_signature": [
+    2,
+    1
+   ],
+   "alvin_form": "-14 - 11 * T(3), 1, 1",
+   "alvin_nroots": 2,
+   "ok": true
+  },
+  {
+   "d": [
+    -8,
+    9
+   ],
+   "ours": "nonreflective",
+   "alvin_ended": false,
+   "alvin_timed_out": true,
+   "alvin_says_nonreflective": false,
+   "alvin_signature": [
+    2,
+    1
+   ],
+   "alvin_form": "8 - 9 * T(3), 1, 1",
+   "alvin_nroots": 2,
+   "ok": true
+  },
+  {
+   "d": [
+    8,
+    9
+   ],
+   "ours": "nonreflective",
+   "alvin_ended": false,
+   "alvin_timed_out": true,
+   "alvin_says_nonreflective": false,
+   "alvin_signature": [
+    2,
+    1
+   ],
+   "alvin_form": "-8 - 9 * T(3), 1, 1",
+   "alvin_nroots": 22,
+   "ok": true
+  },
+  {
+   "d": [
+    -11,
+    10
+   ],
+   "ours": "nonreflective",
+   "alvin_ended": false,
+   "alvin_timed_out": true,
+   "alvin_says_nonreflective": false,
+   "alvin_signature": [
+    2,
+    1
+   ],
+   "alvin_form": "11 - 10 * T(3), 1, 1",
+   "alvin_nroots": 18,
+   "ok": true
+  },
+  {
+   "d": [
+    11,
+    10
+   ],
+   "ours": "nonreflective",
+   "alvin_ended": false,
+   "alvin_timed_out": true,
+   "alvin_says_nonreflective": false,
+   "alvin_signature": [
+    2,
+    1
+   ],
+   "alvin_form": "-11 - 10 * T(3), 1, 1",
+   "alvin_nroots": 2,
+   "ok": true
+  },
+  {
+   "d": [
+    -3,
+    8
+   ],
+   "ours": "nonreflective",
+   "alvin_ended": false,
+   "alvin_timed_out": true,
+   "alvin_says_nonreflective": false,
+   "alvin_signature": [
+    2,
+    1
+   ],
+   "alvin_form": "3 - 8 * T(3), 1, 1",
+   "alvin_nroots": 18,
+   "ok": true
+  },
+  {
+   "d": [
+    3,
+    8
+   ],
+   "ours": "nonreflective",
+   "alvin_ended": false,
+   "alvin_timed_out": true,
+   "alvin_says_nonreflective": false,
+   "alvin_signature": [
+    2,
+    1
+   ],
+   "alvin_form": "-3 - 8 * T(3), 1, 1",
+   "alvin_nroots": 13,
+   "ok": true
+  },
+  {
+   "d": [
+    -18,
+    13
+   ],
+   "ours": "nonreflective",
+   "alvin_ended": false,
+   "alvin_timed_out": true,
+   "alvin_says_nonreflective": false,
+   "alvin_signature": [
+    2,
+    1
+   ],
+   "alvin_form": "18 - 13 * T(3), 1, 1",
+   "alvin_nroots": 12,
+   "ok": true
+  },
+  {
+   "d": [
+    18,
+    13
+   ],
+   "ours": "nonreflective",
+   "alvin_ended": false,
+   "alvin_timed_out": true,
+   "alvin_says_nonreflective": false,
+   "alvin_signature": [
+    2,
+    1
+   ],
+   "alvin_form": "-18 - 13 * T(3), 1, 1",
+   "alvin_nroots": 16,
+   "ok": true
+  },
+  {
+   "d": [
+    -1,
+    8
+   ],
+   "ours": "nonreflective",
+   "alvin_ended": false,
+   "alvin_timed_out": true,
+   "alvin_says_nonreflective": false,
+   "alvin_signature": [
+    2,
+    1
+   ],
+   "alvin_form": "1 - 8 * T(3), 1, 1",
+   "alvin_nroots": 2,
+   "ok": true
+  },
+  {
+   "d": [
+    1,
+    8
+   ],
+   "ours": "nonreflective",
+   "alvin_ended": false,
+   "alvin_timed_out": true,
+   "alvin_says_nonreflective": false,
+   "alvin_signature": [
+    2,
+    1
+   ],
+   "alvin_form": "-1 - 8 * T(3), 1, 1",
+   "alvin_nroots": 16,
+   "ok": true
+  },
+  {
+   "d": [
+    -22,
+    15
+   ],
+   "ours": "nonreflective",
+   "alvin_ended": false,
+   "alvin_timed_out": true,
+   "alvin_says_nonreflective": false,
+   "alvin_signature": [
+    2,
+    1
+   ],
+   "alvin_form": "22 - 15 * T(3), 1, 1",
+   "alvin_nroots": 17,
+   "ok": true
+  },
+  {
+   "d": [
+    22,
+    15
+   ],
+   "ours": "nonreflective",
+   "alvin_ended": false,
+   "alvin_timed_out": true,
+   "alvin_says_nonreflective": false,
+   "alvin_signature": [
+    2,
+    1
+   ],
+   "alvin_form": "-22 - 15 * T(3), 1, 1",
+   "alvin_nroots": 2,
+   "ok": true
+  },
+  {
+   "d": [
+    -7,
+    9
+   ],
+   "ours": "nonreflective",
+   "alvin_ended": false,
+   "alvin_timed_out": true,
+   "alvin_says_nonreflective": false,
+   "alvin_signature": [
+    2,
+    1
+   ],
+   "alvin_form": "7 - 9 * T(3), 1, 1",
+   "alvin_nroots": 13,
+   "ok": true
+  },
+  {
+   "d": [
+    7,
+    9
+   ],
+   "ours": "nonreflective",
+   "alvin_ended": false,
+   "alvin_timed_out": true,
+   "alvin_says_nonreflective": false,
+   "alvin_signature": [
+    2,
+    1
+   ],
+   "alvin_form": "-7 - 9 * T(3), 1, 1",
+   "alvin_nroots": 15,
+   "ok": true
+  },
+  {
+   "d": [
+    -13,
+    11
+   ],
+   "ours": "nonreflective",
+   "alvin_ended": false,
+   "alvin_timed_out": true,
+   "alvin_says_nonreflective": false,
+   "alvin_signature": [
+    2,
+    1
+   ],
+   "alvin_form": "13 - 11 * T(3), 1, 1",
+   "alvin_nroots": 18,
+   "ok": true
+  },
+  {
+   "d": [
+    13,
+    11
+   ],
+   "ours": "nonreflective",
+   "alvin_ended": false,
+   "alvin_timed_out": true,
+   "alvin_says_nonreflective": false,
+   "alvin_signature": [
+    2,
+    1
+   ],
+   "alvin_form": "-13 - 11 * T(3), 1, 1",
+   "alvin_nroots": 13,
+   "ok": true
+  }
+ ]
+}

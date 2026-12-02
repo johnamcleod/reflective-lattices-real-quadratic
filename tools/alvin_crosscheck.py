@@ -23,7 +23,9 @@ from multiprocessing import Pool
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 ALVIN = ROOT / "tools/src/AlVin/build/alvin"
 COXITER = ROOT / "tools/src/CoxIter/build/coxiter"
-TIMEOUT = 60
+# Parsed at import time: Pool workers are spawned (macOS), re-import this module and would
+# not see a value set in main(). Before this fix every Pool run used the default of 60 s.
+TIMEOUT = int(next((a for a in sys.argv[1:] if a.isdigit()), 60))
 D = int(next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--D=")), 5))
 JOBS = int(next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--jobs=")), 8))
 # AlVin's T(d) is the generator w of O = Z[w] in our profiles (phi for d = 5,
@@ -181,11 +183,6 @@ def check(rec):
     return res
 
 def main():
-    global TIMEOUT
-    nums = [a for a in sys.argv[1:] if a.isdigit()]
-    _ = D
-    if nums:
-        TIMEOUT = int(nums[0])
     assert ALVIN.exists() and COXITER.exists(), "run tools/build_alvin.sh first"
     recs = json.load(open(ROOT / f"data/diagonal_{D}.json"))["b"]
     outp = ROOT / f"data/alvin_crosscheck_{D}.json"
