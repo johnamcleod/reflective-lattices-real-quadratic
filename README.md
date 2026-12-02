@@ -170,6 +170,41 @@ Section numbers are those of the current manuscript.
   - This repository.
   - AlVin and CoxIter are built from the pinned upstream commits in [`tools/AlVin.commit`](tools/AlVin.commit) and [`tools/CoxIter.commit`](tools/CoxIter.commit), by [`tools/build_alvin.sh`](tools/build_alvin.sh), with the port and fix in [`tools/patches/port_alvin.py`](tools/patches/port_alvin.py).
 
+## Paper 1: material moved to the repository (referee report 3)
+
+Paper 1 (`../reflect-zphi-paper/paper1-general`) was shortened after its third referee report. These details are no longer in the paper; they are recorded here.
+
+- **Full class lists (supplementary data).** [`data/supplement/zphi_classes.tex`](data/supplement/zphi_classes.tex) (144 classes over ℤ[φ]) and [`data/supplement/zsqrt13_classes.tex`](data/supplement/zsqrt13_classes.tex) (39 over ℤ[ω]): angles, root norms, determinant, the Gram matrix of the member with the smallest entries (or ⟨−d,1,1⟩), and the area, in the numbering of the paper's appendix. Written by [`tools/appendix_lists.py`](tools/appendix_lists.py), which also writes the paper's compact lists. The simple roots, all members and the isometries are in `data/{zphi,zsqrt13}_rank3.json`.
+- **Formalised results and their Lean names** (was Table 2 of the paper):
+
+  | Result | Lean names |
+  |---|---|
+  | Lemma 3.1 (root norms divide 2 det L) | `root_norm_dvd` |
+  | ℤ[√2] is a PID, N(1+√2) = −1 | `zsqrt2_isPID`, `norm_epsSqrt2` |
+  | Prop. 10.1(1) | `isPrincipalIdealRing`, `zphi_isPID` |
+  | Prop. 10.1(2) | `norm_phi`, `isUnit_phi` |
+  | Prop. 10.1(3), the identities | `five_eq`, `norm_piZ` |
+  | Prop. 10.1(4), primality of 2 and 3 | `norm_mod_five`, `prime_two`, `prime_three` |
+  | exact signs at the embeddings | `emb_pos_iff` |
+  | Prop. 12.1(1)–(3) | `boxBound_three_one`, `zsqrt13_isPID`, `norm_eps13`, `isUnit_eps13`, `three_eq`, `thirteen_eq`, `prime_two_13` |
+  | reflectivity of each class of Thm 11.1 | `reflective` (one module per class), via `reflective_of_checkM` or `reflective_of_check` |
+  | certificate: polygon, admissibility, signature | `polyCheck`, `admCheck`, `basisCheck`, `posDef_of_orth` |
+  | certificate: the bridge | `isChamber_of_cert`, `reflective_of_cert` |
+  | certificate: window of root norms | `exists_root_in_window`, `windowNorms_of_chunks` |
+  | certificate: crossing bound | `segment_lat`, `hone_of_cells` |
+  | certificate: enumeration | `cell_oneSign`, `sub_oneSign`, `cellOK_of`, `subCheck`, `sub_coords`, `enumS_of_coverL` |
+  | isometries within classes | `checkIso`, `checkIso_sound` |
+  | imported | `VinbergChamber` (`AllcockThinPart` is stated in `Imported.lean` but no theorem uses it; the paper no longer refers to it) |
+
+  Not formalised over ℤ[φ]: the residue fields of Prop. 10.1, item (5) of it, and the structure ±φ^ℤ of the unit group, from which (Sq) is deduced.
+- **Division by rounding.** For θ = √D, N(ξ) = ξ₁² − Dξ₂² ∈ [−D/4, 1/4]; for θ = (1+√D)/2 and D ≥ 5, N(ξ) ∈ [−D/16, D/(4(D−1))]. So rounding is Euclidean for D ∈ {2, 3, 5, 13} (ℤ[φ]: |N(x−qy)| ≤ 5/16 |N(y)|; ℤ[ω]: ≤ 13/16 |N(y)|). The code checks the inequality at every division.
+- **Birkhoff test.** Module types tested: every type occurring in H/Λ over the three rings (largest exponent 9 at (√2) over ℤ[√2], 4 at (2) over ℤ[φ] and ℤ[ω]) and all types with max eᵢ ≤ 3 at the primes above 2 in each ring, above 5 in ℤ[φ], above 3 and 13 in ℤ[ω]. The formula was compared with a direct subgroup count of ⊕ℤ/p^e for p = 2, 3.
+- **Mark's normalisation of s², s′² (close pairs).** In the normalisation of the paper's Lemma 5.3, s² = 2A′Bwν/(B′k²) and s′² = 2Aν′/k′²; in Mark's (r′ replaced by η⁻¹r′, Gram matrix times B′) these are 2A′Bν/k² and 2AB′ν′/k′². Both give the same mirrors, and Mark's conditions (25)–(26) are the last two conditions of Lemma 5.5.
+- **Mark's hull test (ℤ[√2]).** [`tools/m4_mark_twins.py`](tools/m4_mark_twins.py), [`data/m4_mark_twins.json`](data/m4_mark_twins.json): the new quadrilateral passes the sufficient test M ⊆ ∩ₙ(Λ + (n/2)Λ^#) for both of its configurations, the hexagon for two of its three; for the third the sufficient test is inconclusive.
+- **The two slowest ℤ[ω] candidates.** Short pair `[[1,0],[2,1],[0,0],[0,0],[1,0],[31,22],[2,0]]` and short edge `[[1,0],[1,0],[0,0],[0,0],[1,0],[23,17]]` (CC′ = 23+17ω), determinant norms −26924 and −181068. The boundary walk closes after 8 and 5 corners with tr g ≈ 2.2·10⁵⁴ and 2.7·10⁵⁷; one side of the second has cosh² ≈ 3·10⁸². Certificates: `data/q10_{short_pair,short_edge}_cert.json`.
+- **AlVin runs over ℤ[φ].** Two runs with the same build and the same 38 reflective diagonal forms: eight in parallel on 4 performance + 4 efficiency cores with an 1800 s limit (29 of 38 terminated), and one at a time with a 600 s limit (32 terminated). The three extra forms, d = −8+13φ, −6+10φ, −2+10φ, take 82–174 s alone; why they exceeded 1800 s under load was not determined.
+- **Search statistics.** Over ℤ[√2] the hop search decided 2195 of 2373 candidates and the boundary walk the last 178 (all non-reflective).
+
 ## Running it
 
 ```sh
