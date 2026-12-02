@@ -205,6 +205,36 @@ Paper 1 (`../reflect-zphi-paper/paper1-general`) was shortened after its third r
 - **AlVin runs over ℤ[φ].** Two runs with the same build and the same 38 reflective diagonal forms: eight in parallel on 4 performance + 4 efficiency cores with an 1800 s limit (29 of 38 terminated), and one at a time with a 600 s limit (32 terminated). The three extra forms, d = −8+13φ, −6+10φ, −2+10φ, take 82–174 s alone; why they exceeded 1800 s under load was not determined.
 - **Search statistics.** Over ℤ[√2] the hop search decided 2195 of 2373 candidates and the boundary walk the last 178 (all non-reflective).
 
+## Paper 2: material moved to the repository (referee report 2)
+
+Implementation details that Paper 2 (ℤ[√3]) no longer prints.
+
+**Where each change without (Neg) is implemented** (formerly the third column of Table 1):
+
+| step | implementation |
+|---|---|
+| field profile (no unit of norm −1, `f = √3`) | `zphi/fields.py` |
+| canonical generator mod U⁺ vs norm class mod U² | `zphi/ring.py`: `tp_normalise`, `sq_normalise` |
+| normal form, σ-negative lattices stored as √3·L | `R.flip`, `lattices.primitive_gram` |
+| good factorisations, one per ideal factorisation | `assoc_key`, `ideal_eq` |
+| square-unit condition; Gram matrices negative at σ scaled by f | `unit_sqrt`, `configs.gram_rtr` |
+| two root-norm classes n, εn per narrowly principal divisor | `tp_classes` |
+| classes up to L ∼ εL | `isometry.classify` |
+| π/4 corners (Theorem 5.1 of Paper 2), checked on the data | `tools/b2_sqrt3.py` → `data/b2_3.json` |
+| Lean window ε⁴, p/q = 195 | `tools/cert_all.py 3`, `Ring/ZSqrt3.lean` |
+
+**Cost of the certificates.** A non-reflectivity certificate over ℤ[√3] takes about 2.9 times as long to re-check as one over ℤ[φ]: the median is 12.1 s against 3.4 s, on 25 random certificates each. The covers have the same size, about 4 balls and 12 roots per certificate, and one exact LLL reduction costs the same. The difference is the number of root norms: a median of 32 per lattice against 12, hence 174 against 60 LLL reductions per certificate. The full re-check of the 1584 candidates takes about 4.6 CPU-hours (`tools/verify_all.py 3`).
+
+**Changes to the certificate generator for ℤ[√3].** Vertex coordinates reach about 10²⁰.
+- For three classes (75, 82, 84 in code numbering), the cell centres are rounded to O³ in 80-digit arithmetic. In double precision, the centre of a small cell near some vertices landed far from the cell: cosh² ≈ 494 for a cell with cosh² radius 1 + 6·10⁻⁸. Subdividing then never made the searches smaller (`emit_polyenum.COMBO`).
+- For one class (74), the norm window has 1129 rows of 7821 points. Its norm list is checked in twelve modules and reassembled by the proved lemma `flatMap_range_getD` (`split_pnorms`, `Cert/WinFlat.lean`). This avoids a kernel evaluation that is quadratic in the number of rows.
+
+**Birkhoff test over ℤ[√3].** The 209 883 configurations of the candidate stage meet 56 module types ⊕ᵢ O/𝔭^{eᵢ}, with exponents up to 9 at the prime above 2. For each type, the enumeration produces exactly the number of submodules given by Birkhoff's formula, without duplicates (`logs/hull_exponents_3.json`, `tests/test_lattices.py::test_local_superlattices_census[3]`).
+
+**Example: the divisors of 6.** Over ℤ[√3], 6 has 9 ideal divisors. Five of them are narrowly principal: (1), (2), (3), (3+√3), (6). Modulo unit squares, 6 has 10 totally positive divisors: 1, ε, 2, 2ε, 3+√3, 9+5√3, 3, 6+3√3, 6, 12+6√3 (`tests/test_fields.py`).
+
+**Search statistics.** The hop search decided 1464 candidates. The boundary walk decided the other 120: 6 reflective and 114 non-reflective.
+
 ## Running it
 
 ```sh

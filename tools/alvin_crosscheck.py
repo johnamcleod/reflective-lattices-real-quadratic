@@ -12,7 +12,7 @@ For each of the 149 SSF admissible <-d,1,1> with |N(d)| <= 400 (data/diagonal_5.
 AlVin and CoxIter are built at pinned commits by tools/build_alvin.sh. Exact arithmetic
 throughout; elements of Z[phi] are pairs [a, b] = a + b*phi.
 
-Usage: python3 tools/alvin_crosscheck.py [TIMEOUT_SECONDS] [--rerun-failures] [--D=5|13]
+Usage: python3 tools/alvin_crosscheck.py [TIMEOUT_SECONDS] [--rerun-failures] [--D=5|13|3] [--jobs=N]
   -> data/alvin_crosscheck_5.json. With --rerun-failures, only the cases that failed in
   the existing file are rerun (with the new time limit) and their results replaced.
 """
@@ -25,6 +25,7 @@ ALVIN = ROOT / "tools/src/AlVin/build/alvin"
 COXITER = ROOT / "tools/src/CoxIter/build/coxiter"
 TIMEOUT = 60
 D = int(next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--D=")), 5))
+JOBS = int(next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--jobs=")), 8))
 # AlVin's T(d) is the generator w of O = Z[w] in our profiles (phi for d = 5,
 # (1 + sqrt13)/2 for d = 13), so coordinates (a, b) = a + b w carry over unchanged.
 _C0C1 = {5: (1, 1), 13: (3, 1), 3: (3, 0), 2: (2, 0)}  # 3: w = sqrt3, w^2 = 3; 2: w = sqrt2
@@ -191,12 +192,12 @@ def main():
     if "--rerun-failures" in sys.argv:
         prev = json.load(open(outp))["cases"]
         bad = {tuple(r["d"]) for r in prev if not r["ok"]}
-        with Pool(8) as pool:
+        with Pool(JOBS) as pool:
             redo = pool.map(check, [r for r in recs if tuple(r["d"]) in bad], chunksize=1)
         new = {tuple(r["d"]): dict(r, timeout_s=TIMEOUT) for r in redo}
         out = [new.get(tuple(r["d"]), r) for r in prev]
     else:
-        with Pool(8) as pool:
+        with Pool(JOBS) as pool:
             out = pool.map(check, recs, chunksize=1)
     summ = {"timeout_s": TIMEOUT, "cases": len(out), "ok": sum(r["ok"] for r in out),
             "reflective_agree": sum(r["ok"] for r in out if r["ours"] == "reflective"),
