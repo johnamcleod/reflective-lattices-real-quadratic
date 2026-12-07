@@ -8,8 +8,18 @@ AlVin's Q(sqrt13) polytopes may belong to a reflection subgroup (DISCREPANCIES #
 Drawing convention (standard): no edge = orthogonal; plain edge = pi/3; edge labelled m =
 pi/m (m >= 4); bold edge = parallel; dotted edge = ultraparallel.
 
-Layout: a spring embedding (floats; the layout carries no mathematical content), the best
-of several seeds by number of crossings of non-dotted edges. Deterministic.
+Layout (default, the original manuscript): a spring embedding (floats; the layout carries no
+mathematical content), the best of several seeds by number of crossings of non-dotted edges;
+rank 4 drawn as the dual polyhedron. Deterministic.
+
+Layout with --out (Papers; 2026-12-07): every rank is drawn as a standard Coxeter diagram.
+The walls with a non-dotted edge are placed on lattice points by a deterministic annealing
+(lattice_layout): the square grid by preference (axis edges, then diagonals, then longer
+edges), the triangular lattice only if it is strictly better in crossings and long edges;
+crossings are tested exactly in integer lattice coordinates. The other walls are on a circle
+around the outside, ordered by the direction of their dotted neighbours. Dotted edges are
+drawn first, underneath, and bent (the smallest bend that works) where a straight line
+would pass through another vertex or along a solid edge.
 
 Usage: .venv/bin/python tools/d1_tikz.py  ->  ../reflect-zphi-paper/sections/x13-diagrams.tex
 """
@@ -247,6 +257,279 @@ def _untangle_refine(P, n, edges, rounds=800):
     return X
 
 
+# ---- Lattice layout (Paper 3, 2026-12-07) ------------------------------------------------
+# The walls with at least one non-dotted edge (angle pi/m, m >= 3) are placed on lattice
+# points, with straight edges: the square grid by preference, the triangular ("hexagonal")
+# lattice when it is strictly better. The other walls go on a circle around the outside.
+# All geometric tests (crossings, a vertex on an edge) are exact, in integer lattice
+# coordinates: an orientation determinant in the lattice basis has the sign of the Euclidean
+# one, since the basis is positively oriented. The cost is a heuristic; the layout carries no
+# mathematical content. Deterministic (fixed seeds).
+
+SQUARE_AXIS = {(1, 0), (-1, 0), (0, 1), (0, -1)}
+SQUARE_DIAG = {(1, 1), (1, -1), (-1, 1), (-1, -1)}
+HEX_UNIT = {(1, 0), (-1, 0), (0, 1), (0, -1), (-1, 1), (1, -1)}   # basis (1,0), (1/2, sqrt3/2)
+
+
+def _orient(a, b, c):
+    return (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
+
+
+def _on_segment(p, a, b):
+    """p strictly inside the segment ab (exact)."""
+    if p == a or p == b or _orient(a, b, p) != 0:
+        return False
+    return min(a[0], b[0]) <= p[0] <= max(a[0], b[0]) and min(a[1], b[1]) <= p[1] <= max(a[1], b[1])
+
+
+def _clash(a, b, c, d):
+    """Segments ab and cd (no shared endpoint) cross or overlap (exact)."""
+    o1, o2, o3, o4 = _orient(a, b, c), _orient(a, b, d), _orient(c, d, a), _orient(c, d, b)
+    if o1 * o2 < 0 and o3 * o4 < 0:
+        return True
+    return _on_segment(c, a, b) or _on_segment(d, a, b) or _on_segment(a, c, d) or _on_segment(b, c, d)
+
+
+def _edge_cost(delta, lattice):
+    if lattice == "square":
+        if delta in SQUARE_AXIS:
+            return 1.0
+        if delta in SQUARE_DIAG:
+            return 1.6
+        return 4.0 + delta[0] ** 2 + delta[1] ** 2
+    if delta in HEX_UNIT:
+        return 1.0
+    return 4.0 + delta[0] ** 2 + delta[0] * delta[1] + delta[1] ** 2
+
+
+def _is_unit(delta, lattice):
+    return delta in (SQUARE_AXIS | SQUARE_DIAG if lattice == "square" else HEX_UNIT)
+
+
+def _layout_cost(pos, E, lattice):
+    """(crossings and vertices on edges, non-unit edges, heuristic total)."""
+    bad = 0
+    for x in range(len(E)):
+        a, b = E[x]
+        for p, q in pos.items():
+            if p not in (a, b) and _on_segment(q, pos[a], pos[b]):
+                bad += 1
+        for y in range(x + 1, len(E)):
+            c, d = E[y]
+            if len({a, b, c, d}) == 4 and _clash(pos[a], pos[b], pos[c], pos[d]):
+                bad += 1
+    long_ = 0
+    tot = 0.0
+    for a, b in E:
+        dl = (pos[b][0] - pos[a][0], pos[b][1] - pos[a][1])
+        long_ += not _is_unit(dl, lattice)
+        tot += _edge_cost(dl, lattice)
+    xs = [p[0] for p in pos.values()]
+    ys = [p[1] for p in pos.values()]
+    tot += 0.05 * (max(xs) - min(xs) + 1) * (max(ys) - min(ys) + 1)
+    return bad, long_, tot
+
+
+def _anneal(V, E, lattice, seed, steps):
+    rng = np.random.default_rng(seed)
+    adj = {v: [] for v in V}
+    for a, b in E:
+        adj[a].append(b)
+        adj[b].append(a)
+    units = sorted(SQUARE_AXIS) + sorted(SQUARE_DIAG) if lattice == "square" else sorted(HEX_UNIT)
+    # greedy start: breadth first from a vertex of largest degree, each new vertex on the
+    # free unit neighbour of a placed neighbour that is cheapest so far
+    order, seen = [], set()
+    for s in sorted(V, key=lambda v: (-len(adj[v]), v)):
+        if s in seen:
+            continue
+        queue = [s]
+        seen.add(s)
+        while queue:
+            v = queue.pop(0)
+            order.append(v)
+            for w in sorted(adj[v], key=lambda w: -len(adj[w])):
+                if w not in seen:
+                    seen.add(w)
+                    queue.append(w)
+    pos = {}
+    for v in order:
+        placed = [w for w in adj[v] if w in pos]
+        if not pos:
+            pos[v] = (0, 0)
+            continue
+        if not placed:          # a new component: to the right of what is placed
+            pos[v] = (max(p[0] for p in pos.values()) + 3, 0)
+            continue
+        taken = set(pos.values())
+        cands = {(pos[w][0] + dx * r, pos[w][1] + dy * r) for w in placed for dx, dy in units
+                 for r in (1, 2)} - taken
+        best = None
+        for c in sorted(cands):
+            trial = dict(pos)
+            trial[v] = c
+            sub = [(a, b) for a, b in E if a in trial and b in trial]
+            cost = _layout_cost(trial, sub, lattice)
+            key = (cost[0], cost[1], cost[2] + 0.01 * float(rng.random()))
+            if best is None or key < best[0]:
+                best = (key, c)
+        pos[v] = best[1]
+    cur = _layout_cost(pos, E, lattice)
+    best = (cur, dict(pos))
+    T0 = 2.0
+    for t in range(steps):
+        T = T0 * (1 - t / steps) + 0.02
+        v = V[int(rng.integers(len(V)))]
+        if adj[v] and rng.random() < 0.8:
+            w = adj[v][int(rng.integers(len(adj[v])))]
+            dx, dy = units[int(rng.integers(len(units)))]
+            r = 1 if rng.random() < 0.8 else 2
+            new = (pos[w][0] + dx * r, pos[w][1] + dy * r)
+        else:
+            dx, dy = units[int(rng.integers(len(units)))]
+            new = (pos[v][0] + dx, pos[v][1] + dy)
+        trial = dict(pos)
+        occ = [u for u, p in pos.items() if p == new]
+        if occ:
+            if occ[0] == v:
+                continue
+            trial[occ[0]] = pos[v]          # swap
+        trial[v] = new
+        c = _layout_cost(trial, E, lattice)
+        f = lambda z: 1000 * z[0] + 20 * z[1] + z[2]  # noqa: E731
+        if f(c) <= f(cur) or rng.random() < np.exp((f(cur) - f(c)) / T):
+            pos, cur = trial, c
+            if c < best[0]:
+                best = (c, dict(pos))
+    return best
+
+
+def lattice_layout(n, edges):
+    """Positions (floats, Euclidean) of all n walls: the walls with a non-dotted edge on the
+    square grid (or the triangular lattice if strictly better), the others on a circle."""
+    E = sorted({(min(i, j), max(i, j)) for i, j, w in edges if w != 1})
+    V = sorted({v for e in E for v in e})
+    pts = {}
+    lattice = "square"
+    if V:
+        steps = 4000 if len(V) <= 10 else 12000
+        res = {}
+        for lat in ("square", "hex"):
+            res[lat] = min((_anneal(V, E, lat, seed, steps) for seed in range(4)),
+                           key=lambda r: r[0])
+        lattice = "square" if res["square"][0][:2] <= res["hex"][0][:2] else "hex"
+        grid = res[lattice][1]
+        for v, (a, b) in grid.items():
+            pts[v] = (a + 0.5 * b, b * np.sqrt(3) / 2) if lattice == "hex" else (float(a), float(b))
+    rest = [v for v in range(n) if v not in pts]
+    if pts:
+        cx = (max(p[0] for p in pts.values()) + min(p[0] for p in pts.values())) / 2
+        cy = (max(p[1] for p in pts.values()) + min(p[1] for p in pts.values())) / 2
+        rad = max(np.hypot(p[0] - cx, p[1] - cy) for p in pts.values()) + 1.2
+    else:
+        cx = cy = 0.0
+        rad = max(1.0, len(rest) / (2 * np.pi) * 1.2)
+    if rest:
+        dot = {v: [] for v in rest}
+        for i, j, w in edges:
+            if w == 1:
+                for u, x in ((i, j), (j, i)):
+                    if u in dot and x in pts:
+                        dot[u].append(x)
+
+        def ang(v):
+            if not dot[v]:
+                return (1, 0.0, v)
+            mx = sum(pts[x][0] for x in dot[v]) / len(dot[v]) - cx
+            my = sum(pts[x][1] for x in dot[v]) / len(dot[v]) - cy
+            return (0, float(np.arctan2(my, mx)) % (2 * np.pi), v)
+        ordered = sorted(rest, key=ang)
+        a0 = ang(ordered[0])[1]
+        m = len(ordered)
+        for t, v in enumerate(ordered):
+            th = a0 + 2 * np.pi * t / m
+            pts[v] = (cx + rad * np.cos(th), cy + rad * np.sin(th))
+    P = np.array([pts[v] for v in range(n)], dtype=float)
+    return P, lattice
+
+
+def _bezier(P0, P3, bend, steps=40):
+    """Points of TikZ's 'to[bend left=bend]' (looseness 1) from P0 to P3 (bend < 0: right)."""
+    d = P3 - P0
+    L = float(np.hypot(*d))
+    th = np.arctan2(d[1], d[0])
+    t1 = th + np.radians(bend)
+    t2 = th + np.pi - np.radians(bend)
+    P1 = P0 + 0.3915 * L * np.array([np.cos(t1), np.sin(t1)])
+    P2 = P3 + 0.3915 * L * np.array([np.cos(t2), np.sin(t2)])
+    t = np.linspace(0, 1, steps)[:, None]
+    return (1 - t) ** 3 * P0 + 3 * (1 - t) ** 2 * t * P1 + 3 * (1 - t) * t ** 2 * P2 + t ** 3 * P3
+
+
+def _seg_dist(Q, A, B):
+    """Distance from each point of Q to the segment AB."""
+    d = B - A
+    t = np.clip(((Q - A) @ d) / max(float(d @ d), 1e-12), 0, 1)
+    return np.hypot(*(Q - (A + t[:, None] * d)).T)
+
+
+def _dotted_bend(P, i, j, edges, clear=0.14):
+    """The smallest bend (degrees; 0 = straight) for which the dotted edge ij keeps a
+    distance > clear (cm) from every other vertex and does not run along a solid edge."""
+    others = np.array([P[v] for v in range(len(P)) if v not in (i, j)])
+    solid = [(a, b) for a, b, w in edges if w != 1]
+    for bend in (0, 12, -12, 22, -22, 32, -32, 45, -45):
+        C = _bezier(P[i], P[j], bend)
+        inner = C[3:-3]
+        if len(others) and np.min(np.hypot(*(inner[:, None, :] - others[None, :, :]).transpose(2, 0, 1))) <= clear:
+            continue
+        if any(np.mean(_seg_dist(inner, P[a], P[b]) < 0.05) > 0.3 for a, b in solid):
+            continue
+        return bend
+    return 0
+
+
+def tikz_lattice(n, edges, width):
+    """Standard Coxeter diagram (no edge = pi/2, plain = pi/3, label m = pi/m, dotted =
+    ultraparallel) in the lattice layout; dotted edges are drawn first, under the others."""
+    P, lattice = lattice_layout(n, edges)
+    span = max(np.ptp(P[:, 0]), np.ptp(P[:, 1]), 1e-9)
+    P = P * min(0.9, width / span)
+    out = [r"\begin{tikzpicture}[v/.style={circle,draw,fill=white,inner sep=0pt,minimum size=5pt}]"]
+    for i, j, w in edges:
+        if w == 1:
+            bend = _dotted_bend(P, i, j, edges)
+            how = "--" if bend == 0 else f"to[bend {'left' if bend > 0 else 'right'}={abs(bend)}]"
+            out.append(rf"\draw[densely dotted,gray!70] ({P[i,0]:.2f},{P[i,1]:.2f}) {how} ({P[j,0]:.2f},{P[j,1]:.2f});")
+    for i, j, w in edges:
+        a, b = f"({P[i,0]:.2f},{P[i,1]:.2f})", f"({P[j,0]:.2f},{P[j,1]:.2f})"
+        if w == 0:
+            out.append(rf"\draw[line width=1.6pt] {a} -- {b};")
+        elif w == 3:
+            out.append(rf"\draw {a} -- {b};")
+        elif w >= 4:
+            out.append(rf"\draw {a} -- node[fill=white,inner sep=0.5pt,font=\scriptsize] {{{w}}} {b};")
+    for i in range(n):
+        out.append(rf"\node[v] at ({P[i,0]:.2f},{P[i,1]:.2f}) {{}};")
+    out.append(r"\end{tikzpicture}")
+    return "\n".join(out), lattice
+
+
+LATTICES = []   # (caption, lattice) of each drawn diagram, reported on stdout
+
+CONV_NEW = [
+    "Every polytope is compact, so no two mirrors are parallel. We draw the standard Coxeter",
+    "diagram: a vertex for each wall; no edge for orthogonal mirrors; a plain edge for the",
+    "angle $\\pi/3$; an edge labelled~$m$ for $\\pi/m$, $m\\ge4$; a dotted edge for",
+    "ultraparallel mirrors. The walls that meet another wall at an angle $\\pi/m$ with $m\\ge3$",
+    "are placed on a square grid (or a triangular lattice), the others on a circle around it,",
+    "and the dotted edges are drawn underneath the others. Each caption gives $d$, $k$, the",
+    "rank $3+k$ and the number of walls; every diagram is computed exactly from the roots of",
+    "the chamber found by our own programs (Section~\\ref{sec:d1-checks}).",
+    "",
+]
+
+
 def fmt_d(D, a, b):
     g = GEN[D]
     if b == 0:
@@ -402,6 +685,7 @@ def main():
         "",
     ] + status_table(items, nov) + [
         "",
+    ] + (CONV_NEW if NEW else [
         "No two mirrors are parallel, since every polytope is compact. Two conventions are used.",
         "",
         "\\emph{Rank $4$ ($k=1$).} The chamber is a compact acute-angled polyhedron, so two of",
@@ -419,7 +703,7 @@ def main():
            " implementation; the two agree up to units or congruence, Section~\\ref{sec:d1-checks})."
            if NEW else "."),
         "",
-    ]
+    ])
     for D in FIELDS:
         # User (2026-11-30): diagrams only for the new examples (D2)
         group = [x for x in items if x["D"] == D
@@ -429,11 +713,12 @@ def main():
             continue
         ring = RING[D]
         out.append(rf"\subsubsection*{{Over ${ring}$}}\leavevmode\par\smallskip")
-        out.append(r"\emph{Legend.} $k=1$ (rank $4$): dual polyhedron; a vertex per wall, a plain "
+        if not NEW:
+            out.append(r"\emph{Legend.} $k=1$ (rank $4$): dual polyhedron; a vertex per wall, a plain "
                    r"edge for a right dihedral angle, an edge labelled $m$ for $\pi/m$ ($m\ge3$). "
                    r"$k\ge2$: Coxeter diagram; no edge for orthogonal mirrors, a plain edge for "
                    r"$\pi/3$, label $m$ for $\pi/m$, dotted for ultraparallel mirrors.\par\smallskip")
-        if D == 13:
+        if D == 13 and not NEW:
             nv = sum(1 for x in group if x["src"] == "ours")
             out.append(
                 "These diagrams are those of the chambers found by our own implementation "
@@ -448,7 +733,7 @@ def main():
         col = 0
         for x in group:
             cap = (f"$d={fmt_d(D, x['a'], x['b'])}$, $k={x['k']}$ (rank ${3 + x['k']}$), "
-                   f"{x['n']} walls" + ("" if D == 5 and not NEW else f" [{x['src']}]"))
+                   f"{x['n']} walls" + ("" if (D == 5 and not NEW) or NEW else f" [{x['src']}]"))
             if x["eps"]:
                 cap = (r"$\langle-d,1,1\rangle\oplus\langle\varepsilon\rangle^{k}$, " + cap
                        + ("" if not x["same"] else
@@ -459,7 +744,11 @@ def main():
                 col = 0
             w = r"\textwidth" if wide else r"0.48\textwidth"
             out.append(r"\noindent\begin{minipage}[b]{" + w + r"}\centering")
-            if x["k"] == 1:
+            if NEW:
+                pic, lat = tikz_lattice(x["n"], x["edges"], 11.5 if wide else 5.6)
+                out.append(pic)
+                LATTICES.append((cap, lat))
+            elif x["k"] == 1:
                 P = polyhedron_layout(x["n"], x["edges"])
                 assert P is not None, "rank-4 graph is not a triangulated sphere"
                 A = alt_edges(x["n"], x["edges"])
@@ -479,6 +768,8 @@ def main():
         if col:
             out.append(r"\par\medskip")
     OUT.write_text("\n".join(out) + "\n")
+    for cap, lat in LATTICES:
+        print(lat, cap)
     print(f"{len(items)} diagrams -> {OUT}")
 
 
